@@ -997,6 +997,62 @@
             "example": "A teacher reading an AI’s marking suggestions before giving out marks.",
             "loop": "A person always has the final say.",
             "debate": "Which decisions should always be made by a person?"
+        },
+        {
+            "name": "Misinformation",
+            "elements": [
+                "Ha",
+                "Rc"
+            ],
+            "theme": "safe",
+            "level": "secondary",
+            "volatile": true,
+            "what": "A false claim made up by an AI that people believe and pass on by mistake, while recommendation feeds show it to more and more people.",
+            "marks": {
+                "Ha": "made up by an AI",
+                "Rc": "recommendation feeds"
+            },
+            "example": "A chatbot’s invented “fact” about a school closure is screenshotted and shared in a parents’ group.",
+            "loop": "Check a claim with a trusted source before you share it, and correct it if you already passed it on.",
+            "debate": "If you share something false without knowing, is it your fault?"
+        },
+        {
+            "name": "Disinformation",
+            "elements": [
+                "Ga",
+                "Dk"
+            ],
+            "theme": "safe",
+            "level": "secondary",
+            "volatile": true,
+            "what": "Generative AI used on purpose to make fake images, audio or video that mislead people.",
+            "marks": {
+                "Ga": "Generative AI",
+                "Dk": "fake images, audio or video"
+            },
+            "example": "A faked audio clip of a head teacher announcing a snow day, made to cause confusion.",
+            "loop": "Pause and check where it came from: an official website, a trusted news outlet or the person themselves.",
+            "debate": "Should making AI fakes designed to mislead be a crime?"
+        },
+        {
+            "name": "Misinformation Spiral",
+            "elements": [
+                "Sp",
+                "Ha",
+                "Rc"
+            ],
+            "theme": "safe",
+            "level": "secondary",
+            "volatile": true,
+            "what": "Mass-produced AI content full of made-up claims, pushed by recommendation feeds that reward clicks, so a false story reaches millions.",
+            "marks": {
+                "Sp": "Mass-produced AI content",
+                "Ha": "made-up claims",
+                "Rc": "recommendation feeds"
+            },
+            "example": "Dozens of AI-written “news” pages repeat the same invented story, and video apps keep recommending it.",
+            "loop": "Find the original source, see whether trusted outlets report it, and don’t feed it with clicks or shares.",
+            "debate": "Should apps stop recommending posts they can’t check are true?"
         }
     ]
 }
