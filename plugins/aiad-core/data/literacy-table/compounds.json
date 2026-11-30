@@ -1053,6 +1053,24 @@
             "example": "Dozens of AI-written “news” pages repeat the same invented story, and video apps keep recommending it.",
             "loop": "Find the original source, see whether trusted outlets report it, and don’t feed it with clicks or shares.",
             "debate": "Should apps stop recommending posts they can’t check are true?"
+        },
+        {
+            "name": "Malinformation",
+            "elements": [
+                "Cv",
+                "Rc"
+            ],
+            "theme": "safe",
+            "level": "secondary",
+            "volatile": true,
+            "what": "Real photos or videos turned against someone: computer vision picks out who is in them, and recommendation feeds push them, out of context, to strangers.",
+            "marks": {
+                "Cv": "computer vision picks out who is in them",
+                "Rc": "recommendation feeds"
+            },
+            "example": "A real video from years ago is cut short and shared as if it happened today, to turn people against the person in it.",
+            "loop": "Before you share, ask: is this the whole story, is it recent, and would sharing it hurt someone? Report posts that target a person.",
+            "debate": "Can sharing something true ever be wrong?"
         }
     ]
 }

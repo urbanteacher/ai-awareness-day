@@ -686,6 +686,18 @@
             ]
         },
         {
+            "key": "malinformation",
+            "name": "Malinformation",
+            "theme": "safe",
+            "def": "True information used to cause harm: shared out of context, or private details leaked on purpose. AI can find, cut and spread it faster.",
+            "talk": "If something is true, does that always make it fair to share? Who should decide?",
+            "elements": [
+                "Cv",
+                "Rc",
+                "Pv"
+            ]
+        },
+        {
             "key": "content-moderation",
             "name": "Censorship and Content Moderation",
             "theme": "safe",
