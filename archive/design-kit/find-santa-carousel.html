@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- Find Santa carousel, slides 2 to 4 (hint, answer, find Santa tomorrow), 1080×1350, in the Santa post's look. Slide 1 is
+     find-santa-riddle-post.html. render-santa-carousel.mjs <out> <day> renders all four. The hint is the site's own
+     (the answer's family) and the answer card uses the table's picture, definition and talk question. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'AIAD Sans'; src: url('THEME/assets/fonts/aiad27/UncutSans-Regular.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'AIAD Sans'; src: url('THEME/assets/fonts/aiad27/UncutSans-Semibold.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'AIAD Sans'; src: url('THEME/assets/fonts/aiad27/UncutSans-Bold.woff2') format('woff2'); font-weight: 700; }
+:root { --santa: #D7263D; --santa-text: #FF8F9C; --ink: #231F20; --cream: #F6F4ED; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--ink); }
+.li { width: 1080px; height: 1350px; background: var(--ink); color: var(--cream); font-family: 'AIAD Sans', Arial, sans-serif; padding: 150px 80px 70px; position: relative; overflow: hidden; }
+.glow { position: absolute; border-radius: 50%; filter: blur(100px); }
+
+/* Lights along the top */
+.lights { position: absolute; left: 0; right: 0; top: 0; height: 110px; }
+.lights svg { width: 100%; height: 100%; display: block; }
+
+/* Snow */
+.snow { position: absolute; inset: 0; }
+.snow i { position: absolute; border-radius: 50%; background: #fff; }
+
+.kick { display: flex; align-items: center; gap: 22px; font-size: 26px; font-weight: 600; letter-spacing: .14em; position: relative; }
+.kick i { display: inline-block; width: 22px; height: 22px; margin-right: 8px; }
+
+.head { display: flex; align-items: center; gap: 34px; margin-top: 54px; position: relative; }
+.tile { flex: none; width: 170px; height: 170px; background: #FFE1E5; color: var(--santa); position: relative; transform: rotate(-4deg);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%); display: grid; place-items: center; }
+.tile b { font-size: 120px; line-height: 1; font-weight: 700; margin-top: 18px; }
+.hat { position: absolute; width: 130px; left: 46px; top: -26px; transform: rotate(-12deg); }
+.head h1 { font-size: 84px; line-height: .98; letter-spacing: -.045em; font-weight: 700; }
+.day { display: inline-block; margin-top: 18px; color: var(--santa-text); font-size: 30px; font-weight: 700; letter-spacing: .14em; }
+
+.sticker { position: absolute; right: -14px; top: -30px; background: var(--santa); color: #fff; font-size: 26px; font-weight: 700; letter-spacing: .1em; padding: 14px 24px; transform: rotate(3deg); z-index: 2; }
+
+.riddle { position: relative; margin-top: 56px; border: 6px solid var(--santa); padding: 50px 54px 54px; background: var(--ink); }
+/* The same height every day, so a short riddle doesn't leave a gap below. */
+.riddle { min-height: 466px; display: flex; flex-direction: column; justify-content: center; }
+/* Snow falls behind the words. */
+.snow { z-index: 0; }
+.kick, .head, .riddle, .how, .cta, .lfoot { z-index: 1; }
+.riddle .lab { color: var(--santa-text); font-size: 24px; font-weight: 700; letter-spacing: .16em; margin-bottom: 18px; }
+.riddle p { font-size: 50px; line-height: 1.22; font-weight: 700; letter-spacing: -.02em; }
+.riddle p.long { font-size: 44px; }
+
+.how { position: relative; display: flex; gap: 26px; margin-top: 56px; white-space: nowrap; }
+.step { flex: 1 1 auto; display: flex; gap: 14px; align-items: center; font-size: 25px; line-height: 1.25; font-weight: 600; color: #E8E4DB; }
+.step b { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--santa); color: #fff; display: grid; place-items: center; font-size: 24px; }
+
+.holly { position: absolute; right: -30px; bottom: -46px; width: 180px; }
+
+.cta { position: absolute; left: 80px; bottom: 150px; display: inline-block; background: var(--cream); color: var(--ink); font-size: 32px; font-weight: 700; padding: 20px 28px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
+.lfoot { position: absolute; left: 80px; right: 80px; bottom: 62px; display: flex; justify-content: space-between; align-items: baseline; font-size: 30px; font-weight: 700; }
+.lfoot u { text-underline-offset: 6px; } .lfoot span { font-weight: 600; letter-spacing: .1em; font-size: 25px; color: var(--santa-text); }
+@page { size: 1080px 1350px; margin: 0 }
+
+.sl { width: 1080px; height: 1350px; background: var(--ink); color: var(--cream); font-family: 'AIAD Sans', Arial, sans-serif; padding: 150px 80px 70px; position: relative; overflow: hidden; margin-bottom: 20px; }
+.big { position: relative; z-index: 1; margin-top: 60px; font-size: 92px; line-height: .98; letter-spacing: -.045em; font-weight: 700; }
+.big em { font-style: normal; color: var(--santa-text); }
+.panel { position: relative; z-index: 1; margin-top: 56px; border: 6px solid var(--santa); padding: 44px 50px 50px; background: var(--ink); }
+.panel .lab { color: var(--santa-text); font-size: 24px; font-weight: 700; letter-spacing: .16em; margin-bottom: 16px; }
+.fam { display: inline-flex; align-items: center; gap: 22px; font-size: 54px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+.fam i { width: 64px; height: 64px; flex: none; background: #D5F2EC; border: 4px solid #0F766E; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+.tip { position: relative; z-index: 1; margin-top: 40px; font-size: 32px; line-height: 1.35; font-weight: 600; color: #E8E4DB; }
+.ans { position: relative; z-index: 1; margin-top: 44px; display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: center; }
+.el { position: relative; background: #D5F2EC; color: #0F766E; clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%); transform: rotate(-3deg); box-shadow: none; }
+.el svg { display: block; width: 100%; height: auto; }
+.el .sym { position: absolute; left: 22px; top: 14px; font-size: 64px; font-weight: 700; letter-spacing: -.05em; color: #0F766E; }
+.santa-hat { position: absolute; width: 150px; right: -26px; top: -54px; transform: rotate(14deg); z-index: 2; }
+.ans h3 { font-size: 64px; line-height: 1; letter-spacing: -.04em; font-weight: 700; }
+.ans p { margin-top: 18px; font-size: 27px; line-height: 1.4; color: #E8E4DB; }
+.ask { position: relative; z-index: 1; margin-top: 48px; padding: 28px 34px; background: rgba(246,244,237,.08); border-left: 8px solid var(--santa); font-size: 32px; line-height: 1.3; font-weight: 700; }
+.ask small { display: block; font-size: 20px; letter-spacing: .14em; color: var(--santa-text); margin-bottom: 8px; }
+.cta2 { position: relative; z-index: 1; margin-top: 50px; display: inline-block; background: var(--santa); color: #fff; font-size: 34px; font-weight: 700; padding: 22px 30px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
+.url { position: relative; z-index: 1; margin-top: 26px; display: inline-block; background: var(--cream); color: var(--ink); font-size: 30px; font-weight: 700; padding: 18px 26px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+.steps3 { position: relative; z-index: 1; margin-top: 48px; display: grid; gap: 18px; }
+.steps3 div { display: flex; gap: 18px; align-items: center; font-size: 30px; font-weight: 600; color: #E8E4DB; }
+.steps3 b { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--santa); color: #fff; display: grid; place-items: center; font-size: 26px; }
+
+.el { --fam: #D5F2EC; --fam-deep: #0F766E; }
+.alpt-pic { display: block; width: 100%; height: auto; }
+.alpt-pic text { font-family: inherit; fill: var(--ink); }
+.alpt-pic .i-bg { fill: var(--fam); }
+.alpt-pic .i-deep { fill: var(--fam-deep); }
+.alpt-pic .i-paper { fill: #FFFFFF; }
+.alpt-pic .i-cream { fill: var(--cream); }
+.alpt-pic .i-accent { fill: var(--smart); }
+.alpt-pic .i-ink { fill: var(--ink); }
+.alpt-pic .i-line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.alpt-pic .i-deepline { fill: none; stroke: var(--fam-deep); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.alpt-pic .i-main { stroke: var(--fam-deep); }
+.alpt-pic .i-head { fill: none; stroke: var(--ink); stroke-width: 1.67; stroke-linecap: round; stroke-linejoin: round; }
+.alpt-pic .i-head--deep { stroke: var(--fam-deep); }
+.alpt-pic .i-dot { fill: var(--ink); }
+.alpt-pic .i-dot--deep { fill: var(--fam-deep); }
+.alpt-pic .i-dash { stroke-dasharray: 7 7; }
+.alpt-pic .i-faint { opacity: 0.35; }
+.alpt-pic .t-xs { font-size: 13px; font-weight: 600; }
+.alpt-pic .t-s { font-size: 16px; font-weight: 600; }
+.alpt-pic .t-m { font-size: 22px; font-weight: 700; }
+.alpt-pic .t-l { font-size: 34px; font-weight: 700; }
+.alpt-pic .t-w { fill: #FFFFFF; }
+.alpt-pic .t-d { fill: var(--fam-deep); }
+/* A picture tile: the drawing in the tile's place, cut corner and all, the symbol a badge in its clear top-left. */
+.pic { position: relative; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
+
+.el > svg:not(.santa-hat) { display: block; width: 100%; height: auto; }
+.elw { position: relative; }
+.elw svg.santa-hat { position: absolute; width: 140px; height: auto; right: -18px; top: -58px; transform: rotate(16deg); z-index: 3; }
+.el .sym { z-index: 2; }
+.famgrid { position: relative; z-index: 1; margin-top: 44px; display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; }
+.famgrid span { aspect-ratio: 1; background: #D5F2EC; color: #0F766E; padding: 7px; display: flex; flex-direction: column; justify-content: space-between; font-size: 30px; font-weight: 700; letter-spacing: -.04em; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+.famgrid small { font-size: 9.5px; font-weight: 600; letter-spacing: 0; line-height: 1.1; color: var(--ink); }
+.cal25 { position: relative; z-index: 1; margin-top: 46px; display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; }
+.cal25 i { aspect-ratio: 1; display: grid; place-items: center; font-style: normal; font-size: 26px; font-weight: 700; background: rgba(246,244,237,.1); color: #E8E4DB; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+.cal25 i.done { background: var(--santa); color: #fff; }
+.cal25 i.next { background: var(--cream); color: var(--ink); }
+</style></head><body>
+<section class="sl" id="s2">
+  <div class="glow" style="width:620px;height:620px;right:-220px;top:-200px;background:rgba(215,38,61,.30)"></div>
+  <div class="glow" style="width:560px;height:560px;left:-240px;bottom:-220px;background:rgba(47,125,79,.22)"></div>
+  <div class="lights"></div><div class="snow"></div>
+  <div class="kick"><span><i style="background:#00BEDD"></i><i style="background:#FF7038"></i><i style="background:#AC91FF"></i><i style="background:#63DF93"></i><i style="background:#FA83EB"></i></span>FIND SANTA · DAY DAYNUM OF 25</div>
+  <h2 class="big">Stuck?<br>Here’s a <em>hint.</em></h2>
+  <div class="panel"><p class="lab">HINT</p><span class="fam"><i></i>Santa is in Automation &amp; Workflow AI</span></div>
+  <p class="tip">Look along that family on the AI Literacy Periodic Table. Which word would set a timer for the mince pies?</p>
+  <div class="famgrid"><span>Rp<small>Robotic Process Automation</small></span><span>Ia<small>Intelligent Automation</small></span><span>Hy<small>Hyperautomation</small></span><span>Wo<small>Workflow Orchestration</small></span><span>Tg<small>Trigger</small></span><span>En<small>Event-Driven Automation</small></span><span>Ap<small>API Integration</small></span><span>Wh<small>Webhook</small></span><span>Lc<small>Low-Code / No-Code</small></span><span>Id<small>Intelligent Document Processing</small></span><span>Oc<small>Optical Character Recognition</small></span><span>Mi<small>Process Mining</small></span><span>Be<small>Business Rules Engine</small></span><span>St<small>Straight-Through Processing</small></span><span>Dw<small>Digital Worker</small></span><span>Cb<small>Chatbot</small></span><span>Va<small>Virtual Assistant</small></span><span>Cp<small>Copilot</small></span></div>
+  <div class="lfoot"><div>AI Awareness Day <u>2027</u></div><span>SWIPE →</span></div>
+</section>
+<section class="sl" id="s3">
+  <div class="glow" style="width:620px;height:620px;right:-220px;top:-200px;background:rgba(215,38,61,.30)"></div>
+  <div class="glow" style="width:560px;height:560px;left:-240px;bottom:-220px;background:rgba(47,125,79,.22)"></div>
+  <div class="lights"></div><div class="snow"></div>
+  <div class="kick"><span><i style="background:#00BEDD"></i><i style="background:#FF7038"></i><i style="background:#AC91FF"></i><i style="background:#63DF93"></i><i style="background:#FA83EB"></i></span>FIND SANTA · DAY DAYNUM OF 25</div>
+  <h2 class="big">Found him! 🎅</h2>
+  <div class="ans"><div class="elw"><div class="el"><span class="sym">Va</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" class="alpt-pic">
+  
+  <defs><marker id="alpt-arr-va-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="i-head i-head--deep" d="M1 1 9 5 1 9"/></marker></defs>
+  <rect class="i-bg" width="300" height="330"/>
+  <rect class="i-paper" x="16" y="96" width="152" height="220" rx="16"/><rect class="i-line" x="16" y="96" width="152" height="220" rx="16"/>
+  <path class="i-line" d="M80 108 H104"/>
+  <rect class="i-cream" x="40" y="124" width="118" height="54" rx="12"/><rect class="i-line" x="40" y="124" width="118" height="54" rx="12"/>
+  <text class="t-s" x="52" y="146">Move club</text>
+  <text class="t-s" x="52" y="168">to Tuesday?</text>
+  <path class="i-deep" d="M24 200 H42 L50 208 V222 H24 Z"/>
+  <circle class="i-paper" cx="32" cy="211" r="2.5"/><circle class="i-paper" cx="41" cy="211" r="2.5"/>
+  <rect class="i-deep" x="56" y="192" width="102" height="54" rx="12"/>
+  <text class="t-s t-w" x="68" y="214">Done!</text>
+  <text class="t-s t-w" x="68" y="236">Tue 4 pm</text>
+  <rect class="i-line" x="28" y="272" width="128" height="28" rx="14"/>
+  <rect class="i-paper" x="184" y="88" width="98" height="174" rx="6"/>
+  <path class="i-deep" d="M184 94 Q184 88 190 88 H276 Q282 88 282 94 V114 H184 Z"/>
+  <text class="t-xs t-w" x="208" y="106" text-anchor="middle">Mon</text>
+  <text class="t-xs t-w" x="258" y="106" text-anchor="middle">Tue</text>
+  <path class="i-line" d="M233 114 V262"/>
+  <path class="i-line i-faint" d="M184 150 H282 M184 186 H282 M184 222 H282" stroke-width="1.5"/>
+  <rect class="i-line i-dash" x="191" y="119" width="30" height="26" rx="4"/>
+  <rect class="i-accent" x="240" y="227" width="36" height="30" rx="4"/><rect class="i-line" x="240" y="227" width="36" height="30" rx="4"/>
+  <text class="t-xs" x="258" y="247" text-anchor="middle">Club</text>
+  <g class="alpt-arrows"><path class="i-line i-main" d="M229 132 C244.9 132 258 163.9 258 203 L258 219" marker-end="url(#alpt-arr-va-d)"/></g>
+  <rect class="i-line" x="184" y="88" width="98" height="174" rx="6"/>
+</svg>
+</div><svg class="santa-hat" viewBox="0 0 60 44" aria-hidden="true"><path d="M6 34C10 14 26 2 44 6c6 2 9 8 9 14-8-5-16-3-22 3z" fill="#E4002B"/><rect x="2" y="30" width="44" height="11" fill="#fff"/><circle cx="53" cy="22" r="6" fill="#fff"/></svg></div>
+    <div><h3>Virtual Assistant</h3><p>A voice or chat assistant, such as the one on a phone or smart speaker, that carries out tasks like setting reminders or searching.</p></div></div>
+  <div class="ask"><small>TALK ABOUT IT</small>What should a virtual assistant be allowed to remember about you?</div>
+  <div class="lfoot"><div>AI Awareness Day <u>2027</u></div><span>SWIPE →</span></div>
+</section>
+<section class="sl" id="s4">
+  <div class="glow" style="width:620px;height:620px;right:-220px;top:-200px;background:rgba(215,38,61,.30)"></div>
+  <div class="glow" style="width:560px;height:560px;left:-240px;bottom:-220px;background:rgba(47,125,79,.22)"></div>
+  <div class="lights"></div><div class="snow"></div>
+  <div class="kick"><span><i style="background:#00BEDD"></i><i style="background:#FF7038"></i><i style="background:#AC91FF"></i><i style="background:#63DF93"></i><i style="background:#FA83EB"></i></span>FIND SANTA · DAY DAYNUM OF 25</div>
+  <h2 class="big">Find Santa again <em>tomorrow.</em></h2>
+  <p class="tip">A new riddle every day until 25 December, each hiding in a word on the AI Literacy Periodic Table.</p>
+  <div class="cal25"><i class="done">1</i><i class="next">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="">6</i><i class="">7</i><i class="">8</i><i class="">9</i><i class="">10</i><i class="">11</i><i class="">12</i><i class="">13</i><i class="">14</i><i class="">15</i><i class="">16</i><i class="">17</i><i class="">18</i><i class="">19</i><i class="">20</i><i class="">21</i><i class="">22</i><i class="">23</i><i class="">24</i><i class="">25</i></div>
+  <div class="steps3"><div><b>1</b>Read the riddle</div><div><b>2</b>Open a word’s card</div><div><b>3</b>Ask “Is Santa here?”</div></div>
+  <div class="url">aiawarenessday.co.uk/ai-literacy-periodic-table</div>
+  <div class="lfoot"><div>AI Awareness Day <u>2027</u></div><span>1–25 DECEMBER</span></div>
+</section>
+<script>
+// Lights: a drooping wire with bulbs in the brand colours, as on the Santa card.
+(function () {
+  var W = 1080, n = 13, cols = ['#D7263D', '#F2C14E', '#63DF93', '#00BEDD', '#FA83EB'], s = '<svg viewBox="0 0 ' + W + ' 110" preserveAspectRatio="none">', d = 'M0 18';
+  for (var i = 0; i < n; i++) { var x0 = i * W / n, x1 = (i + 1) * W / n; d += ' Q' + ((x0 + x1) / 2) + ' 52 ' + x1 + ' 18'; }
+  s += '<path d="' + d + '" stroke="#6B6466" stroke-width="3" fill="none"/>';
+  for (var j = 0; j < n; j++) { var x = (j + .5) * W / n; s += '<rect x="' + (x - 7) + '" y="30" width="14" height="10" fill="#8A8485"/><ellipse cx="' + x + '" cy="56" rx="14" ry="19" fill="' + cols[j % 5] + '"/><ellipse cx="' + (x - 5) + '" cy="49" rx="4" ry="6" fill="#fff" opacity=".45"/>'; }
+  document.querySelectorAll('.lights').forEach(function(l){ l.innerHTML = s + '</svg>'; });
+  var snow = '', seed = 7;
+  function r() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  for (var k = 0; k < 46; k++) { var sz = 4 + r() * 9; snow += '<i style="left:' + (r() * 1060) + 'px;top:' + (110 + r() * 1100) + 'px;width:' + sz + 'px;height:' + sz + 'px;opacity:' + (.25 + r() * .5) + '"></i>'; }
+  document.querySelectorAll('.snow').forEach(function(x){ x.innerHTML = snow; });
+  
+})();
+</script>
+</body></html>
