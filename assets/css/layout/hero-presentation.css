@@ -998,7 +998,6 @@
 .santa-strip__invite {
 	margin: 0;
 	padding: .7rem .9rem;
-	border: 1.5px solid rgba(246, 244, 237, .22);
 	background: rgba(14, 46, 31, .55);
 	color: #DDD8CE;
 	font-size: .95rem;
