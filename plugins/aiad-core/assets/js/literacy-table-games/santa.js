@@ -72,6 +72,23 @@
 			return;
 		}
 		var ans = elements[ answer ];
+		// The last riddle (25 December): no "new riddle tomorrow" after it.
+		var lastDay = ( cfg.days || [] ).reduce( function ( m, d ) { return Math.max( m, d[ 0 ] ); }, 0 );
+		var isLast = today.day >= lastDay;
+		function nextLine() { return isLast ? 'That’s the last riddle. Happy Christmas!' : 'A new riddle tomorrow.'; }
+		// A page left open past midnight (a classroom screen overnight) is still on yesterday's riddle: it reloads,
+		// and a guess made on it isn't saved to a day that's over.
+		function dayChanged() {
+			if ( preview ) { return false; }
+			var t = londonToday();
+			return ! ( t.year === cfg.year && 12 === t.month && t.day === today.day );
+		}
+		function reloadIfNewDay() {
+			if ( dayChanged() && ! document.hidden ) { window.location.reload(); return true; }
+			return false;
+		}
+		document.addEventListener( 'visibilitychange', reloadIfNewDay );
+		window.setInterval( reloadIfNewDay, 60000 );
 
 		function decode( s ) {
 			try {
@@ -82,14 +99,31 @@
 		}
 
 		// ---- Saved progress: { days: { "7": { tried: [ "Pr" ], won: true, over: true } } } ----
-		var KEY = 'aiad-santa-' + cfg.year;
-		var store = { days: {} };
-		try {
-			store = JSON.parse( window.localStorage.getItem( KEY ) || '' ) || store;
-		} catch ( e ) {}
-		store.days = store.days || {};
-		var state = store.days[ today.day ] || { tried: [], won: false, over: false };
-		store.days[ today.day ] = state;
+		// An editor's ?santa-day= previews are kept apart from their own play.
+		var KEY = 'aiad-santa-' + cfg.year + ( preview ? '-preview' : '' );
+		// Read fresh from storage, with anything of the wrong shape put right, so damaged data never stops the game.
+		function load() {
+			var s = null;
+			try { s = JSON.parse( window.localStorage.getItem( KEY ) || 'null' ); } catch ( e ) {}
+			if ( ! s || 'object' !== typeof s || Array.isArray( s ) ) { s = {}; }
+			if ( ! s.days || 'object' !== typeof s.days || Array.isArray( s.days ) ) { s.days = {}; }
+			Object.keys( s.days ).forEach( function ( d ) {
+				var x = s.days[ d ];
+				if ( ! x || 'object' !== typeof x ) { delete s.days[ d ]; return; }
+				x.tried = Array.isArray( x.tried ) ? x.tried.filter( function ( t ) { return 'string' === typeof t; } ).slice( 0, 3 ) : [];
+				x.won = true === x.won;
+				x.over = true === x.over || x.won || x.tried.length >= 3;
+			} );
+			s.days[ today.day ] = s.days[ today.day ] || { tried: [], won: false, over: false };
+			return s;
+		}
+		var store = load();
+		var state = store.days[ today.day ];
+		// Another tab played: take its progress before this one adds to it (one game a day, three guesses, not six).
+		function sync() {
+			store = load();
+			state = store.days[ today.day ];
+		}
 		function save() {
 			try {
 				window.localStorage.setItem( KEY, JSON.stringify( store ) );
@@ -101,6 +135,7 @@
 		// Days found in a row, up to today (or yesterday, until today is found).
 		function streak() {
 			var n = 0;
+			if ( state.over && ! state.won ) { return 0; } // Lost today: the streak is already broken.
 			for ( var d = state.won ? today.day : today.day - 1; d >= 1; d-- ) {
 				if ( store.days[ d ] && store.days[ d ].won ) {
 					n++;
@@ -124,8 +159,10 @@
 
 		function marks() {
 			var html = '';
+			// Once found, the marks are the result: a miss for each wrong guess, then Santa's, so a win never looks like a loss.
 			for ( var i = 0; i < 3; i++ ) {
-				html += '<i class="alpt-santa-mark' + ( i >= left() ? ' is-used' : '' ) + '"></i>';
+				var cls = state.won ? ( state.tried[ i ] === ans[ 0 ] ? ' is-found' : state.tried[ i ] ? ' is-used' : '' ) : ( i >= left() ? ' is-used' : '' );
+				html += '<i class="alpt-santa-mark' + cls + '"></i>';
 			}
 			return html;
 		}
@@ -148,14 +185,14 @@
 			var s = streak();
 			q( '[data-alpt-santa-streak]' ).textContent = s > 0 ? s + '-day streak' : '';
 			q( '[data-alpt-santa-marks]' ).innerHTML = marks();
-			q( '[data-alpt-santa-marks]' ).setAttribute( 'aria-label', left() + ' of 3 guesses left' );
+			q( '[data-alpt-santa-marks]' ).setAttribute( 'aria-label', state.won ? 'Found in ' + state.tried.length + ' of 3 guesses' : left() + ' of 3 guesses left' );
 			q( '[data-alpt-santa-marks]' ).setAttribute( 'role', 'img' );
 			hintOut.className = 'alpt-santa__hint';
 			if ( state.won ) {
 				hintOut.classList.add( 'is-warm' );
-				hintOut.textContent = 'Found in ' + ans[ 1 ] + '. A new riddle tomorrow.';
+				hintOut.textContent = 'Found in ' + ans[ 1 ] + '. ' + nextLine();
 			} else if ( state.over ) {
-				hintOut.textContent = 'Santa was hiding in ' + ans[ 1 ] + '. A new riddle tomorrow.';
+				hintOut.textContent = 'Santa was hiding in ' + ans[ 1 ] + '. ' + nextLine();
 			} else if ( state.tried.length ) {
 				var last = state.tried[ state.tried.length - 1 ];
 				var e = elements[ indexOf( last ) ];
@@ -237,6 +274,12 @@
 			panelTile.appendChild( santaPic );
 		}
 		var shownIndex = -1;
+		window.addEventListener( 'storage', function ( ev ) {
+			if ( KEY !== ev.key ) { return; }
+			sync();
+			renderTop();
+			if ( shownIndex >= 0 ) { renderSlot( shownIndex ); }
+		} );
 
 		function el( tag, cls, text ) {
 			var n = document.createElement( tag );
@@ -262,15 +305,27 @@
 			var s = streak();
 			return 'AI Advent · Find Santa · Day ' + today.day + '\n' + squares + ( s > 1 ? '  🔥 ' + s : '' ) + '\n' + cfg.share.replace( /^https?:\/\//, '' ).replace( /\/$/, '' );
 		}
+		// The time of day in the UK, whatever the reader's own time zone.
+		function londonClock( t ) {
+			try {
+				var o = {};
+				new Intl.DateTimeFormat( 'en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' } ).formatToParts( new Date( t ) ).forEach( function ( p ) { o[ p.type ] = parseInt( p.value, 10 ); } );
+				return o.hour * 3600 + o.minute * 60 + o.second;
+			} catch ( e ) {
+				var d = new Date( t );
+				return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
+			}
+		}
+		// Time to the next UK midnight, right on the days the clocks change too.
 		function countdown( out ) {
-			var parts = londonToday();
-			void parts;
-			var now = new Date();
-			var mid = new Date( now );
-			mid.setHours( 24, 0, 0, 0 );
-			var s = Math.max( 0, Math.floor( ( mid - now ) / 1000 ) );
+			var now = Date.now();
+			var at = now + ( 86400 - londonClock( now ) ) * 1000;
+			var off = londonClock( at );
+			at += off < 43200 ? -off * 1000 : ( 86400 - off ) * 1000;
+			var s = Math.max( 0, Math.round( ( at - now ) / 1000 ) );
 			out.textContent = Math.floor( s / 3600 ) + 'h ' + String( Math.floor( s % 3600 / 60 ) ).padStart( 2, '0' ) + 'm';
 		}
+		var ticking = null;
 		function foundPanel() {
 			var box = el( 'div', 'alpt-santa-found' );
 			box.appendChild( el( 'h3', '', 'You found Santa!' ) );
@@ -305,11 +360,17 @@
 				}
 			} );
 			box.appendChild( copy );
-			var next = el( 'p', 'alpt-santa-found__next', 'A new riddle in ' );
-			var c = el( 'strong' );
-			countdown( c );
-			next.append( c, '.' );
-			box.appendChild( next );
+			if ( isLast ) {
+				box.appendChild( el( 'p', 'alpt-santa-found__next', nextLine() ) );
+			} else {
+				var next = el( 'p', 'alpt-santa-found__next', 'A new riddle in ' );
+				var c = el( 'strong' );
+				countdown( c );
+				next.append( c, '.' );
+				box.appendChild( next );
+				clearInterval( ticking );
+				ticking = setInterval( function () { if ( c.isConnected ) { countdown( c ); } else { clearInterval( ticking ); } }, 30000 );
+			}
 			return box;
 		}
 
@@ -339,7 +400,7 @@
 					slot.appendChild( foundPanel() );
 				} else {
 					var m = el( 'p', 'alpt-santa-check__msg', 'Santa was hiding here today.' );
-					m.appendChild( el( 'small', '', 'A new riddle tomorrow.' ) );
+					m.appendChild( el( 'small', '', nextLine() ) );
 					slot.appendChild( m );
 				}
 				return;
@@ -363,7 +424,13 @@
 
 		function check( index ) {
 			var e = elements[ index ];
+			if ( reloadIfNewDay() ) {
+				return;
+			}
+			sync();
 			if ( state.over || state.tried.indexOf( e[ 0 ] ) !== -1 ) {
+				renderTop();
+				renderSlot( index );
 				return;
 			}
 			state.tried.push( e[ 0 ] );
@@ -388,6 +455,8 @@
 				slot.appendChild( msg );
 				var open = el( 'a', 'alpt-btn alpt-btn--santa', 'Open ' + ans[ 1 ] );
 				open.href = '#element-' + ans[ 0 ].toLowerCase();
+				// The answer's card opens from the link: keyboard focus follows to its message instead of the page top.
+				open.addEventListener( 'click', function () { setTimeout( focusSlot, 350 ); } );
 				slot.appendChild( open );
 			} else {
 				msg.appendChild( el( 'small', '', warmth( e[ 0 ] ) ) );
@@ -442,10 +511,15 @@
 				close.addEventListener( 'click', closeBoard );
 				bar.append( hb, close );
 				board.appendChild( bar );
-				board.addEventListener( 'keydown', function ( ev ) {
-					if ( 'Escape' === ev.key ) {
+				// A click on the board's background keeps focus on the board, so Escape still closes it.
+				board.tabIndex = -1;
+				document.addEventListener( 'keydown', function ( ev ) {
+					if ( 'Escape' === ev.key && board && ! board.hidden ) {
+						ev.preventDefault();
 						closeBoard();
 					}
+				} );
+				board.addEventListener( 'keydown', function ( ev ) {
 					// Keep focus on the board's two buttons.
 					if ( 'Tab' === ev.key ) {
 						var f = board.querySelectorAll( 'button' );

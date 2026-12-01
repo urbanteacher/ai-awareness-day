@@ -685,7 +685,8 @@
 
 	// While a game that uses the table is open, a tap on a tile picks it instead of opening its card.
 	root.addEventListener( 'click', function ( ev ) {
-		if ( ! mode || ! mode.board || bar.hidden ) { return; }
+		// Folded, the bar steps aside: a tap opens the card as usual (to read it, or to play Find Santa).
+		if ( ! mode || ! mode.board || bar.hidden || bar.classList.contains( 'is-min' ) ) { return; }
 		var t = ev.target.closest && ev.target.closest( '[data-alpt-el]' );
 		if ( ! t ) { return; }
 		var e = elements[ parseInt( t.getAttribute( 'data-alpt-el' ), 10 ) ];
