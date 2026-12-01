@@ -69,16 +69,15 @@
 </style>
 </head>
 <body>
-<p class="mock-bar"><strong>Mock:</strong> the compound challenge bar, same layout, with new games inside. Switch games in the bar. Tap tiles on the table to play.</p>
+<p class="mock-bar"><strong>Mock:</strong> the compound challenge bar, same layout, with three games in place of the compound challenge. Switch games in the bar. Tap tiles on the table to play.</p>
 <div class="table" data-table></div>
 
 <div class="alpt-lab" role="region" aria-label="The challenge">
   <div class="alpt-lab__inner">
     <div class="alpt-lab__head">
-      <p class="alpt-lab__title"><span data-title>The compound challenge</span> <span class="alpt-lab__count" data-count></span></p>
+      <p class="alpt-lab__title"><span data-title>Compoundle</span> <span class="alpt-lab__count" data-count></span></p>
       <div class="modes" role="group" aria-label="Choose a game" data-modes>
-        <button aria-pressed="true" data-mode="compound">Compounds</button>
-        <button aria-pressed="false" data-mode="dle">Compoundle<span class="new">DAILY</span></button>
+        <button aria-pressed="true" data-mode="dle">Compoundle<span class="new">DAILY</span></button>
         <button aria-pressed="false" data-mode="match">Match it<span class="new">NEW</span></button>
         <button aria-pressed="false" data-mode="mystery">Mystery word<span class="new">DAILY</span></button>
       </div>
@@ -88,7 +87,7 @@
     <div class="past" data-past hidden></div>
     <ol class="alpt-lab__slots" data-slots aria-label="Chosen elements"></ol>
     <div class="alpt-lab__actions">
-      <button type="button" class="alpt-btn alpt-btn--ink" data-go disabled>Combine</button>
+      <button type="button" class="alpt-btn alpt-btn--ink" data-go disabled>Check</button>
       <button type="button" class="alpt-btn" data-clear>Clear</button>
       <button type="button" class="alpt-btn" data-hint><span class="alpt-lab__hint-icon" aria-hidden="true">?</span>Hint</button>
       <button type="button" class="alpt-btn" data-end>End challenge</button>
@@ -139,23 +138,6 @@
   }
   function only(list) { Object.keys(tiles).forEach(function (s) { tiles[s].classList.toggle('is-dim', list.indexOf(s) === -1); }); }
   var timer = null;
-
-  // ---- Compounds: today's challenge, as it is now ----
-  var compound = (function () {
-    var ans = ['Cb', 'Ha'], pick = [];
-    function draw() { slots(pick, 4); ui.go.disabled = pick.length < 2; Object.keys(tiles).forEach(function (s) { tiles[s].classList.toggle('is-picked', pick.indexOf(s) !== -1); }); }
-    return {
-      start: function () {
-        pick = ['Cb']; ui.title.textContent = 'The compound challenge'; ui.count.textContent = 'Primary: 0/8'; ui.go.textContent = 'Combine';
-        ui.target.innerHTML = 'Finding a primary compound with 2 elements, including Chatbot (Cb). The answer is among the bright tiles. Looks like: A helper app tells you a “fact” about your town that isn’t true.';
-        only(['Cb', 'Ha', 'Ll', 'Pr', 'Va', 'Rc', 'Ai', 'Gr']); ui.msg.textContent = 'The clue element is in the mix. Add the others from the bright tiles, then press Combine.'; draw();
-      },
-      tap: function (s) { var i = pick.indexOf(s); if (i !== -1) pick.splice(i, 1); else if (pick.length < 4) pick.push(s); draw(); },
-      go: function () { ui.msg.textContent = pick.slice().sort().join() === ans.slice().sort().join() ? 'You made Confident but Wrong!' : 'Not a compound yet. Try another mix.'; },
-      clear: function () { pick = []; draw(); },
-      hint: function () { ui.msg.textContent = 'Hint: it’s made up, but sounds sure of itself.'; }
-    };
-  })();
 
   // ---- Compoundle: today's compound in six guesses; the table is the keyboard ----
   var dle = (function () {
@@ -251,7 +233,7 @@
     };
   })();
 
-  var modes = { compound: compound, dle: dle, match: match, mystery: mystery }, mode = compound;
+  var modes = { dle: dle, match: match, mystery: mystery }, mode = dle;
   document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () {
     document.querySelectorAll('[data-mode]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
     reset(); mode = modes[b.dataset.mode]; mode.start();
@@ -259,7 +241,7 @@
   q('[data-go]').addEventListener('click', function () { mode.go(); });
   q('[data-clear]').addEventListener('click', function () { mode.clear(); });
   q('[data-hint]').addEventListener('click', function () { mode.hint(); });
-  compound.start();
+  dle.start();
 })();
 </script>
 </body>
