@@ -20,6 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * today's first unfinished game, so the games aren't only found far down the page. Hidden until daily.js runs.
  */
 function aiad_render_literacy_games_link(): string {
+	// Hidden through December, while Find Santa has the top of the page: it appears from 1 January 2027 (UK date).
+	if ( wp_date( 'Y-m-d', null, new DateTimeZone( 'Europe/London' ) ) < '2027-01-01' ) {
+		return '';
+	}
 	ob_start();
 	?>
 <div class="alpt-gamelink" data-alpt-gamelink hidden>
