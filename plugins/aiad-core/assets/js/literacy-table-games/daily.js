@@ -247,7 +247,7 @@
 		}
 		var api = {
 			key: 'dle', board: true,
-			rules: [ 'Compoundle', '<li>Read the clue: what today’s compound looks like in real life.</li><li>Tap the elements you think it’s made of on the table.</li><li>Press Check. Each one turns <span class="alpt-grules__ex is-hit">green</span> if it’s in the compound, <span class="alpt-grules__ex is-near">amber</span> if it’s in the right family, or grey if it isn’t.</li><li>The table keeps your marks. Six tries, and a new compound every day.</li>' ],
+			rules: [ 'Compoundle', '<li>Read the clue: what today’s compound looks like in real life.</li><li>Tap the elements you think it’s made of on the table.</li><li>Press Check. Each one turns <span class="alpt-grules__ex is-hit">green</span> if it’s in the compound, <span class="alpt-grules__ex is-near">orange</span> if it’s in the right family, or grey if it isn’t.</li><li>The table keeps your marks. Six tries, and a new compound every day.</li>' ],
 			status: function () { return st.over ? ( st.win ? 'Done today: ' + st.tries.length + '/6' : 'Done today' ) : st.tries.length ? 'Playing: ' + st.tries.length + '/6' : 'New today'; },
 			start: function () {
 				ui.clue.innerHTML = '<small>Today’s compound · ' + word( n ) + ' elements</small>' + esc( ans[ 8 ] );
@@ -442,7 +442,7 @@
 		rulesCard.innerHTML = '<h3 id="alpt-grules-title">How to play ' + esc( m.rules[ 0 ] ) + '</h3><ol>' + m.rules[ 1 ] + '</ol><button type="button" class="alpt-gbar__go" data-alpt-grules-ok>Play</button>';
 		rulesBox.hidden = false;
 		rulesCard.querySelector( '[data-alpt-grules-ok]' ).addEventListener( 'click', closeRules );
-		rulesCard.querySelector( '[data-alpt-grules-ok]' ).focus();
+		rulesCard.querySelector( '[data-alpt-grules-ok]' ).focus( { preventScroll: true } );
 	}
 	function closeRules() {
 		rulesBox.hidden = true;
@@ -465,6 +465,12 @@
 			var play = section.querySelector( '[data-alpt-game-play="' + k + '"]' );
 			if ( play ) { play.textContent = done ? 'See result' : 0 === status.indexOf( 'Playing' ) ? 'Carry on' : 'Play'; }
 		} );
+		var strip = document.querySelector( '[data-alpt-gamelink]' );
+		if ( strip ) {
+			var keys = Object.keys( games ), n = keys.filter( function ( k ) { return 0 === games[ k ].status().indexOf( 'Done' ); } ).length;
+			strip.querySelector( '[data-alpt-gamelink-status]' ).textContent = n + ' of ' + keys.length + ' done today';
+			strip.querySelector( '[data-alpt-gamelink-play]' ).textContent = n === keys.length ? 'See today’s results' : n ? 'Carry on' : 'Play today’s games';
+		}
 	}
 	function setHeight() {
 		document.documentElement.style.setProperty( '--alpt-gbar-h', bar.hidden ? '0px' : bar.offsetHeight + 'px' );
@@ -496,15 +502,29 @@
 	Array.prototype.forEach.call( section.querySelectorAll( '[data-alpt-game-play]' ), function ( b ) {
 		var key = b.getAttribute( 'data-alpt-game-play' );
 		if ( ! games[ key ] ) { b.closest( 'li' ).hidden = true; return; }
-		b.addEventListener( 'click', function () {
-			open( key );
-			// Bring the table into view above the bar, for the games played on it.
-			if ( games[ key ].board ) {
-				var grid = root.querySelector( '.alpt-grid' );
-				if ( grid ) { grid.scrollIntoView( { behavior: 'smooth', block: 'start' } ); }
-			}
-		} );
+		b.addEventListener( 'click', function () { play( key ); } );
 	} );
+	// Open a game and, for the games played on it, bring the table into view above the bar. The scroll waits until the
+	// bar (and the rules sheet, shown the first time, which takes focus) is in place: either stops a smooth scroll under way.
+	function play( key ) {
+		open( key );
+		if ( games[ key ].board ) {
+			var grid = root.querySelector( '.alpt-grid' );
+			if ( grid ) { window.setTimeout( function () { grid.scrollIntoView( { behavior: 'smooth', block: 'start' } ); }, 60 ); }
+		}
+	}
+	function nextGame() {
+		return Object.keys( games ).filter( function ( k ) { return 0 !== games[ k ].status().indexOf( 'Done' ); } )[ 0 ];
+	}
+	// The strip near the top of the page: today's first unfinished game, or the results once all are done.
+	var link = document.querySelector( '[data-alpt-gamelink]' );
+	if ( link ) {
+		link.querySelector( '[data-alpt-gamelink-play]' ).addEventListener( 'click', function () {
+			var k = nextGame();
+			if ( k ) { play( k ); } else { section.scrollIntoView( { behavior: 'smooth', block: 'start' } ); }
+		} );
+		link.hidden = false;
+	}
 	Array.prototype.forEach.call( bar.querySelectorAll( '[data-alpt-g-tab]' ), function ( t ) {
 		t.addEventListener( 'click', function () { open( t.getAttribute( 'data-alpt-g-tab' ) ); } );
 	} );

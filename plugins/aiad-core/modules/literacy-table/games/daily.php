@@ -16,6 +16,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * A short strip near the top of the table's page (after the word of the week, or Find Santa in December) that opens
+ * today's first unfinished game, so the games aren't only found far down the page. Hidden until daily.js runs.
+ */
+function aiad_render_literacy_games_link(): string {
+	ob_start();
+	?>
+<div class="alpt-gamelink" data-alpt-gamelink hidden>
+	<div class="alpt-gamelink__text">
+		<p class="alpt-gamelink__label"><?php esc_html_e( 'Daily games · new every day', 'aiad-core' ); ?></p>
+		<p class="alpt-gamelink__names"><?php esc_html_e( 'Compoundle, Match it and Mystery word', 'aiad-core' ); ?></p>
+		<div class="alpt-gamelink__status" data-alpt-gamelink-status></div>
+	</div>
+	<button type="button" class="alpt-btn alpt-btn--ink" data-alpt-gamelink-play><?php esc_html_e( 'Play today’s games', 'aiad-core' ); ?></button>
+</div>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
  * The daily games section, the games bar and the rules sheet.
  */
 function aiad_render_literacy_games(): string {

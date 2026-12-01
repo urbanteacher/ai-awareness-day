@@ -1299,7 +1299,8 @@ function aiad_render_literacy_week(): string {
 <?php if ( $aiad_away ) : ?></div><?php endif; ?>
 	<?php
 	// From 1 to 25 December the table's own page has the Find Santa riddle in this card's place (santa.php).
-	return (string) ob_get_clean() . ( $aiad_away ? '' : aiad_render_literacy_santa() );
+	// After it, a strip that opens the daily games (games/daily.php).
+	return (string) ob_get_clean() . ( $aiad_away ? '' : aiad_render_literacy_santa() . aiad_render_literacy_games_link() );
 }
 
 /**
