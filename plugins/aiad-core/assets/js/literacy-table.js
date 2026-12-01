@@ -975,6 +975,12 @@
 			return ( el[ 0 ] + ' ' + el[ 1 ] + ' ' + el[ 3 ] ).toLowerCase().indexOf( query ) !== -1;
 		}
 
+		// The daily games (literacy-table-games/daily.js) need every tile showing: they ask for the filters to be cleared.
+		root.addEventListener( 'alpt:clear-filters', function () {
+			if ( ! family && ! themeFilter && ! eraFilter && ! ( search && search.value ) ) { return; }
+			family = ''; themeFilter = ''; eraFilter = ''; if ( search ) { search.value = ''; }
+			applyFilter();
+		} );
 		function applyFilter() {
 			var query = search ? search.value.trim().toLowerCase() : '';
 			var shown = 0;
