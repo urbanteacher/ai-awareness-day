@@ -956,6 +956,8 @@
 	letter-spacing: .14em;
 	text-transform: uppercase;
 }
+.santa-strip__side { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; max-width: 19rem; }
+.santa-strip__invite { margin: 0; color: #DDD8CE; font-size: .95rem; line-height: 1.45; }
 .santa-strip__cta {
 	display: inline-block;
 	padding: .85rem 1.4rem;
@@ -976,6 +978,6 @@
 	.santa-strip__tile { width: 58px; height: 58px; }
 	.santa-strip__tile b { font-size: 2.5rem; }
 	.santa-strip__hat { width: 44px; left: 14px; }
-	.santa-strip__cta { grid-column: 1 / -1; justify-self: start; }
+	.santa-strip__side { grid-column: 1 / -1; max-width: none; }
 	.santa-strip__holly { display: none; }
 }

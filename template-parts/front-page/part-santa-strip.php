@@ -64,7 +64,10 @@ $aiad_lights = array( '#D7263D', '#F2C14E', '#63DF93', '#00BEDD', '#FA83EB' );
 				<p class="santa-strip__riddle"><span class="santa-strip__riddle-label"><?php esc_html_e( 'Today’s riddle', 'ai-awareness-day' ); ?></span> <?php echo esc_html( $aiad_riddle ); ?></p>
 			<?php endif; ?>
 		</div>
-		<a class="santa-strip__cta" href="<?php echo esc_url( aiad_literacy_table_url() ); ?>"><?php esc_html_e( 'Find Santa on the table', 'ai-awareness-day' ); ?></a>
+		<div class="santa-strip__side">
+			<p class="santa-strip__invite"><?php esc_html_e( 'Take part in our festive AI literacy challenge: 25 riddles, one a day until Christmas, each hiding in a word on the table. Three guesses a day, a streak to keep, and Show to class to play it together on the board.', 'ai-awareness-day' ); ?></p>
+			<a class="santa-strip__cta" href="<?php echo esc_url( aiad_literacy_table_url() ); ?>"><?php esc_html_e( 'Find Santa on the table', 'ai-awareness-day' ); ?></a>
+		</div>
 		<svg class="santa-strip__holly" viewBox="0 0 90 60" aria-hidden="true"><path d="M45 34C34 20 18 22 6 14c4 10 0 16 6 22-6 2-8 6-6 10 12-6 26 0 39-12z" fill="#2F7D4F"/><path d="M45 34C56 20 72 22 84 14c-4 10 0 16-6 22 6 2 8 6 6 10-12-6-26 0-39-12z" fill="#1F6A40"/><circle cx="40" cy="38" r="6" fill="#D7263D"/><circle cx="51" cy="37" r="6" fill="#E4314A"/><circle cx="45.5" cy="46" r="6" fill="#C21D33"/></svg>
 	</div>
 </section>
