@@ -39,7 +39,7 @@ function aiad_migrate_december_2026_newsletter(): void {
 			'post_type'    => 'timeline',
 			'post_status'  => 'publish',
 			'post_name'    => $slug,
-			'post_title'   => 'December Newsletter: Five-Year-Olds Will Learn to Spot Fake News, and Teenagers Will Learn About AI. Are You Ready?',
+			'post_title'   => 'December Newsletter: Are We Ready for the AI Curriculum Shake-Up?',
 			'post_excerpt' => 'The Prime Minister says humans must stay in control of AI, media literacy starts from age five, and the DfE is consulting on safety checks for school AI. Plus a taste of the AI Literacy Periodic Table, Find Santa and one month to the National AI Conversation.',
 			'post_content' => '',
 		)
