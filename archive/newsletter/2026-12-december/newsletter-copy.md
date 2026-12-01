@@ -115,6 +115,12 @@ The National AI Conversation is our biggest season yet, and for the first time w
 
 Button: **Talk to us about partnering** → https://aiawarenessday.co.uk/#contact
 
+## Three quick ways to get involved
+
+- **Planning on leading a debate next year?** Let us know: we’re more than willing to support you. Email [info@aiawarenessday.co.uk](mailto:info@aiawarenessday.co.uk) or simply reply to this email.
+- **Before term ends:** take the [free AI audit](https://aiawarenessday.co.uk/timeline/ai-risk-readiness-benchmark/) (10–15 minutes, anonymous) and see where your school stands.
+- **Follow us on Instagram** at [@aiawarenessday](https://www.instagram.com/aiawarenessday/) for a big question a week, and share your hot take on AI by inviting us as a collaborator.
+
 ## Coming up
 
 [06-coming-up.png] Alt text: Coming up: mark your calendar. 1 to 25 December, Find Santa on the periodic table. 1 January 2027, the National Conversation opens. 29 April 2027, AI Awareness Day.

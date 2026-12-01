@@ -56,6 +56,10 @@ P('<strong>The crazy week in AI.</strong> Seven stories from one week, in plain 
 H('Partner with us'); I('12-partner-with-us','Partner with us. Join the loop: we’re welcoming new partners and sponsors for AI Awareness Day 2027. The five theme tiles in a ring, with one open place marked Your organisation.')
 P('The National AI Conversation is our biggest season yet, and for the first time we’re inviting organisations to support the campaign directly, as partners and sponsors: from contributing resources to supporting the National Debate Network, or even sponsoring the day itself. If that sounds like your organisation, get in touch through our contact form (choose “Organisation”) or simply reply to this email.')
 B('Talk to us about partnering',SITE+'/#contact')
+H('Three quick ways to get involved')
+L(['<strong>Planning on leading a debate next year?</strong> Let us know: we’re more than willing to support you. Email '+A('info@aiawarenessday.co.uk','mailto:info@aiawarenessday.co.uk')+' or simply reply to this email.',
+   '<strong>Before term ends:</strong> take the '+A('free AI audit',SITE+'/timeline/ai-risk-readiness-benchmark/')+' (10–15 minutes, anonymous) and see where your school stands.',
+   '<strong>Follow us on Instagram</strong> at '+A('@aiawarenessday','https://www.instagram.com/aiawarenessday/')+' for a big question a week, and share your hot take on AI by inviting us as a collaborator.'])
 H('Coming up'); I('06-coming-up','Coming up: mark your calendar. 1 to 25 December, Find Santa on the periodic table. 1 January 2027, the National Conversation opens. 29 April 2027, AI Awareness Day.')
 L(['<strong>1–25 December:</strong> Find Santa, a riddle a day on the periodic table','<strong>1 January 2027:</strong> the National AI Conversation opens','<strong>4 and 7 February 2027:</strong> the AI safety and national curriculum consultations close','<strong>Thursday 29 April 2027:</strong> AI Awareness Day','<strong>Summer 2027:</strong> the new national curriculum is due to be published'])
 P('Thank you for everything you’ve done with us this year. Have a restful break, and we’ll see you in January.')
@@ -70,6 +74,8 @@ def block(k,v,site):
 # On the website there is no email to reply to.
 WEB={' or simply reply to this email.':'.','Which word would you put on your board first? Just reply and tell us.':'Which word would you put on your board first? Tell us on <a href="https://www.instagram.com/aiawarenessday/">Instagram</a> or LinkedIn.'}
 def web(v):
+    if isinstance(v,list):
+        return [web(i) for i in v]
     if isinstance(v,str):
         for a,b in WEB.items(): v=v.replace(a,b)
     return v
