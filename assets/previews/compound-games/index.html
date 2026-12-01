@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table games · AI Literacy Periodic Table (mock)</title>
+<link rel="stylesheet" href="../../css/base/fonts.css">
+<link rel="stylesheet" href="../../css/base/tokens.css">
+<script>
+// Snapshot of the table for the game mocks (elements: sym, name, family, def; compounds: name, syms, level, example, what).
+window.TABLE = {"families": {"foundations": "Foundations", "generative": "Generative AI", "predictive": "Predictive & Analytical AI", "agents": "Autonomous AI Agents", "automation": "Automation & Workflow AI", "governance": "Governance & Ethics", "infra": "Infrastructure & Ops"}, "elements": [["Ai", "Artificial Intelligence", "foundations", "Computer systems, built and used by people, that do tasks we once thought only humans could do, such as translating text, recognising faces in photos or recommending what to watch next."], ["Ls", "Latent Space", "foundations", "The space of numbers inside a model where each input is placed as a point, so similar things, such as ‘cat’ and ‘kitten’, end up close together. Each point is an embedding (Em)."], ["Rsi", "Recursive Self-Improvement", "foundations", "AI helping to build better AI, which could then build better AI still. The idea dates from 1965; today, AI companies already use their own models to help train and test the next ones."], ["Si", "Superintelligence", "foundations", "A hypothetical AI that would far surpass the best human minds in almost every field. Experts disagree on whether, or when, it could arrive."], ["Agi", "Artificial General Intelligence", "foundations", "A hypothetical AI able to match or exceed human ability across almost any intellectual task, rather than excelling in one narrow domain."], ["Ml", "Machine Learning", "foundations", "A branch of AI where systems learn patterns from data instead of following hand-written rules."], ["Dl", "Deep Learning", "foundations", "Machine learning using neural networks with many layers — the approach behind most modern breakthroughs in vision, speech and language."], ["Nn", "Neural Network", "foundations", "A model made of layers of connected nodes, loosely inspired by the brain, that learns by adjusting the strength of its connections."], ["Al", "Algorithm", "foundations", "A step-by-step set of instructions for solving a problem; in machine learning, the method a system uses to learn from data."], ["Md", "Model", "foundations", "What you get after an algorithm has learned from data: the trained program that turns an input, such as a question or a photo, into an output."], ["Tr", "Training", "foundations", "The process of feeding data to a model and adjusting its internal settings until its outputs improve."], ["If", "Inference", "foundations", "Using a trained model to make predictions or generate output on new inputs — the “running” phase after training."], ["Pm", "Parameters", "foundations", "The millions, billions or even trillions of numbers inside a model that it adjusts as it learns, like dials being tuned. A model’s size is often quoted in parameters."], ["Tk", "Token", "foundations", "The small chunk of text — a word, part of a word or a symbol — that language models read and write."], ["Em", "Embedding", "foundations", "A list of numbers that represents the meaning of text, images or other data, so that similar things sit close together."], ["Tf", "Transformer", "foundations", "The design behind today’s large language models, introduced in 2017. Its “attention” lets it weigh up how each word in a passage relates to every other word."], ["Fm", "Foundation Model", "foundations", "A large model trained on broad data that can be adapted to many different tasks, rather than built for just one."], ["Ll", "Large Language Model", "generative", "An AI model trained on huge amounts of text to predict the next word (token), which lets it generate replies, summaries and translations – the kind of model behind most chatbots."], ["Ga", "Generative AI", "generative", "AI that creates new content — text, images, audio, video or code — rather than only analysing existing data."], ["Pr", "Prompt", "generative", "The instruction or input you give a generative model to get a response."], ["Pe", "Prompt Engineering", "generative", "The craft of writing and structuring prompts to get more accurate, useful and consistent outputs."], ["Cw", "Context Window", "generative", "The maximum amount of text, measured in tokens, that a model can take into account at once."], ["Mm", "Multimodal AI", "generative", "A model that can take in or produce more than one type of data, such as text, images and audio together."], ["Df", "Diffusion Model", "generative", "A generative model trained on pictures that have had random speckles (‘noise’) added, so it learns to remove the noise. To make a new picture, it starts from pure noise and cleans it up step by step."], ["Gn", "Generative Adversarial Network", "generative", "Two networks in competition — one generates content, the other judges it — until the output looks realistic."], ["Ti", "Text-to-Image", "generative", "AI that makes a picture from a written description, such as ‘a fox reading a book in a library, cartoon style’. The tool fills in many details you did not ask for."], ["Ts", "Text-to-Speech", "generative", "Converting written text into natural-sounding synthetic speech."], ["Ft", "Fine-Tuning", "generative", "Taking a model that has already been trained on lots of general data and training it a bit more on a smaller set of examples, such as medical notes, so it does better at one job."], ["Rg", "Retrieval-Augmented Generation", "generative", "Retrieval-augmented generation (RAG): a system first looks up relevant documents, such as a school’s policies, and gives them to the model so its answer can draw on them. The answer can still be wrong."], ["Te", "Temperature", "generative", "A setting that controls randomness in output: low is focused and predictable, high is varied and creative."], ["Ct", "Chain-of-Thought", "generative", "Asking a model to write out steps before its final answer, which often improves results. The written steps may not show how the answer was really produced. Compare Reasoning Model (Rm)."], ["Fs", "Few-Shot Learning", "generative", "Showing a model a handful of examples in the prompt so it can pick up a new task without retraining."], ["Rm", "Reasoning Model", "generative", "A model trained to spend extra computation “thinking” through a problem before answering, improving maths, coding and logic."], ["Sd", "Synthetic Data", "generative", "Artificially generated data used to train or test models when real data is scarce, sensitive or expensive."], ["Ha", "Hallucination", "generative", "When an AI produces confident-sounding information that is false or made up, such as a book that does not exist. It happens mainly because the model predicts likely-sounding words rather than checking facts."], ["Dk", "Deepfake", "generative", "Realistic AI-made or edited video, audio or images showing people saying or doing things they never did. Sexual fakes of under-18s are illegal; if you see one, tell a trusted adult or use Childline’s Report Remove."], ["Vc", "Vibe Coding", "generative", "Building software by describing what you want in plain language and accepting the code an AI tool writes, often without reading or checking it closely."], ["Ce", "Context Engineering", "generative", "Structuring everything you give an AI, including background documents, rules and examples, rather than relying on a single clever prompt."], ["Gv", "Generative Video", "generative", "AI that creates video clips from a text description, an image or another video."], ["Sp", "AI Slop", "generative", "Low-effort, mass-produced AI text, images and videos that flood social media and search results."], ["2d", "2D Design", "generative", "Flat designs such as drawings, logos, layouts and laser-cut parts. AI tools can now suggest, generate and refine them."], ["3d", "3D Design & CAD", "generative", "Designing objects in three dimensions with computer-aided design (CAD) software, ready to model, 3D print or manufacture. AI can generate and improve designs."], ["Su", "Supervised Learning", "predictive", "Training a model on labelled examples, where every input comes with the correct answer, such as thousands of photos each tagged ‘cat’ or ‘dog’."], ["Un", "Unsupervised Learning", "predictive", "Training a model to find patterns or groups in data that has no labels, such as sorting songs by how similar they sound, without being given the right answers. Contrast with supervised learning."], ["Rr", "Regression", "predictive", "Predicting a continuous number, such as a price, a demand level or a temperature."], ["Cl", "Classification", "predictive", "Assigning inputs to categories, such as spam or not spam, fraudulent or genuine."], ["Cu", "Clustering", "predictive", "Grouping similar items together when no one has said in advance what the groups should be, such as a shop sorting customers by what they tend to buy."], ["Dt", "Decision Tree", "predictive", "A model that makes predictions through a flowchart of yes/no questions about the data."], ["Rf", "Random Forest", "predictive", "Many decision trees combined, whose collective vote gives a more robust prediction than any single tree."], ["Gb", "Gradient Boosting", "predictive", "Building many small models one after another, each fixing the mistakes of the one before, so together they make good predictions from tables of data."], ["Fe", "Feature Engineering", "predictive", "Selecting and transforming raw data into inputs (features) that help a model predict well."], ["Of", "Overfitting", "predictive", "When a model memorises its training data so closely that it performs poorly on new, unseen data."], ["Fc", "Forecasting", "predictive", "Predicting future values — sales, demand, traffic — from historical patterns."], ["Tm", "Time Series", "predictive", "Data recorded at regular times, such as daily temperatures or weekly attendance, and the methods for spotting its trends and repeating patterns."], ["Ad", "Anomaly Detection", "predictive", "Spotting unusual data points or behaviour, such as fraud, equipment faults or security breaches."], ["Pa", "Predictive Analytics", "predictive", "Using historical data and statistical models to estimate what is likely to happen next."], ["Ps", "Prescriptive Analytics", "predictive", "Going beyond predicting what will happen to recommending the best action to take."], ["Rc", "Recommendation Engine", "predictive", "A system that suggests products, content or actions based on a person’s behaviour and preferences."], ["Ch", "Churn Prediction", "predictive", "Identifying which customers are likely to leave, so a business can act before they do."], ["Sa", "Sentiment Analysis", "predictive", "Detecting the emotional tone — positive, negative or neutral — in text such as reviews or social posts."], ["Np", "Natural Language Processing", "predictive", "Natural language processing (NLP) is the field of AI that builds systems to process, analyse and produce human language, such as translation apps, spellcheckers and voice assistants."], ["Cv", "Computer Vision", "predictive", "The field of AI that lets machines interpret images and video, from recognising faces to spotting defects on a production line."], ["Ge", "Generative Engine Optimisation", "predictive", "Writing and arranging web content so that AI chatbots and AI search answers are more likely to mention or link to it, like a business trying to appear first in Google results. Also called answer engine optimisation."], ["Ag", "AI Agent", "agents", "A system that uses an AI model to pursue a goal by deciding on and taking actions, not just answering questions."], ["Ac", "Agentic AI", "agents", "AI that can plan, use tools and carry out several steps of a job by itself, with a person checking in only now and then."], ["Au", "Autonomy", "agents", "How much an AI system can decide and do on its own before a human needs to step in."], ["Pl", "Planning", "agents", "An agent breaking a goal down into ordered steps and deciding what to do next."], ["Me", "Memory", "agents", "How an AI tool stores information to use later, either during one task (short-term) or between separate conversations (long-term), such as a chatbot saving your name."], ["Fn", "Function Calling", "agents", "A way for an AI model to ask other software, such as a calculator, a search engine or a booking system, to do a job; the app around the model runs the request. Also called tool use."], ["Ra", "ReAct", "agents", "A pattern where an agent alternates between reasoning about a problem and acting with tools (Reason + Act)."], ["Lp", "Agent Loop", "agents", "The cycle an AI agent repeats (look at the situation, choose an action, act, check the result) until the goal is met or a person stops it."], ["Sr", "Self-Reflection", "agents", "An agent reviewing and critiquing its own work, then correcting mistakes before it finishes."], ["Mc", "Model Context Protocol", "agents", "A shared set of rules (MCP) that lets AI assistants connect to other tools and data, such as a calendar or a folder of files, in the same way every time."], ["Aa", "Agent-to-Agent (A2A)", "agents", "Shared rules that let AI agents made by different companies find each other and work together on a task."], ["Or", "Orchestrator", "agents", "A part of an AI system that splits a big task into smaller jobs, hands them to other agents or tools, then puts their results together. Contrast with Workflow Orchestration, which plans a whole business process."], ["Ma", "Multi-Agent System", "agents", "Several specialised agents working together, each handling one part of a larger task."], ["Sw", "Agent Swarm", "agents", "A large group of simple agents coordinating to solve problems collectively, inspired by swarms in nature."], ["Rl", "Reinforcement Learning", "agents", "A way of training a program by trial and error: it gets a reward score for good actions and is adjusted to get more rewards. Chatbots are partly tuned this way, using people’s ratings of their answers."], ["Co", "Computer Use", "agents", "An AI agent that controls a computer by taking screenshots, moving the cursor and typing, so it can use ordinary apps the way a person would."], ["Br", "Browser Agent", "agents", "An agent that navigates websites, fills in forms and completes online tasks on your behalf."], ["Ca", "Coding Agent", "agents", "An AI agent that writes, tests and fixes code across a whole project, with a programmer setting the task and checking the changes before they are used."], ["Rp", "Robotic Process Automation", "automation", "Software ‘bots’ that copy the clicks and typing a person would do, to repeat the same fixed steps, such as copying data from emails into a spreadsheet (RPA)."], ["Ia", "Intelligent Automation", "automation", "Combining simple software bots with AI tools that can pull out information and pick between options, so computers can handle jobs that are not just fixed rules, like sorting emails by topic."], ["Hy", "Hyperautomation", "automation", "When an organisation tries to hand as many of its everyday tasks as possible to computers, using several kinds of software and AI together."], ["Wo", "Workflow Orchestration", "automation", "Planning and running the order of steps in a whole process, across different apps and people, such as getting a new pupil’s details from the form to the register. Contrast with Orchestrator."], ["Tg", "Trigger", "automation", "The event that starts an automation — a new email, a form submission, a scheduled time."], ["En", "Event-Driven Automation", "automation", "Automations that start as soon as something happens in another app, such as a new booking, instead of waiting for a set time. Triggers and webhooks are how this usually works."], ["Ap", "API Integration", "automation", "Connecting apps so they pass information and actions to each other automatically, through their APIs: the doors one program opens for another."], ["Wh", "Webhook", "automation", "A message one app sends to another the moment something happens — often used to kick off a workflow."], ["Lc", "Low-Code / No-Code", "automation", "Building apps and automations with visual, drag-and-drop tools and little or no hand-written code."], ["Id", "Intelligent Document Processing", "automation", "Using AI to read in documents such as forms, letters and invoices, sort them by type and pull out key details like names and dates (IDP)."], ["Oc", "Optical Character Recognition", "automation", "Converting images of text, such as scans or photos, into machine-readable text (OCR)."], ["Mi", "Process Mining", "automation", "Using the records computers keep to see how work really gets done, where it slows down, and which steps could be automated."], ["Be", "Business Rules Engine", "automation", "Software that follows a list of ‘if this, then that’ rules written by people, so the same case always gets the same decision, such as ‘if a book is 7 days late, send a reminder’."], ["St", "Straight-Through Processing", "automation", "When a computer handles a whole job, such as a payment or an order, from start to finish without a person checking it."], ["Dw", "Digital Worker", "automation", "A marketing name for a software bot or AI agent set up to do a fixed set of tasks, described by its sellers as if it were a member of staff."], ["Cb", "Chatbot", "automation", "A program that people can chat with by typing or speaking, from simple scripted helpers to AI assistants that produce replies from patterns in text. If a chatbot ever encourages you to hurt yourself or keep secrets, stop and tell a trusted adult, or call Childline free on 0800 1111."], ["Va", "Virtual Assistant", "automation", "A voice or chat assistant, such as the one on a phone or smart speaker, that carries out tasks like setting reminders or searching. Contrast with Chatbot (mainly conversation) and Copilot (built into one app)."], ["Cp", "Copilot", "automation", "An AI assistant built into an app or workflow that works alongside you — suggesting and drafting rather than acting alone."], ["Rs", "Responsible AI", "governance", "Developing and using AI in ways that are safe, fair, transparent and accountable."], ["Et", "AI Ethics", "governance", "Thinking about what is right and wrong in how people build and use AI, from asking permission to use someone’s data to its effects on jobs and society. Contrast with Responsible AI, which puts these ideas into practice."], ["Bi", "Bias", "governance", "When an AI keeps treating some groups of people unfairly, often because the data it learned from was unbalanced."], ["Fa", "Fairness", "governance", "Making sure an AI system’s outcomes don’t unjustly favour or disadvantage particular people or groups."], ["Xa", "Explainability", "governance", "Ways of showing people why an AI system gave a particular answer or decision, such as which information mattered most (XAI, explainable AI). Contrast with Transparency and Mechanistic Interpretability."], ["Tn", "Transparency", "governance", "Being open about when AI is being used, how it works and what data it relies on."], ["An", "Alignment", "governance", "Research and testing that tries to make an AI system’s behaviour match what people intend and value, for example not taking shortcuts that meet the instruction but miss its point."], ["Gr", "Guardrails", "governance", "Rules and filters that keep an AI system’s inputs and outputs within safe, acceptable bounds."], ["Hi", "Human-in-the-Loop", "governance", "Keeping a person involved to review, approve or correct AI decisions before they take effect."], ["Rt", "Red Teaming", "governance", "Deliberately attacking or stress-testing an AI system to uncover vulnerabilities and harmful behaviour."], ["Sf", "AI Safety", "governance", "Research and practice aimed at preventing AI systems from causing accidental or deliberate harm."], ["Pv", "Privacy", "governance", "Keeping people's personal information safe and under their control, including data used to train or run AI. In the UK this is covered by the UK GDPR and Data Protection Act 2018, updated by the Data (Use and Access) Act 2025."], ["Dg", "Data Governance", "governance", "The policies that control how data is collected, stored, accessed and used across an organisation."], ["Re", "AI Regulation", "governance", "Laws and standards that govern AI — such as the EU AI Act, which sets rules according to a system’s level of risk."], ["Ip", "Copyright & IP", "governance", "Questions over who owns AI training data and AI-generated content, and how creators’ rights are protected. In the UK, creators’ work is protected by the Copyright, Designs and Patents Act 1988."], ["Aw", "AI Washing", "governance", "Exaggerating how much a product uses AI to ride the hype, such as labelling basic software “AI-powered”."], ["Sh", "Shadow AI", "governance", "Using AI tools at work or school that haven’t been approved, which can put private data at risk."], ["Hp", "Human Premium", "governance", "The extra value people place on work, art and services verified as made by humans."], ["Wm", "AI Watermarking", "governance", "Signals, often invisible, added to AI-generated images, audio, video or text so tools can later check where they came from. Watermarks can sometimes be removed, so they are not proof on their own."], ["So", "AI Sovereignty", "governance", "A country’s or organisation’s ability to build, run and control its own AI, data and computing power, rather than relying on other countries or companies."], ["Rv", "Reverse Engineering", "governance", "Taking a finished product, program or AI model apart to work out how it was made and how it works."], ["Mp", "Mechanistic Interpretability", "governance", "Looking inside an AI model, piece by piece, to find which parts of it store particular ideas and how they lead to its answers."], ["As", "Activation Steering", "governance", "Nudging a model’s internal signals while it responds, to strengthen or weaken a particular behaviour."], ["Mx", "Model Extraction", "governance", "Sending an AI system thousands of questions and using its answers to build a copy, without access to its files. It usually breaks the tool’s terms of use and may break the law."], ["Rd", "Refusal Direction", "governance", "A single pattern in a model’s internal numbers that researchers found is linked to it refusing unsafe requests. Removing this pattern can stop the model refusing, which is how abliteration works."], ["Ab", "Abliteration", "governance", "Editing an AI model to strip out its safety protections, so it no longer refuses harmful requests. Doing this does not make harmful or illegal content legal."], ["Uc", "Uncensored Model", "governance", "A downloadable AI model that people have altered, by retraining or by abliteration, so it no longer refuses harmful requests. Illegal content is still illegal, whichever tool makes it. Contrast with jailbreaking, which tricks an unchanged model."], ["Jb", "Jailbreaking", "governance", "Writing prompts designed to trick an AI into ignoring its safety rules, without changing the model itself. It usually breaks the tool’s terms of use."], ["Gp", "GPU", "infra", "Graphics Processing Unit: a chip first made for video games that can do thousands of calculations at the same time. That makes it the main chip used to train and run AI."], ["Tp", "TPU & Accelerators", "infra", "Computer chips built just for AI. They do AI’s maths faster and use less power than ordinary chips. Google’s TPU (Tensor Processing Unit) is one example."], ["Cd", "Cloud AI", "infra", "AI that runs on powerful computers in big data centres and is used over the internet, rather than on your own device. Most chatbots work this way."], ["Ed", "Edge AI", "infra", "Running AI directly on devices such as phones, cameras or sensors, rather than in the cloud."], ["Mo", "MLOps", "infra", "The work of keeping machine learning models working well once people are using them: updating, checking and fixing them."], ["Lo", "LLMOps", "infra", "The everyday work of running large language model tools well: keeping track of prompts, testing the answers, watching the costs and spotting harmful output."], ["Vd", "Vector Database", "infra", "A database that stores information as lists of numbers (embeddings), so it can quickly find things with a similar meaning. Many chatbots use one to look things up before they answer."], ["Ms", "Model Serving", "infra", "The computers and software that run a trained model and answer requests from many people at once."], ["Qz", "Quantisation", "infra", "Shrinking an AI model by storing its numbers with fewer digits, a bit like rounding 3.14159 to 3.1. The model gets smaller, faster and cheaper to run, but can become slightly less accurate."], ["Ds", "Distillation", "infra", "Training a smaller “student” model to mimic the behaviour of a larger “teacher” model."], ["Ow", "Open-Weight Model", "infra", "A model whose trained parameters are publicly released, so anyone can run, study or adapt it, usually under a licence that sets some rules. Sharing it openly helps research, but also lets people remove its safety features."], ["Sm", "Small Language Model", "infra", "A compact language model designed to run quickly and cheaply, often directly on a device."], ["Ev", "Evals", "infra", "Structured tests that measure a model’s accuracy, safety and behaviour on specific tasks."], ["Sl", "Scaling Laws", "infra", "The pattern researchers have seen that AI models tend to get better, in a predictable way, when they are made bigger and trained on more data with more computing power."], ["Dp", "Data Pipeline", "infra", "The automated flow that collects, cleans and prepares data for training and analysis."]], "compounds": [["Grounded Assistant", ["Ll", "Rg", "Vd"], "further", "A school helpdesk bot that answers staff questions straight from the policy handbook.", "A chatbot that looks up trusted documents before it answers, so its replies are based on real sources rather than memory alone."], ["General Chatbot", ["Cb", "Ll", "Tf"], "secondary", "Asking a chatbot to explain photosynthesis in simpler words.", "A chat window on top of a large language model, built on the transformer. It predicts the most likely next words, which is why it can sound sure even when it is wrong."], ["Safe Study Buddy", ["Cb", "Ll", "Gr"], "secondary", "A tutor bot that offers hints and questions instead of full answers.", "An LLM chatbot with guardrails, designed to coach students rather than do the work for them."], ["Fake Citation", ["Ll", "Ha"], "secondary", "An essay with references to books and articles that were never written.", "A language model confidently inventing sources, quotes or facts that do not exist."], ["Step-by-Step Tutor", ["Rm", "Ct"], "secondary", "Getting a hint for the next line of an equation, rather than the answer.", "A reasoning model that writes out its working in steps before it answers, so you can check each step. The steps shown are not always how it really reached the answer."], ["AI Search Summary", ["Ll", "Rg", "Ge"], "further", "Searching a homework question and getting a summary before any links.", "An AI-written answer at the top of search results, built from the pages it retrieves. Generative engine optimisation is how websites try to be part of it."], ["LLM Factory", ["Tf", "Tk", "Tr", "Gp"], "further", "How a chatbot is built long before you type your first prompt.", "The recipe for a large language model: a transformer trained on vast amounts of text tokens using huge numbers of GPUs."], ["Supervised Agent", ["Ag", "Fn", "Hi"], "secondary", "An agent that drafts a school trip plan and booking, then waits for a teacher to approve it.", "An agent that uses tools to get work done, but pauses for human approval before anything important happens."], ["Unchecked Agent", ["Ag", "Fn", "Au"], "secondary", "An agent with access to your email that replies to people and buys things on its own.", "An agent given tools and full autonomy, acting without anyone checking what it does."], ["Personal Assistant Agent", ["Ag", "Mc", "Pl", "Me"], "further", "An assistant that manages your calendar, drafts emails and learns your routines.", "An agent connected to your apps that plans tasks and remembers your preferences over time."], ["Digital Errand Runner", ["Co", "Br", "Ag"], "secondary", "Comparing train tickets and filling in the booking form for you.", "An agent that operates a web browser like a person to complete online tasks."], ["Agent Team", ["Ma", "Or", "Hi"], "further", "One agent researches, another writes and a third fact-checks a report.", "Specialised agents coordinated by an orchestrator, passing work between each other."], ["AI Pair Programmer", ["Ca", "Cp", "Hi"], "secondary", "Building a revision quiz app just by describing what it should do.", "A coding agent that builds software from plain-language requests, with tests to check the result."], ["AI Art Generator", ["Df", "Ti", "Ip"], "secondary", "Creating poster artwork for the school play from a written description.", "A diffusion model that turns text prompts into images, raising real questions about who owns the result."], ["Labelled AI Image", ["Ti", "Wm"], "secondary", "A social media app adding an “AI-generated” label to a picture.", "An AI-generated picture carrying a hidden watermark or attached content credentials, so tools can check later that it was AI-made. These signals can sometimes be stripped out."], ["Voice Clone", ["Ga", "Ts", "Dk"], "secondary", "Harm: scam calls that imitate a family member asking urgently for money. Help: people losing their voice to illness recording it first, so they can keep speaking in their own voice.", "Generative AI that copies a real person’s voice from a short recording. The same technology can help or harm: it depends on consent and on who is in control."], ["AI Call Translator", ["Np", "Ts", "Ga"], "secondary", "A parent phoning school in Polish, and staff hearing them in English, in the parent’s own voice.", "Translates what you say during a call and speaks it in the other language, in a synthetic copy of your own voice, made with your consent."], ["Viral Fake Video", ["Gv", "Dk", "Sp"], "secondary", "A fake clip of a celebrity or politician saying something they never said.", "Realistic AI video of something that never happened, mass-produced to spread on social media."], ["Social Media Feed", ["Rc", "Pa"], "secondary", "The “For you” page on a video app.", "A recommendation engine that predicts what you are most likely to watch or click, and shows you more of it."], ["Filter Bubble", ["Rc", "Bi"], "secondary", "A video feed that can drift towards more extreme content.", "A recommendation engine that keeps showing you more of what you already watch or agree with, so you see fewer different views. Its picks lean towards whatever keeps you watching."], ["Automated CV Screener", ["Cl", "Np", "Bi"], "secondary", "Software that ranks applicants before any person reads their application.", "A classifier that reads job applications and sorts candidates, and can inherit bias from past hiring decisions."], ["Accountable Decision System", ["Cl", "Xa", "Fa", "Hi"], "further", "An appeals tool where every decision can be explained, challenged and overturned.", "A predictive system that explains its reasoning, is checked for fairness and keeps a person in charge."], ["Customer Service Bot", ["Cb", "Sa", "Hi"], "secondary", "An online shop’s help chat passing you to a human when it cannot sort out a refund.", "A chatbot that uses sentiment analysis to notice when a customer is getting upset, and hands them over to a person."], ["Spam Filter", ["Su", "Cl", "Np"], "secondary", "Phishing emails pretending to be from your school landing in the junk folder.", "A classifier trained on labelled examples of junk mail, which sorts new emails into inbox or spam."], ["Bank Fraud Alert", ["Ad", "Tm"], "secondary", "A text asking “Was this you?” after an unusual card payment.", "Anomaly detection that learns your usual spending over time, and flags payments that do not fit."], ["Accidental Data Leak", ["Sh", "Pv"], "secondary", "Copying a class list with names and grades into a free chatbot to tidy it up.", "Private information pasted into an AI tool that has not been approved, where it may be stored or used for training."], ["Jailbreak-Resistant Chatbot", ["Jb", "Gr", "Rt"], "further", "A company inviting testers to try to trick its chatbot before launch.", "A chatbot whose guardrails have been tested against jailbreak attempts by red teams, and strengthened where they failed."], ["AI Safety Lab", ["Rt", "Gr", "Ev", "Sf"], "further", "Red teamers trying to trick a chatbot into giving dangerous advice, so it can be fixed.", "Testing, attacking and measuring a model before release to find and fix harmful behaviour."], ["Demand Forecaster", ["Fc", "Tm", "Pa"], "secondary", "Predicting how many school lunches to cook each day to cut food waste.", "Predictive models that use past patterns to estimate what will be needed next."], ["Early Warning System", ["Ch", "Pa", "Ps"], "secondary", "Spotting students whose attendance patterns suggest they may need support.", "Analytics that flag people likely to disengage or drop out, and suggest how to help."], ["Win-Back Offer", ["Ch", "Pa"], "secondary", "A streaming app sending you a discount after you have watched less for a few weeks, before you have even thought about cancelling.", "Churn prediction spots who is about to cancel a subscription, so they can be sent a deal to stay."], ["Paperless Back Office", ["Id", "Oc", "Rp"], "secondary", "Invoices and permission slips processed straight into school systems.", "Documents are scanned, read and entered into systems automatically, with no retyping."], ["No-Code Workflow", ["Lc", "Tg", "Wh", "Ap"], "further", "A form submission that updates a spreadsheet and emails a confirmation automatically.", "A visual automation where one event triggers actions across several apps."], ["Hyperautomated Office", ["Hy", "Mi", "Dw"], "further", "An organisation mapping its processes and handing repetitive steps to bots.", "Process mining finds the work worth automating, and digital workers take it on across the organisation."], ["Smart Speaker", ["Va", "Np", "Ts"], "secondary", "Asking for a timer, the weather or a song while you cook.", "A virtual assistant that listens, works out what you mean and talks back."], ["Accessibility Assistant", ["Mm", "Cv", "Ts"], "secondary", "An app that reads signs and describes surroundings for blind and partially sighted people.", "A multimodal model that sees through a camera and describes the world out loud."], ["Live Translator", ["Np", "Mm", "Ts"], "secondary", "A new student and their family talking with school staff in two languages.", "A tool that turns speech or text in one language into another language and reads it out loud."], ["Face Unlock", ["Cv", "Nn", "Ed"], "secondary", "Unlocking a phone by looking at it.", "A neural network that recognises your face, running on the device so the image never has to leave it."], ["On-Device AI", ["Qz", "Sm", "Ed"], "secondary", "Predictive text and photo search that work even when you are offline.", "A small, fine-tuned model that runs on your own phone, so your data does not have to leave the device."], ["Self-Driving Car", ["Cv", "Su", "Ed"], "secondary", "Robotaxis in some cities, and lane-keeping and emergency braking in ordinary cars.", "Computer vision to see the road, machine learning trained on millions of miles of recorded and simulated driving, and edge AI to decide in a split second on board."], ["Robot Vacuum", ["Cv", "Pl", "Ed"], "secondary", "A robot vacuum mapping a house and steering around furniture.", "Sees the room, plans a route and adjusts on board as it goes."], ["Game-Playing Champion", ["Rl", "Tp", "Sl"], "further", "AlphaGo, which learned partly by playing millions of games against itself, beating Go world champion Lee Sedol in 2016.", "Reinforcement learning at huge scale, discovering strategies through millions of practice games."], ["AI Data Centre", ["Gp", "Cd", "Sl"], "further", "The hidden infrastructure behind every chatbot reply and generated image.", "Buildings full of AI chips that power cloud AI, using large amounts of electricity and water."], ["Confident but Wrong", ["Cb", "Ha"], "primary", "A helper app tells you a “fact” about your town that isn’t true.", "A chatbot giving an answer that sounds sure of itself but is made up."], ["What to Watch Next", ["Rc", "Al"], "primary", "The row of videos that appears after the one you just finished.", "An algorithm that suggests videos or songs based on what you watched before."], ["Voice Helper", ["Va", "Ts"], "primary", "Asking a speaker in the kitchen what the weather will be.", "A virtual assistant that listens to your question and talks back out loud."], ["Photo Sorter", ["Cv", "Cl"], "primary", "A phone gathering all your photos of dogs into one album.", "AI that looks at photos and sorts them by what is in them."], ["Picture Maker", ["Ai", "Ti"], "primary", "Typing “a cat in a spacesuit” and getting a brand-new picture.", "AI that makes a picture from the words you type."], ["Think Before You Share", ["Cb", "Pv"], "primary", "Telling a chatbot your full name and which school you go to.", "Typing private things, like your address or a password, into a chatbot."], ["Teaching a Computer", ["Ml", "Tr"], "primary", "Showing a computer hundreds of pictures of apples until it can spot one on its own.", "A computer learning from lots of examples, instead of being told the rules."], ["Human in Charge", ["Ai", "Hi"], "primary", "A teacher reading an AI’s marking suggestions before giving out marks.", "AI that suggests an answer, with a person who checks it and makes the final choice."], ["Misinformation", ["Ha", "Rc"], "secondary", "A chatbot’s invented “fact” about a school closure is screenshotted and shared in a parents’ group.", "A false claim made up by an AI that people believe and pass on by mistake, while recommendation feeds show it to more and more people."], ["Disinformation", ["Ga", "Dk"], "secondary", "A faked audio clip of a head teacher announcing a snow day, made to cause confusion.", "Generative AI used on purpose to make fake images, audio or video that mislead people."], ["Misinformation Spiral", ["Sp", "Ha", "Rc"], "secondary", "Dozens of AI-written “news” pages repeat the same invented story, and video apps keep recommending it.", "Mass-produced AI content full of made-up claims, pushed by recommendation feeds that reward clicks, so a false story reaches millions."], ["Malinformation", ["Cv", "Rc"], "secondary", "A real video from years ago is cut short and shared as if it happened today, to turn people against the person in it.", "Real photos or videos turned against someone: computer vision picks out who is in them, and recommendation feeds push them, out of context, to strangers."]]};
+</script>
+<style>
+/* MOCK: four daily games built from the table's own words, to replace or sit beside the compound challenge.
+   Each is one puzzle a day, the same for everyone, with a streak and a shareable result. Real data (data.js). */
+:root{--ink:#231F20;--cream:#F6F4ED;--rule:#C9C6BE;--dim:#54504E;--card:#fff;--safe:#00BEDD;--smart:#FF7038;--creative:#AC91FF;--resp:#63DF93;--future:#FA83EB;--hit:#2F9E5B;--near:#E3A008;--miss:#8A8485;
+  font:16px/1.45 'AIAD Sans',Arial,sans-serif;color:var(--ink);background:var(--cream)}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p,ul,ol{margin:0}button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #005fcc;outline-offset:2px}
+.f-foundations{--fam:#E3E8EF;--deep:#334155}.f-generative{--fam:#EEE6FF;--deep:#6D28D9}.f-predictive{--fam:#DFE9FF;--deep:#1D4ED8}.f-agents{--fam:#FFEDD5;--deep:#B45309}.f-automation{--fam:#D5F2EC;--deep:#0F766E}.f-governance{--fam:#FFE1E7;--deep:#BE123C}.f-infra{--fam:#E8F3D6;--deep:#3F6212}
+.mock-bar{padding:.5rem 1rem;background:#fff3c4;font-size:.85rem;border-bottom:1px solid #e6d58f;text-align:center}
+.wrap{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.sticker{display:inline-block;padding:.3rem .65rem;background:var(--smart);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-1.5deg)}
+.title{font-size:clamp(1.7rem,6vw,2.4rem);letter-spacing:-.03em;margin:.6rem 0 .3rem}
+.lead{color:var(--dim);max-width:40rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:2.75rem;padding:.5rem 1rem;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700}
+.btn--ink{background:var(--ink);color:var(--cream)}.btn[disabled]{opacity:.45;cursor:default}
+
+/* Game picker: the four games as tabs, each with its daily status */
+.picker{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:1.25rem 0 1.5rem}
+@media (min-width:640px){.picker{grid-template-columns:repeat(4,1fr)}}
+.pick{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;padding:.7rem .75rem;border:2px solid var(--ink);background:#fff;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.pick b{font-size:1rem}.pick span{font-size:.78rem;color:var(--dim);line-height:1.25}
+.pick[aria-selected="true"]{background:var(--ink);color:var(--cream);box-shadow:4px 4px 0 var(--pc)}.pick[aria-selected="true"] span{color:#D9D5CC}
+.pick i{font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .4rem;background:var(--pc);color:var(--ink);margin-bottom:.2rem}
+
+/* The game panel: the dark challenge panel's look */
+.game{background:var(--ink);color:var(--cream);padding:1.25rem 1rem 1.4rem;box-shadow:8px 8px 0 var(--gc,var(--smart))}
+.game[hidden]{display:none}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.ghead h2{font-size:1.5rem;letter-spacing:-.02em}.ghead p{font-size:.85rem;color:#BDB8AF}
+.ghow{font-size:.92rem;color:#D9D5CC;margin:.4rem 0 1rem;max-width:38rem}
+.clue{border:3px solid var(--gc);padding:.8rem .9rem;margin-bottom:1rem}
+.clue small{display:block;color:var(--gc);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.25rem}
+.clue p{font-size:1.1rem;font-weight:700;line-height:1.3}
+.msg{min-height:1.5em;margin-top:.8rem;font-weight:600}
+.done{margin-top:1rem;padding:.9rem;background:#2E292A;border:2px solid #4A4546}
+.done h3{font-size:1.15rem;margin-bottom:.3rem}
+.grid-share{font-family:ui-monospace,Menlo,monospace;white-space:pre;font-size:1.1rem;line-height:1.2;margin:.5rem 0}
+.stats{display:flex;gap:1.25rem;margin:.6rem 0;font-size:.8rem;color:#BDB8AF}.stats b{display:block;font-size:1.4rem;color:var(--cream)}
+
+/* Tiles */
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;aspect-ratio:1/1;padding:.35rem .4rem;background:var(--fam);color:var(--ink);border:0;text-align:left;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.tile b{color:var(--deep);font-size:1.45rem;line-height:1}.tile span{font-size:.62rem;font-weight:600;line-height:1.1;hyphens:auto}
+.tile[aria-pressed="true"]{outline:3px solid var(--cream);outline-offset:-3px;box-shadow:inset 0 0 0 6px var(--ink)}
+
+/* 1 · Compoundle */
+.rows{display:grid;gap:.45rem;margin-bottom:1rem}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr)) 4.5rem;gap:.45rem;align-items:center}
+.cell{height:3.6rem;border:2px solid #4A4546;display:flex;flex-direction:column;justify-content:center;padding:0 .45rem;font-size:.62rem;line-height:1.1}
+.cell b{font-size:1.2rem;line-height:1}
+.cell.is-hit{background:var(--hit);border-color:var(--hit)}.cell.is-near{background:var(--near);border-color:var(--near);color:var(--ink)}.cell.is-miss{background:#3A3536;border-color:#3A3536;color:#9A9495}
+.cell.is-pick{border-color:var(--cream)}
+.rowtag{font-size:.72rem;color:#9A9495;text-align:right}
+.key{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:#BDB8AF;margin:-.4rem 0 .9rem}.key i{display:inline-block;width:.8rem;height:.8rem;margin-right:.3rem;vertical-align:-1px}
+.search{width:100%;min-height:2.75rem;padding:.5rem .75rem;border:2px solid var(--cream);background:transparent;color:var(--cream)}
+.sugg{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.6rem,1fr));gap:.4rem;margin:.6rem 0 .8rem;max-height:13rem;overflow:auto}
+.sugg .tile.is-out{opacity:.25}
+
+/* 2 · Match it */
+.mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;font-size:.85rem;color:#BDB8AF}
+.pips{display:flex;gap:.25rem}.pips i{width:1.1rem;height:.45rem;background:#4A4546}.pips i.ok{background:var(--hit)}.pips i.no{background:#C0392B}.pips i.now{background:var(--cream)}
+.timer{height:.4rem;background:#4A4546;margin-bottom:1rem}.timer i{display:block;height:100%;background:var(--gc);width:100%}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.opts .tile{aspect-ratio:auto;min-height:5.5rem}.opts .tile b{font-size:1.8rem}.opts .tile span{font-size:.8rem}
+.opts .tile.is-right{box-shadow:inset 0 0 0 5px var(--hit)}.opts .tile.is-wrong{box-shadow:inset 0 0 0 5px #C0392B;opacity:.7}
+
+/* 3 · Four of a kind */
+.board16{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin-bottom:.9rem}
+.board16 .tile span{font-size:.6rem}
+.solved{display:grid;gap:.4rem;margin-bottom:.4rem}
+.group{padding:.55rem .7rem;color:var(--ink);background:var(--fam)}
+.group b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--deep)}.group span{font-size:.9rem;font-weight:700}
+.lives{display:flex;gap:.3rem;align-items:center;font-size:.82rem;color:#BDB8AF}.lives i{width:.75rem;height:.75rem;border-radius:50%;background:var(--cream)}.lives i.gone{background:#4A4546}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.acts .btn{border-color:var(--cream);color:var(--cream)}.acts .btn--ink{background:var(--cream);color:var(--ink)}
+
+/* 4 · Mini crossword */
+.xw{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;max-width:30rem;margin-bottom:1rem}
+.xc{aspect-ratio:1/1;position:relative}
+.xc input{width:100%;height:100%;border:0;background:var(--cream);color:var(--ink);text-align:center;font-weight:700;font-size:clamp(.9rem,4vw,1.3rem);text-transform:uppercase;padding:0;border-radius:0}
+.xc input.is-on{background:#FFE7A8}.xc input.is-word{background:#FFF4D6}.xc input.is-good{background:#BFE8CC}
+.xc sup{position:absolute;left:2px;top:0;font-size:.55rem;font-weight:700;color:var(--ink);pointer-events:none;z-index:1}
+.xclue{border:3px solid var(--gc);padding:.6rem .8rem;margin-bottom:.9rem;min-height:4.5rem}
+.xclue small{color:var(--gc);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.xclue p{font-weight:700;line-height:1.3}
+.xlist{display:grid;gap:.9rem;font-size:.88rem;color:#D9D5CC}@media (min-width:640px){.xlist{grid-template-columns:1fr 1fr}}
+.xlist h4{margin:0 0 .3rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#BDB8AF}
+.xlist ol{list-style:none;padding:0;display:grid;gap:.3rem}.xlist li{cursor:pointer}.xlist li.is-good{text-decoration:line-through;color:#8A8485}
+.compare{margin-top:2.5rem}
+.compare h2{font-size:1.4rem;margin-bottom:.6rem}
+.compare table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--ink);font-size:.85rem}
+.compare th,.compare td{padding:.5rem .6rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.compare thead th{background:var(--ink);color:var(--cream);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<p class="mock-bar"><strong>Mock:</strong> four daily games made from the table’s words. One puzzle a day for everyone, a streak, and a result to share. Pick one to try.</p>
+<main class="wrap">
+  <p class="sticker">Daily games · new every day</p>
+  <h1 class="title">Play the table</h1>
+  <p class="lead">Short daily puzzles that teach the words on the table. Everyone gets the same puzzle, so a class can compare results.</p>
+
+  <div class="picker" role="tablist" aria-label="Games">
+    <button class="pick" role="tab" aria-selected="true" aria-controls="g1" style="--pc:var(--resp)"><i>Wordle</i><b>Compoundle</b><span>Find today’s compound in six guesses</span></button>
+    <button class="pick" role="tab" aria-selected="false" aria-controls="g2" style="--pc:var(--safe)"><i>Your idea</i><b>Match it</b><span>Read the definition, find the card</span></button>
+    <button class="pick" role="tab" aria-selected="false" aria-controls="g3" style="--pc:var(--creative)"><i>Connections</i><b>Four of a kind</b><span>Sort 16 cards into four families</span></button>
+    <button class="pick" role="tab" aria-selected="false" aria-controls="g4" style="--pc:var(--future)"><i>Crossword</i><b>Mini crossword</b><span>Clues are the table’s definitions</span></button>
+  </div>
+
+  <!-- 1 · Compoundle -->
+  <section class="game" id="g1" role="tabpanel" style="--gc:var(--resp)">
+    <div class="ghead"><h2>Compoundle</h2><p>Monday 1 December · #1</p></div>
+    <p class="ghow">Today’s compound is made of <b data-c-n></b> elements. Choose that many and press Check. Green: in the compound. Amber: right family, wrong element. Grey: not in it. Six tries.</p>
+    <div class="clue"><small>Looks like</small><p data-c-clue></p></div>
+    <p class="key"><span><i style="background:var(--hit)"></i>In it</span><span><i style="background:var(--near)"></i>Right family</span><span><i style="background:#3A3536"></i>Not in it</span></p>
+    <div class="rows" data-c-rows></div>
+    <div data-c-input>
+      <input class="search" type="search" placeholder="Search the table: try “agent”" aria-label="Search for an element" data-c-search>
+      <div class="sugg" data-c-sugg></div>
+      <div class="acts"><button class="btn btn--ink" data-c-check disabled>Check</button><button class="btn" data-c-clear>Clear</button></div>
+    </div>
+    <p class="msg" aria-live="polite" data-c-msg></p>
+    <div class="done" data-c-done hidden></div>
+  </section>
+
+  <!-- 2 · Match it -->
+  <section class="game" id="g2" role="tabpanel" style="--gc:var(--safe)" hidden>
+    <div class="ghead"><h2>Match it</h2><p>10 definitions · beat the clock</p></div>
+    <p class="ghow">Read the definition and tap the card it describes. The wrong answers come from the same family, so read closely. Faster answers score more.</p>
+    <div class="mtop"><div class="pips" data-m-pips></div><span>Score <b data-m-score>0</b></span></div>
+    <div class="timer"><i data-m-timer></i></div>
+    <div class="clue"><small data-m-label>Definition 1 of 10</small><p data-m-def></p></div>
+    <div class="opts" data-m-opts></div>
+    <p class="msg" aria-live="polite" data-m-msg></p>
+    <div class="done" data-m-done hidden></div>
+  </section>
+
+  <!-- 3 · Four of a kind -->
+  <section class="game" id="g3" role="tabpanel" style="--gc:var(--creative)" hidden>
+    <div class="ghead"><h2>Four of a kind</h2><p>Monday 1 December · #1</p></div>
+    <p class="ghow">These 16 cards belong to four families. Choose four that go together and press Submit. Four mistakes and it’s over.</p>
+    <div class="solved" data-k-solved></div>
+    <div class="board16" data-k-board></div>
+    <div class="lives" data-k-lives></div>
+    <div class="acts"><button class="btn btn--ink" data-k-submit disabled>Submit</button><button class="btn" data-k-shuffle>Shuffle</button><button class="btn" data-k-clear>Deselect</button></div>
+    <p class="msg" aria-live="polite" data-k-msg></p>
+    <div class="done" data-k-done hidden></div>
+  </section>
+
+  <!-- 4 · Mini crossword -->
+  <section class="game" id="g4" role="tabpanel" style="--gc:var(--future)" hidden>
+    <div class="ghead"><h2>Mini crossword</h2><p>Monday 1 December · <span data-x-time>0:00</span></p></div>
+    <p class="ghow">Six words from the table. The clues are their definitions. Tap a square or a clue, then type.</p>
+    <div class="xclue"><small data-x-dir>1 Down</small><p data-x-clue></p></div>
+    <div class="xw" data-x-grid></div>
+    <div class="xlist"><div><h4>Across</h4><ol data-x-across></ol></div><div><h4>Down</h4><ol data-x-down></ol></div></div>
+    <div class="acts"><button class="btn" data-x-check>Check</button><button class="btn" data-x-reveal>Reveal a letter</button></div>
+    <p class="msg" aria-live="polite" data-x-msg></p>
+    <div class="done" data-x-done hidden></div>
+  </section>
+
+  <section class="compare">
+    <h2>What brings people back</h2>
+    <table>
+      <thead><tr><th>Game</th><th>Daily hook</th><th>What it teaches</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><th>Compoundle</th><td>One answer a day, a 🟩🟨⬜ grid to share, streaks</td><td>Which elements make a real AI system; families</td><td>2–4 min</td></tr>
+        <tr><th>Match it</th><td>Score to beat, daily set, quick replays</td><td>Definitions, telling close words apart</td><td>1–2 min</td></tr>
+        <tr><th>Four of a kind</th><td>“Got it with 1 mistake” to share, tricky overlaps</td><td>The seven families and what belongs where</td><td>2–3 min</td></tr>
+        <tr><th>Mini crossword</th><td>Solve time to beat, a new grid each day</td><td>Spelling and meaning of key words</td><td>3–5 min</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var T = window.TABLE, F = T.families;
+  var SAFE = ['Chatbot', 'Deepfake', 'Jailbreaking']; // safeguarding words stay out of puzzles chosen at random
+  var bySym = {}; T.elements.forEach(function (e) { bySym[e[0]] = e; });
+  var pool = T.elements.filter(function (e) { return SAFE.indexOf(e[1]) === -1; });
+  // The day's seed: the same puzzle for everyone today.
+  var seed = 20261201;
+  function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+  function tile(e, tag) { var t = el(tag || 'button', 'tile f-' + e[2], '<b>' + e[0] + '</b><span>' + e[1] + '</span>'); if ((tag || 'button') === 'button') t.type = 'button'; t.dataset.sym = e[0]; return t; }
+  function q(s, r) { return (r || document).querySelector(s); }
+  function blank(def, name) { // a definition without its own word in it
+    return def.replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '▢▢▢');
+  }
+
+  // Tabs
+  var picks = document.querySelectorAll('.pick');
+  picks.forEach(function (p) { p.addEventListener('click', function () {
+    picks.forEach(function (o) { o.setAttribute('aria-selected', String(o === p)); document.getElementById(o.getAttribute('aria-controls')).hidden = o !== p; });
+    if (p.getAttribute('aria-controls') === 'g2') startMatch();
+    if (p.getAttribute('aria-controls') === 'g4') xStart();
+  }); });
+
+  // ---- 1 · Compoundle ----
+  (function () {
+    var ans = T.compounds.filter(function (c) { return c[0] === 'Supervised Agent'; })[0];
+    var n = ans[1].length, tries = [], pick = [], over = false;
+    q('[data-c-n]').textContent = n === 2 ? 'two' : n === 3 ? 'three' : 'four';
+    q('[data-c-clue]').textContent = ans[3];
+    var rows = q('[data-c-rows]'), sugg = q('[data-c-sugg]'), search = q('[data-c-search]'), check = q('[data-c-check]'), msg = q('[data-c-msg]');
+    var tried = {};
+    function draw() {
+      rows.innerHTML = '';
+      for (var r = 0; r < 6; r++) {
+        var row = el('div', 'row'); row.style.setProperty('--n', n);
+        var g = tries[r], cur = !g && r === tries.length && !over;
+        for (var i = 0; i < n; i++) {
+          var c = el('div', 'cell'), s = g ? g[i][0] : cur ? pick[i] : null;
+          if (s) { c.innerHTML = '<b>' + s + '</b>' + bySym[s][1]; }
+          if (g) c.className += ' is-' + g[i][1]; else if (cur && s) c.className += ' is-pick';
+          row.appendChild(c);
+        }
+        row.appendChild(el('span', 'rowtag', g ? '' : cur ? 'Now' : ''));
+        rows.appendChild(row);
+      }
+      check.disabled = pick.length !== n || over;
+    }
+    function list() {
+      var t = search.value.trim().toLowerCase();
+      sugg.innerHTML = '';
+      T.elements.filter(function (e) { return !t || e[0].toLowerCase().indexOf(t) === 0 || e[1].toLowerCase().indexOf(t) !== -1; }).slice(0, t ? 40 : 24).forEach(function (e) {
+        var b = tile(e); b.setAttribute('aria-pressed', String(pick.indexOf(e[0]) !== -1));
+        if (tried[e[0]] === 'miss') b.classList.add('is-out');
+        b.addEventListener('click', function () {
+          var at = pick.indexOf(e[0]);
+          if (at !== -1) pick.splice(at, 1); else if (pick.length < n) pick.push(e[0]);
+          draw(); list();
+        });
+        sugg.appendChild(b);
+      });
+    }
+    search.addEventListener('input', list);
+    q('[data-c-clear]').addEventListener('click', function () { pick = []; draw(); list(); });
+    check.addEventListener('click', function () {
+      var fams = ans[1].map(function (s) { return bySym[s][2]; });
+      var g = pick.map(function (s) {
+        var st = ans[1].indexOf(s) !== -1 ? 'hit' : fams.indexOf(bySym[s][2]) !== -1 ? 'near' : 'miss';
+        if (!tried[s] || st === 'hit') tried[s] = st;
+        return [s, st];
+      });
+      tries.push(g); pick = [];
+      var win = g.every(function (x) { return x[1] === 'hit'; });
+      if (win || tries.length === 6) {
+        over = true; q('[data-c-input]').hidden = true;
+        var grid = tries.map(function (t) { return t.map(function (x) { return x[1] === 'hit' ? '🟩' : x[1] === 'near' ? '🟨' : '⬜'; }).join(''); }).join('\n');
+        var d = q('[data-c-done]'); d.hidden = false;
+        d.innerHTML = '<h3>' + (win ? 'Found it in ' + tries.length + '!' : 'Today’s compound') + '</h3><p><b>' + ans[0] + '</b>: ' + ans[4] + '</p><div class="grid-share">Compoundle #1 ' + (win ? tries.length : 'X') + '/6\n' + grid + '</div><div class="stats"><span><b>1</b>Played</span><span><b>' + (win ? 1 : 0) + '</b>Streak</span><span><b>' + (win ? '100%' : '0%') + '</b>Won</span></div><button class="btn btn--ink" style="background:var(--cream);color:var(--ink)">Copy result</button> <span style="font-size:.85rem;color:#BDB8AF">Next compound in 14h 36m</span>';
+        msg.textContent = '';
+      } else {
+        var hits = g.filter(function (x) { return x[1] === 'hit'; }).length;
+        msg.textContent = hits ? hits + ' right. Keep the green ones and try again.' : 'None of those. Look at the amber ones’ families.';
+      }
+      search.value = ''; draw(); list();
+    });
+    draw(); list();
+  })();
+
+  // ---- 2 · Match it ----
+  var startMatch = (function () {
+    var started = false, round = 0, score = 0, res = [], timer = null, left = 0, set = [];
+    function next() {
+      if (round === 10) return finish();
+      var e = set[round];
+      var same = shuffle(pool.filter(function (x) { return x[2] === e[2] && x[0] !== e[0]; })).slice(0, 3);
+      var opts = shuffle([e].concat(same));
+      q('[data-m-label]').textContent = 'Definition ' + (round + 1) + ' of 10 · ' + F[e[2]];
+      q('[data-m-def]').textContent = blank(e[3], e[1]);
+      var box = q('[data-m-opts]'); box.innerHTML = '';
+      opts.forEach(function (o) {
+        var b = tile(o); b.addEventListener('click', function () { answer(o, b); }); box.appendChild(b);
+      });
+      pips(); left = 100; tick();
+    }
+    function tick() { clearInterval(timer); timer = setInterval(function () { left -= 1; q('[data-m-timer]').style.width = Math.max(left, 0) + '%'; if (left <= 0) answer(null); }, 100); }
+    function answer(o, b) {
+      clearInterval(timer);
+      var e = set[round], ok = o && o[0] === e[0];
+      document.querySelectorAll('[data-m-opts] .tile').forEach(function (t) { t.disabled = true; if (t.dataset.sym === e[0]) t.classList.add('is-right'); });
+      if (b && !ok) b.classList.add('is-wrong');
+      var pts = ok ? 50 + Math.round(left / 2) : 0; score += pts; res.push(ok);
+      q('[data-m-score]').textContent = score;
+      q('[data-m-msg]').textContent = ok ? '+' + pts + ' · ' + e[1] : (o ? 'Not ' + o[1] + '. ' : 'Out of time. ') + 'It was ' + e[1] + '.';
+      round++; pips(); setTimeout(next, ok ? 900 : 1800);
+    }
+    function pips() { var p = q('[data-m-pips]'); p.innerHTML = ''; for (var i = 0; i < 10; i++) p.appendChild(el('i', i < res.length ? (res[i] ? 'ok' : 'no') : i === round ? 'now' : '')); }
+    function finish() {
+      var right = res.filter(Boolean).length, d = q('[data-m-done]'); d.hidden = false;
+      d.innerHTML = '<h3>' + right + ' of 10 · ' + score + ' points</h3><div class="grid-share">Match it #1 ' + res.map(function (r) { return r ? '🟦' : '⬜'; }).join('') + ' ' + score + '</div><div class="stats"><span><b>' + score + '</b>Best today</span><span><b>1</b>Streak</span></div><button class="btn" style="border-color:var(--cream);color:var(--cream)" data-m-again>Practice round</button>';
+      q('[data-m-again]').addEventListener('click', function () { seed = Date.now() % 2147483648; started = false; d.hidden = true; startMatch(); });
+      q('[data-m-msg]').textContent = '';
+    }
+    return function () {
+      if (started) return; started = true; round = 0; score = 0; res = []; q('[data-m-score]').textContent = 0;
+      set = shuffle(pool).slice(0, 10); next();
+    };
+  })();
+
+  // ---- 3 · Four of a kind ----
+  (function () {
+    var famKeys = shuffle(Object.keys(F)).slice(0, 4);
+    var groups = famKeys.map(function (k) { return { key: k, syms: shuffle(pool.filter(function (e) { return e[2] === k; })).slice(0, 4).map(function (e) { return e[0]; }) }; });
+    var left = shuffle([].concat.apply([], groups.map(function (g) { return g.syms; }))), sel = [], lives = 4, solved = [], log = [];
+    var board = q('[data-k-board]'), sub = q('[data-k-submit]'), msg = q('[data-k-msg]');
+    function draw() {
+      var s = q('[data-k-solved]'); s.innerHTML = '';
+      solved.forEach(function (g) { s.appendChild(el('div', 'group f-' + g.key, '<b>' + F[g.key] + '</b><span>' + g.syms.map(function (x) { return bySym[x][1]; }).join(', ') + '</span>')); });
+      board.innerHTML = '';
+      left.forEach(function (sym) {
+        // In this game the tiles are all one colour, or the families would give it away.
+        var b = tile(bySym[sym]); b.className = 'tile f-foundations'; b.setAttribute('aria-pressed', String(sel.indexOf(sym) !== -1));
+        b.addEventListener('click', function () { var i = sel.indexOf(sym); if (i !== -1) sel.splice(i, 1); else if (sel.length < 4) sel.push(sym); draw(); });
+        board.appendChild(b);
+      });
+      var lv = q('[data-k-lives]'); lv.innerHTML = 'Mistakes left ';
+      for (var i = 0; i < 4; i++) lv.appendChild(el('i', i < lives ? '' : 'gone'));
+      sub.disabled = sel.length !== 4 || !lives;
+    }
+    sub.addEventListener('click', function () {
+      var counts = {}; sel.forEach(function (s) { counts[bySym[s][2]] = (counts[bySym[s][2]] || 0) + 1; });
+      var best = Math.max.apply(null, Object.keys(counts).map(function (k) { return counts[k]; }));
+      log.push(sel.map(function (s) { return bySym[s][2]; }));
+      if (best === 4) {
+        var g = groups.filter(function (x) { return x.key === bySym[sel[0]][2]; })[0];
+        solved.push(g); left = left.filter(function (x) { return sel.indexOf(x) === -1; }); sel = []; msg.textContent = F[g.key] + '!';
+      } else { lives--; msg.textContent = best === 3 ? 'One away…' : 'Not a group.'; }
+      if (!left.length || !lives) end();
+      draw();
+    });
+    function end() {
+      var col = {}; ['🟪', '🟦', '🟩', '🟧'].forEach(function (c, i) { col[famKeys[i]] = c; });
+      var d = q('[data-k-done]'); d.hidden = false;
+      d.innerHTML = '<h3>' + (left.length ? 'Out of mistakes' : 'Solved with ' + (4 - lives) + ' mistake' + (4 - lives === 1 ? '' : 's')) + '</h3><div class="grid-share">Four of a kind #1\n' + log.map(function (r) { return r.map(function (k) { return col[k]; }).join(''); }).join('\n') + '</div>';
+      if (left.length) { groups.forEach(function (g) { if (solved.indexOf(g) === -1) solved.push(g); }); left = []; }
+      q('[data-k-shuffle]').disabled = true;
+    }
+    q('[data-k-shuffle]').addEventListener('click', function () { left = shuffle(left); draw(); });
+    q('[data-k-clear]').addEventListener('click', function () { sel = []; draw(); });
+    draw();
+  })();
+
+  // ---- 4 · Mini crossword ----
+  var xStart = (function () {
+    // Hand-built grid (10 × 6). Each word: number, direction, row, column, symbol.
+    var W = [[1, 'D', 0, 0, 'Gp'], [2, 'A', 1, 0, 'Pr'], [3, 'D', 1, 3, 'Md'], [4, 'D', 1, 5, 'Tk'], [5, 'D', 2, 7, 'Bi'], [6, 'A', 4, 5, 'Ev']];
+    W = W.map(function (w) { var e = bySym[w[4]]; return { n: w[0], d: w[1], r: w[2], c: w[3], ans: e[1].toUpperCase(), clue: blank(e[3], e[1]).replace(/^Graphics Processing Unit: a/, 'A') }; });
+    var cells = {}, grid = q('[data-x-grid]'), cur = W[0], started = false, t0 = 0, clock = null;
+    W.forEach(function (w) { for (var i = 0; i < w.ans.length; i++) { var r = w.r + (w.d === 'D' ? i : 0), c = w.c + (w.d === 'A' ? i : 0), k = r + ',' + c; cells[k] = cells[k] || { r: r, c: c, ch: w.ans[i], words: [] }; cells[k].words.push(w); if (!i) cells[k].num = w.n; } });
+    for (var r = 0; r < 6; r++) for (var c = 0; c < 10; c++) {
+      var k = r + ',' + c, d = el('div', 'xc');
+      if (cells[k]) { var inp = el('input'); inp.maxLength = 1; inp.dataset.k = k; inp.setAttribute('aria-label', 'Row ' + (r + 1) + ' column ' + (c + 1)); cells[k].inp = inp; d.appendChild(inp); if (cells[k].num) d.appendChild(el('sup', '', cells[k].num)); }
+      grid.appendChild(d);
+    }
+    function at(w, i) { return cells[(w.r + (w.d === 'D' ? i : 0)) + ',' + (w.c + (w.d === 'A' ? i : 0))]; }
+    function focus(w, i) {
+      cur = w; Object.keys(cells).forEach(function (k) { cells[k].inp.classList.remove('is-word', 'is-on'); });
+      for (var j = 0; j < w.ans.length; j++) at(w, j).inp.classList.add('is-word');
+      q('[data-x-dir]').textContent = w.n + (w.d === 'A' ? ' Across' : ' Down') + ' · ' + w.ans.length + ' letters'; q('[data-x-clue]').textContent = w.clue;
+      if (i != null) at(w, i).inp.focus();
+    }
+    function solvedWord(w) { for (var j = 0; j < w.ans.length; j++) if (at(w, j).inp.value.toUpperCase() !== w.ans[j]) return false; return true; }
+    function update() {
+      W.forEach(function (w) { var li = document.getElementById('xl' + w.n); li.classList.toggle('is-good', solvedWord(w)); });
+      if (W.every(solvedWord)) { clearInterval(clock); var s = Math.round((Date.now() - t0) / 1000), tm = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); var d = q('[data-x-done]'); d.hidden = false; d.innerHTML = '<h3>Solved in ' + tm + '</h3><div class="grid-share">Mini crossword #1 ⏱ ' + tm + '</div><p style="font-size:.85rem;color:#BDB8AF">GPU, Prompt, Model, Token, Bias and Evals are all on the table.</p>'; }
+    }
+    Object.keys(cells).forEach(function (k) {
+      var cell = cells[k];
+      cell.inp.addEventListener('focus', function () { if (cell.words.indexOf(cur) === -1) focus(cell.words[0]); cell.inp.classList.add('is-on'); });
+      cell.inp.addEventListener('blur', function () { cell.inp.classList.remove('is-on'); });
+      cell.inp.addEventListener('click', function () { if (cell.words.length > 1) { focus(cell.words[cell.words[0] === cur ? 1 : 0]); cell.inp.classList.add('is-on'); } });
+      cell.inp.addEventListener('input', function () {
+        cell.inp.value = cell.inp.value.slice(-1).toUpperCase();
+        var i = cur.d === 'A' ? cell.c - cur.c : cell.r - cur.r;
+        if (cell.inp.value && i < cur.ans.length - 1) at(cur, i + 1).inp.focus();
+        update();
+      });
+      cell.inp.addEventListener('keydown', function (e) {
+        var i = cur.d === 'A' ? cell.c - cur.c : cell.r - cur.r;
+        if (e.key === 'Backspace' && !cell.inp.value && i > 0) { at(cur, i - 1).inp.focus(); }
+      });
+    });
+    ['A', 'D'].forEach(function (d) { var ol = q(d === 'A' ? '[data-x-across]' : '[data-x-down]'); W.filter(function (w) { return w.d === d; }).forEach(function (w) { var li = el('li', '', '<b>' + w.n + '</b> ' + w.clue); li.id = 'xl' + w.n; li.addEventListener('click', function () { focus(w, 0); }); ol.appendChild(li); }); });
+    q('[data-x-check]').addEventListener('click', function () { var wrong = 0; Object.keys(cells).forEach(function (k) { var c = cells[k]; if (c.inp.value) { var ok = c.inp.value === c.ch; c.inp.classList.toggle('is-good', ok); if (!ok) wrong++; } }); q('[data-x-msg]').textContent = wrong ? wrong + ' letter' + (wrong > 1 ? 's' : '') + ' not right yet.' : 'All good so far.'; });
+    q('[data-x-reveal]').addEventListener('click', function () { for (var j = 0; j < cur.ans.length; j++) { var c = at(cur, j); if (c.inp.value !== c.ch) { c.inp.value = c.ch; c.inp.classList.add('is-good'); q('[data-x-msg]').textContent = 'Letter revealed (+10 seconds).'; t0 -= 10000; update(); return; } } });
+    return function () {
+      if (started) return; started = true; t0 = Date.now(); focus(W[0]);
+      clock = setInterval(function () { var s = Math.round((Date.now() - t0) / 1000); q('[data-x-time]').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+    };
+  })();
+})();
+</script>
+</body>
+</html>
