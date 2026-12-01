@@ -62,7 +62,7 @@ Here’s a taste of how the table handles it, with the misinformation the new cu
 
 Then try its two partners: **Disinformation** (false, and shared on purpose) and **Malinformation** (true, but used to cause harm). This card is written for secondary pupils. With younger ones, start with the word Misinformation and its question: “Have you ever shared something that turned out to be false? How did you find out?”
 
-Button: **Try Mis, dis or mal?** → https://aiawarenessday.co.uk/ai-literacy-periodic-table/
+Button: **Try Mis, dis or mal?** → https://aiawarenessday.co.uk/ai-literacy-periodic-table/#alpt-cp-ha-rc
 
 ## Find Santa
 
