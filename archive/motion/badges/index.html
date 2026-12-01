@@ -7,7 +7,8 @@
 <!--
   Looping 900×900 badges for the newsletter, on ../lib/motion.js like the films: the countdown badges
   (?badge=2weeks, 1week, 1day, today), the newsletter badge (?badge=newsletter) and the November 2026 issue's badge
-  (?badge=november: "November newsletter", then its lead story, oracy, with the date). Each loop starts and ends on
+  (?badge=november: "November newsletter", then its lead story, oracy, with the date; ?badge=december the same for
+  December, "The AI curriculum shake-up"). Each loop starts and ends on
   an empty cream frame, so the GIF repeats without a jump. Silent: no voice-over or cues.
   Watch one with node archive/motion/serve.mjs, then /archive/motion/badges/?badge=today
 -->
@@ -74,15 +75,17 @@
 <script src="../lib/motion.js"></script>
 <script>
 const BADGE = (PARAMS.get('badge') || 'today').toLowerCase();
-const COPY = { '2weeks': '2 weeks<br>to go!', '1week': '1 week<br>to go!', '1day': '1 day<br>to go!', today: 'Today!', newsletter: 'Newsletter', november: 'November<br>newsletter' };
+const COPY = { '2weeks': '2 weeks<br>to go!', '1week': '1 week<br>to go!', '1day': '1 day<br>to go!', today: 'Today!', newsletter: 'Newsletter', november: 'November<br>newsletter', december: 'December<br>newsletter' };
 $('#cdh').innerHTML = COPY[BADGE] || COPY.today;
 if (BADGE === 'today') $('#cdh').classList.add('one');
 // November: a two-line headline, then the issue's lead story in place of the countdown's date scene, the date in the chip.
-if (BADGE === 'november') {
+if (BADGE === 'november' || BADGE === 'december') {
   $('#cdh').style.fontSize = '118px'; $('#cd').style.top = '300px'; $('#bar5w').style.top = '580px';
   $('#dlbl').textContent = 'In this issue'; $('#dth').innerHTML = 'Oracy is<br>back';
   $('#dchip .chip').textContent = '29 April 2027'; $('#dchip .chip').style.fontSize = '54px';
 }
+// December: the issue's lead, the AI curriculum shake-up.
+if (BADGE === 'december') { $('#dth').innerHTML = 'The AI curriculum<br>shake-up'; $('#dth').style.fontSize = '96px'; }
 if (BADGE === 'newsletter') {
   $('#cdh').style.fontSize = '128px'; $('#cd').style.top = '340px';
   ['#bar5w', '#dlbl', '#dth', '#dchip', '#icons'].forEach(s => { const el = $(s); (el.closest('.abs') || el).remove(); });
