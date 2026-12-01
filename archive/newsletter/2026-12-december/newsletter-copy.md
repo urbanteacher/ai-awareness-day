@@ -2,8 +2,8 @@
 
 Banners: `beehiiv-upload/` (transparent, 1200×600), made by `archive/design-kit/dec-banners.html` + `render-dec-banners.mjs`, plus two November banners reused (12-partner-with-us, 06-ways-to-engage). The website version is `inc/articles/december-2026-newsletter.html`; both are written by one script, so they say the same thing.
 
-- **Title / subject (58 characters):** The stakes are higher than ever to keep humans in the loop
-- **Subtitle / preview text (88 characters):** The PM on human control of AI, media literacy from age five, and our new periodic table.
+- **Title / subject (94 characters):** Five-year-olds will learn to spot fake news, and teenagers will learn about AI. Are you ready?
+- **Subtitle / preview text (92 characters):** Plus the PM on human control of AI, safety checks for school AI, and our new periodic table.
 
 ---
 
