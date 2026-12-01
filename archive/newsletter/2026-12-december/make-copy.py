@@ -30,6 +30,7 @@ P('Most students already use a chatbot. Far fewer could tell you what one actual
 P('It breaks AI down into 142 words, grouped into seven families like a chemistry table, from the foundations everything is built on to the governance that holds it together. Every word has:')
 L(['<strong>A picture</strong> made for the classroom, and a plain-English definition','<strong>A question to talk about</strong>, and the issues it raises','<strong>The lessons and resources</strong> that teach it'])
 P('Put a word on the board with the definition hidden and let the room guess first. Combine words into compounds (Chatbot + Hallucination = Confident but Wrong), run a debate, try the ten-question Buzzword check, or print cards and an A3 poster for a display. Free, no sign-up, from Key Stage 2 up.')
+P('New to it? Our launch post sets out five ways to use it in school, from preparing for the National AI Conversation to building a display board. '+A('Read the five ways',SITE+'/timeline/ai-literacy-periodic-table-launch/'))
 P('Which word would you put on your board first? Just reply and tell us.')
 B('Explore the periodic table',SITE+'/ai-literacy-periodic-table/')
 H('Find Santa'); I('02-find-santa','AI Literacy Periodic Table, 1 to 25 December. Where is Santa hiding today? New riddle every day. 1, read the riddle. 2, open a word’s card. 3, “Is Santa here?” Christmas lights, snow, holly and a question-mark tile in a Santa hat, on a dark background.')

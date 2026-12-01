@@ -52,6 +52,8 @@ It breaks AI down into 142 words, grouped into seven families like a chemistry t
 
 Put a word on the board with the definition hidden and let the room guess first. Combine words into compounds (Chatbot + Hallucination = Confident but Wrong), run a debate, try the ten-question Buzzword check, or print cards and an A3 poster for a display. Free, no sign-up, from Key Stage 2 up.
 
+New to it? Our launch post sets out five ways to use it in school, from preparing for the National AI Conversation to building a display board. [Read the five ways](https://aiawarenessday.co.uk/timeline/ai-literacy-periodic-table-launch/)
+
 Which word would you put on your board first? Just reply and tell us.
 
 Button: **Explore the periodic table** → https://aiawarenessday.co.uk/ai-literacy-periodic-table/
