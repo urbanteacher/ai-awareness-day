@@ -12,11 +12,11 @@ We've added it to the AI Literacy Periodic Table as a compound:
 🟪 Generative AI: makes the images, memes and videos
 🟦 Recommendation Engine: pushes them into feeds
 
-= Slopaganda, marked volatile, because it does the most harm when nobody stops to think.
+= Slopaganda, marked volatile. Much of it is rage bait: built to make people angry or afraid, because outrage gets clicks and the feeds reward it.
 
-The habit to teach: ask who made it and what they want you to think, check whether trusted outlets report the same thing, and don't boost it with likes or shares.
+The habit to teach: if a post makes you furious or scared, pause, because that may be the point. Then ask who made it and what they want you to think, check whether trusted outlets report the same thing, and don't boost it with likes or shares.
 
-And a debate for the classroom: is a joke meme made with AI still propaganda if it is obviously fake?
+And a debate for the classroom: if a post makes you furious, who gains when you share it?
 
 It sits next to Misinformation, Disinformation and Malinformation, free for secondary classrooms:
 https://aiawarenessday.co.uk/ai-literacy-periodic-table/

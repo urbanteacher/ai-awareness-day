@@ -1064,15 +1064,15 @@
             "theme": "safe",
             "level": "secondary",
             "volatile": true,
-            "what": "AI slop made to push a political message: generative AI churns out cheap memes, images and videos, and recommendation feeds spread them until they feel like what everyone thinks.",
+            "what": "AI slop made to push a political message: generative AI churns out cheap memes, images and videos built to make people angry or afraid, and recommendation feeds spread them because outrage gets clicks.",
             "marks": {
                 "Sp": "AI slop",
                 "Ga": "generative AI",
                 "Rc": "recommendation feeds"
             },
             "example": "Hundreds of AI-made cartoons mocking one candidate appear in the week before an election, and short-video apps keep serving them to first-time voters.",
-            "loop": "Ask who made it and what they want you to think. Check whether trusted outlets report the same thing, and don’t boost it with likes or shares.",
-            "debate": "Is a joke meme made with AI still propaganda if it is obviously fake?"
+            "loop": "If a post makes you furious or scared, pause: that may be the point. Ask who made it and what they want you to think, check whether trusted outlets report it, and don’t boost it with likes or shares.",
+            "debate": "If a post makes you furious, who gains when you share it?"
         },
         {
             "name": "Malinformation",
