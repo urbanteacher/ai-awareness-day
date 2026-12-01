@@ -995,7 +995,15 @@
 	text-transform: uppercase;
 }
 .santa-strip__side { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; max-width: 19rem; }
-.santa-strip__invite { margin: 0; color: #DDD8CE; font-size: .95rem; line-height: 1.45; }
+.santa-strip__invite {
+	margin: 0;
+	padding: .7rem .9rem;
+	border: 1.5px solid rgba(246, 244, 237, .22);
+	background: rgba(14, 46, 31, .55);
+	color: #DDD8CE;
+	font-size: .95rem;
+	line-height: 1.45;
+}
 .santa-strip__cta {
 	display: inline-block;
 	padding: .85rem 1.4rem;
