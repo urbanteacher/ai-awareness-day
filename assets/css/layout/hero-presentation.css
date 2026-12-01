@@ -848,7 +848,10 @@
   .hero-flagship__themes li + li { border-top: 1px solid rgb(246 244 237 / .15); }
   .hero-flagship .hero-flagship__theme { flex-direction: row; min-height: 0; padding: .8rem 0; font-size: 1rem; justify-content: start; text-align: left; row-gap: .35rem; }
   .hero-flagship .hero-flagship__theme img { width: 2rem; height: 2rem; }
-  .hero-flagship__theme-q { grid-column: 2; }
+  .hero-flagship__theme-q { grid-column: 2 / -1; }
+  /* The pack button sits beside the theme's name instead of on a line of its own. */
+  .hero-flagship .hero-flagship__theme { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .hero-flagship__theme-pack { grid-column: 3; grid-row: 1; margin-top: 0; padding: .2rem .45rem; font-size: .66rem; }
 }
 
 /* Phones: the hero is as tall as its content, which starts close under the header. It used to fill the whole screen,
@@ -1072,12 +1075,25 @@
 .santa-strip__cta:focus-visible { outline: 3px solid #FF8F9C; outline-offset: 3px; }
 .santa-strip__holly { position: absolute; right: -8px; bottom: -30px; width: 70px; pointer-events: none; }
 @media (max-width: 720px) {
-	.santa-strip { padding: 2.4rem 0 1.6rem; }
+	/* Phones: the strip as short as it can be. The headline goes; the pills swipe sideways on one row. */
+	.santa-strip { padding: 2rem 0 1.1rem; }
+	.santa-strip__inner { gap: .6rem .85rem; align-items: start; }
+	.santa-strip__eyebrow { font-size: .68rem; margin-bottom: .15rem; }
+	.santa-strip__title { font-size: 1.3rem; }
+	.santa-strip__riddle { margin-top: .5rem; padding: .5rem .65rem; font-size: .9rem; line-height: 1.35; }
+	.santa-strip__riddle-label { font-size: .62rem; }
+	.santa-strip__side { gap: .55rem; }
+	.santa-strip__invite { padding: 0; background: none; }
+	.santa-strip__invite-title { display: none; }
+	.santa-strip__pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -1rem; padding-right: 1rem; }
+	.santa-strip__pills::-webkit-scrollbar { display: none; }
+	.santa-strip__pills li { flex: none; font-size: .72rem; }
+	.santa-strip__cta { padding: .6rem 1rem; font-size: .92rem; }
 	.santa-strip__pattern { grid-template-columns: repeat(8, 1fr); }
 	.santa-strip__inner { grid-template-columns: auto minmax(0, 1fr); }
-	.santa-strip__tile { width: 58px; height: 58px; }
-	.santa-strip__tile b { font-size: 2.5rem; }
-	.santa-strip__hat { width: 44px; left: 14px; }
+	.santa-strip__tile { width: 46px; height: 46px; margin-top: .3rem; }
+	.santa-strip__tile b { font-size: 1.9rem; }
+	.santa-strip__hat { width: 34px; left: 11px; top: -8px; }
 	.santa-strip__side { grid-column: 1 / -1; max-width: none; }
 	.santa-strip__holly { display: none; }
 }
