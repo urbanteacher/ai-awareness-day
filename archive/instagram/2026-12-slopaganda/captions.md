@@ -2,20 +2,26 @@
 
 ## Caption
 
-New word 🆕 Slopaganda (slop + propaganda): propaganda made partly or entirely with AI.
+Oxford's Word of the Year 2026 is… slopaganda 🗳️🤖
 
-It's now a compound on our AI Literacy Periodic Table:
-AI Slop + Generative AI + Recommendation Engine = Slopaganda ⚠️
+Slop + propaganda. Oxford defines it as "low-quality propaganda produced using generative artificial intelligence and widely distributed online, especially via social media". Use of the word is up 1,300% on last year.
 
-Cheap AI memes, images and videos made to push a political message and make people angry or afraid 😡 Feeds spread them because outrage gets clicks. It’s rage bait, built for politics.
+Think cheap AI memes, images and videos made to push a political message. They're often obviously fake, and that's not the point: they're built to make you angry or afraid, because outrage gets clicks and the feeds reward it. Last year's word of the year was rage bait. This is rage bait, built for politics.
 
-Keep a human in the loop: if a post makes you furious, pause, because that may be the point. Ask who made it and what they want you to think, check whether trusted outlets report it, and don't boost it with likes or shares.
+We've added it to our AI Literacy Periodic Table as a compound:
+AI Slop (Sp) + Generative AI (Ga) + Recommendation Engine (Rc) = Slopaganda ⚠️
 
-Debate it with your class 👇 If a post makes you furious, who gains when you share it?
+Keep a human in the loop 👇
+1️⃣ If a post makes you furious or scared, pause. That may be the point.
+2️⃣ Ask who made it and what they want you to think.
+3️⃣ Check whether trusted outlets report it.
+4️⃣ Don't boost it with likes or shares.
 
-Find it on the table, link in bio.
+Debate it with your class: if a post makes you furious, who gains when you share it? Tell us what your pupils say in the comments 💬
 
-#Slopaganda #AILiteracy #AIAwarenessDay #MediaLiteracy #Misinformation #TeachersOfInstagram #UKTeachers #AIinEducation
+Free for secondary classrooms, right next to Misinformation, Disinformation and Malinformation. Link in bio 🔗
+
+#Slopaganda #WordOfTheYear #AILiteracy #MediaLiteracy #AIAwarenessDay #Misinformation #TeachersOfInstagram #UKTeachers #AIinEducation #ClassroomIdeas
 
 ## Alt text
 
