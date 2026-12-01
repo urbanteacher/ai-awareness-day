@@ -938,7 +938,24 @@
 	line-height: 1.05;
 	letter-spacing: -.03em;
 }
-.santa-strip__desc { margin: .45rem 0 0; color: #DDD8CE; max-width: 46rem; }
+.santa-strip__riddle {
+	margin: .7rem 0 0;
+	max-width: 50rem;
+	padding: .7rem .95rem;
+	border: 3px solid #D7263D;
+	color: #F6F4ED;
+	font-size: 1.05rem;
+	font-weight: 700;
+	line-height: 1.4;
+}
+.santa-strip__riddle-label {
+	display: block;
+	margin-bottom: .2rem;
+	color: #FF8F9C;
+	font-size: .72rem;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
 .santa-strip__cta {
 	display: inline-block;
 	padding: .85rem 1.4rem;
