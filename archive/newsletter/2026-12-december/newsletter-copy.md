@@ -42,7 +42,7 @@ Button: **Try Mis, dis or mal?** → https://aiawarenessday.co.uk/ai-literacy-pe
 
 [01-periodic-table.png] Alt text: New on our site. 142 AI words, one table: the AI Literacy Periodic Table, free for every classroom. Seven families, 51 compounds. Tiles for Artificial Intelligence, Machine Learning, Large Language Model, Prompt, Hallucination, Deepfake, AI Agent, Chatbot, Bias, Guardrails and Algorithm.
 
-Most students already use a chatbot. Far fewer could tell you what one actually is. So in November we launched our most complete AI literacy tool yet, for primary, secondary and sixth form: the **AI Literacy Periodic Table**.
+Most students already use a chatbot. Far fewer could tell you what one actually is. So in November we launched our most complete AI literacy tool yet, for primary right through to university: the **AI Literacy Periodic Table**.
 
 It breaks AI down into 142 words, grouped into seven families like a chemistry table, from the foundations everything is built on to the governance that holds it together. Every word has:
 
@@ -51,6 +51,10 @@ It breaks AI down into 142 words, grouped into seven families like a chemistry t
 - **The lessons and resources** that teach it
 
 Put a word on the board with the definition hidden and let the room guess first. Combine words into compounds (Chatbot + Hallucination = Confident but Wrong), run a debate, try the ten-question Buzzword check, or print cards and an A3 poster for a display. Free, no sign-up, from Key Stage 2 up.
+
+**It’s not just for young people.** Teachers can test their own knowledge with the ten-question Buzzword check, and the table runs from first words like Chatbot and Algorithm to the technical terms behind today’s AI, such as Transformer, Embedding, Fine-Tuning and Retrieval-Augmented Generation. That makes it useful from primary and secondary schools through to college and university students.
+
+**Handled with care.** Words that touch on sensitive topics, such as Deepfake and Chatbot, carry a safeguarding note for teachers and point students to support, including Childline (0800 1111) and, where it fits, Samaritans (116 123) and Childline’s Report Remove tool.
 
 New to it? Our launch post sets out five ways to use it in school, from preparing for the National AI Conversation to building a display board. [Read the five ways](https://aiawarenessday.co.uk/timeline/ai-literacy-periodic-table-launch/)
 
