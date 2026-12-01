@@ -95,14 +95,6 @@ Button: **Explore the National Conversation** → https://aiawarenessday.co.uk/n
 
 **The crazy week in AI.** Seven stories from one week, in plain English, each with what it means for teachers. [Catch up](https://aiawarenessday.co.uk/timeline/crazy-week-in-ai/)
 
-## For A-level students
-
-[05-a-level-courses.png] Alt text: For A-level students. AI under the hood: interactive stories that follow one question from the prompt to the chip and back. Part 1, From Sand to Sentence. Part 2, From Answer to Action. Part 3, From Agent to Team.
-
-**AI Under the Hood** is a new series of interactive stories for A-level students. Part 1, From Sand to Sentence, follows one late-night revision question through tokens, a data centre and a GPU, back to the sand and chemistry behind the chip. Parts 2 and 3 move on to tools, agents and how AI agents work together. Students collect tiles from the periodic table as they go, and there’s a lesson plan for teachers.
-
-Button: **Start the series** → https://aiawarenessday.co.uk/courses/ai-under-the-hood/
-
 ## Partner with us
 
 [12-partner-with-us.png] Alt text: Partner with us. Join the loop: we’re welcoming new partners and sponsors for AI Awareness Day 2027. The five theme tiles in a ring, with one open place marked Your organisation.
