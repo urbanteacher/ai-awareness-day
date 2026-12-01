@@ -6979,7 +6979,7 @@ html.alpt-flow-open {
 }
 
 /* ==========================================================================
-   Find Santa (1 to 25 December, modules/literacy-table/santa.php and assets/js/literacy-santa.js)
+   Find Santa (1 to 25 December, modules/literacy-table/games/santa.php and assets/js/literacy-table-games/santa.js)
 
    The word of the week card's pattern (ink, hard shadow, tilted sticker and tile) in Christmas red, with lights,
    falling snow and holly behind its words. The riddle is the card's main feature, in a solid red frame. In each word's
@@ -7819,5 +7819,639 @@ html.alpt-flow-open {
 
   .alpt-debate--volatile:hover {
     box-shadow: inset 0 5px 0 #D97706, 9px 9px 0 var(--strand-accent, var(--a27-ink));
+  }
+}
+
+/* ==========================================================================
+   Daily games (modules/literacy-table/games/daily.php, assets/js/literacy-table-games/daily.js)
+
+   In place of the compound challenge, whose section and Find this one buttons are hidden here (the markup and script
+   stay, so it can come back). The games bar docks at the bottom like the challenge bar did, in its colours, and the
+   table is the board: picked tiles get a tick, and Compoundle's marks stay on them like a keyboard's.
+   ========================================================================== */
+.alpt-challenge,
+.alpt-compound__try {
+  display: none !important;
+}
+
+.alpt-games {
+  --panel-accent: var(--a27-smart);
+  margin-top: 3rem;
+}
+
+.alpt-games[hidden] {
+  display: none;
+}
+
+.alpt-games__title {
+  font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+}
+
+.alpt-games__lead {
+  max-width: 46rem;
+  margin: 0.75rem 0 1.25rem;
+  color: var(--a27-dim);
+}
+
+.alpt-games__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0 8px 8px 0;
+  list-style: none;
+}
+
+.alpt-games__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 1rem;
+  border: 2px solid var(--a27-ink);
+  background: #FFFFFF;
+  box-shadow: 6px 6px 0 var(--gc, var(--a27-ink));
+}
+
+.alpt-games__card--dle { --gc: var(--a27-responsible); }
+.alpt-games__card--match { --gc: var(--a27-safe); }
+.alpt-games__card--mystery { --gc: var(--a27-creative); }
+
+.alpt-games__time {
+  margin: 0;
+  color: var(--a27-dim);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.alpt-games__name {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.alpt-games__about {
+  flex: 1;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.alpt-games__status {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.alpt-games__status.is-done {
+  color: #176E3B;
+}
+
+.alpt-games__card .alpt-btn {
+  align-self: flex-start;
+}
+
+/* The bar */
+html.alpt-gaming body {
+  padding-bottom: var(--alpt-gbar-h, 0px);
+}
+
+.alpt-gbar {
+  --hit: #2F9E5B;
+  --near: #E3A008;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 95;
+  padding: 0 max(1rem, env(safe-area-inset-right, 0px)) calc(0.8rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+  background: var(--a27-ink);
+  color: var(--a27-cream);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.alpt-gbar[hidden] {
+  display: none;
+}
+
+.alpt-gbar__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  width: min(100%, 46rem);
+  margin: 0 auto;
+}
+
+.alpt-gbar__play[hidden],
+.alpt-gbar__result[hidden],
+.alpt-gbar__clock[hidden] {
+  display: none;
+}
+
+.alpt-gbar__play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.alpt-gbar__grab {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.alpt-gbar__grab::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  width: 2.6rem;
+  height: 0.3rem;
+  margin-left: -1.3rem;
+  border-radius: 1rem;
+  background: #6B6466;
+}
+
+.alpt-gbar__tabs {
+  display: flex;
+  gap: 1.1rem;
+  margin: 0 -1rem;
+  padding: 0 1rem;
+  overflow-x: auto;
+  border-bottom: 1px solid #4A4546;
+  scrollbar-width: none;
+}
+
+.alpt-gbar__tabs button {
+  flex: none;
+  padding: 0.2rem 0 0.4rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #BDB8AF;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.alpt-gbar__tabs button[aria-selected="true"] {
+  border-bottom-color: var(--a27-safe);
+  color: var(--a27-cream);
+}
+
+.alpt-gbar__state.is-new {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: 0.3rem;
+  border-radius: 50%;
+  background: var(--near);
+  vertical-align: 0.1rem;
+}
+
+.alpt-gbar__state.is-done {
+  margin-left: 0.25rem;
+  color: var(--hit);
+}
+
+.alpt-gbar__clue {
+  padding: 0.45rem 0.65rem;
+  border-left: 4px solid var(--a27-safe);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.alpt-gbar__clue small {
+  display: block;
+  margin-bottom: 0.1rem;
+  color: var(--a27-safe);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.alpt-gbar__clues {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.alpt-gbar__clues li:not(:last-child) {
+  color: #BDB8AF;
+  font-size: 0.84rem;
+}
+
+.alpt-gbar__clock {
+  height: 0.3rem;
+  background: #4A4546;
+}
+
+.alpt-gbar__clock i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--a27-safe);
+  transition: width 0.1s linear;
+}
+
+.alpt-gbar__rows ol {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 0.3rem;
+  max-width: 18rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alpt-gbar__rows li {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.5rem;
+  padding: 0 0.4rem;
+  overflow: hidden;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.alpt-gbar__rows li span {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  opacity: 0.85;
+}
+
+.alpt-gbar__rows .is-hit { background: var(--hit); }
+.alpt-gbar__rows .is-near { background: var(--near); color: var(--a27-ink); }
+.alpt-gbar__rows .is-miss { background: #3A3536; color: #9A9495; }
+
+.alpt-gbar__pick {
+  display: flex;
+  gap: 0.4rem;
+  align-items: stretch;
+}
+
+.alpt-gbar__slots {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), 3.6rem);
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Match it: the four cards fill the row */
+.alpt-gbar__slots.is-choices {
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.alpt-gbar__slots.is-choices .alpt-gbar__slot {
+  height: 4.25rem;
+}
+
+.alpt-gbar__slots > li {
+  margin: 0;
+}
+
+.alpt-gbar__slot {
+  --cut: 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 3.6rem;
+  padding: 0.3rem 0.35rem;
+  border: 0;
+  background: var(--fam);
+  color: var(--a27-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+.alpt-gbar__slot b {
+  color: var(--fam-deep);
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.alpt-gbar__slot span {
+  overflow: hidden;
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.alpt-gbar__slot--empty {
+  display: block;
+  background: transparent;
+  outline: 2px dashed rgba(255, 255, 255, 0.35);
+  outline-offset: -2px;
+  clip-path: none;
+  cursor: default;
+}
+
+.alpt-gbar__slot.is-right { box-shadow: inset 0 0 0 4px var(--hit); }
+.alpt-gbar__slot.is-wrong { box-shadow: inset 0 0 0 4px #C0392B; opacity: 0.7; }
+.alpt-gbar__slot.is-out,
+.alpt-gbar__slot:disabled:not(.is-right):not(.is-wrong) { opacity: 0.35; }
+
+.alpt-gbar__slots.is-shake {
+  animation: alpt-g-shake 0.35s;
+}
+
+@keyframes alpt-g-shake {
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+}
+
+.alpt-gbar__go {
+  flex: 1;
+  min-height: 2.9rem;
+  padding: 0.3rem 0.6rem;
+  border: 0;
+  background: var(--a27-cream);
+  color: var(--a27-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.alpt-gbar__go:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.alpt-gbar__go[hidden] {
+  display: none;
+}
+
+.alpt-gbar__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.alpt-gbar__msg:empty {
+  display: none;
+}
+
+.alpt-gbar__tries {
+  display: inline-flex;
+  flex: none;
+  gap: 0.25rem;
+}
+
+.alpt-gbar__tries i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--a27-cream);
+}
+
+.alpt-gbar__tries i.is-used {
+  background: #4A4546;
+}
+
+.alpt-gbar__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid #3A3536;
+  color: #BDB8AF;
+  font-size: 0.8rem;
+}
+
+.alpt-gbar__links span {
+  margin-right: auto;
+}
+
+.alpt-gbar__links span b {
+  color: var(--near);
+}
+
+.alpt-gbar__links button {
+  min-height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--a27-cream);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.alpt-gbar.is-min .alpt-gbar__clue,
+.alpt-gbar.is-min .alpt-gbar__rows,
+.alpt-gbar.is-min .alpt-gbar__foot,
+.alpt-gbar.is-min .alpt-gbar__result,
+.alpt-gbar.is-min .alpt-gbar__links {
+  display: none;
+}
+
+.alpt-gbar__result {
+  display: grid;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.alpt-gbar__result h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.alpt-gbar__name {
+  margin: 0;
+  color: #D9D5CC;
+  font-size: 0.85rem;
+}
+
+.alpt-gbar__name b {
+  color: var(--a27-cream);
+}
+
+.alpt-gbar__grid {
+  margin: 0;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 1rem;
+  line-height: 1.15;
+  white-space: pre;
+}
+
+.alpt-gbar__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+}
+
+.alpt-gbar__stats div {
+  padding: 0.25rem 0.2rem;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.alpt-gbar__stats b {
+  display: block;
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+
+.alpt-gbar__stats span {
+  color: #BDB8AF;
+  font-size: 0.68rem;
+}
+
+.alpt-gbar__next {
+  margin: 0;
+  color: #BDB8AF;
+  font-size: 0.85rem;
+}
+
+.alpt-gbar__next b {
+  color: var(--a27-cream);
+}
+
+.alpt-gbar__copy {
+  width: 100%;
+  min-height: 5rem;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.alpt-gbar :where(button):focus-visible {
+  outline: 3px solid var(--a27-safe);
+  outline-offset: 2px;
+}
+
+/* The table as the board */
+.alpt.is-gaming .alpt-tile {
+  position: relative;
+}
+
+.alpt.is-gaming .alpt-tile.is-g-pick {
+  box-shadow: inset 0 0 0 3px var(--a27-ink);
+}
+
+.alpt.is-gaming .alpt-tile.is-g-pick::before {
+  content: "\2713";
+  position: absolute;
+  top: 0.15rem;
+  right: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.alpt.is-gaming .alpt-tile[data-alpt-g]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+}
+
+.alpt.is-gaming .alpt-tile[data-alpt-g="hit"] {
+  box-shadow: inset 0 0 0 3px #2F9E5B;
+}
+
+.alpt.is-gaming .alpt-tile[data-alpt-g="hit"]::after {
+  background: #2F9E5B;
+}
+
+.alpt.is-gaming .alpt-tile[data-alpt-g="near"]::after {
+  background: #E3A008;
+}
+
+.alpt.is-gaming .alpt-tile[data-alpt-g="miss"] {
+  opacity: 0.25;
+}
+
+/* Rules sheet */
+.alpt-grules {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: end center;
+  background: rgba(35, 31, 32, 0.55);
+}
+
+.alpt-grules[hidden] {
+  display: none;
+}
+
+.alpt-grules__card {
+  width: 100%;
+  max-width: 34rem;
+  padding: 1.1rem 1rem calc(1.3rem + env(safe-area-inset-bottom, 0px));
+  background: var(--a27-cream);
+  color: var(--a27-ink);
+  box-shadow: 0 -6px 0 var(--a27-safe);
+}
+
+.alpt-grules__card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.3rem;
+}
+
+.alpt-grules__card ol {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 0.9rem;
+  padding-left: 1.2rem;
+}
+
+.alpt-grules__card .alpt-gbar__go {
+  width: 100%;
+  background: var(--a27-ink);
+  color: var(--a27-cream);
+}
+
+.alpt-grules__ex {
+  padding: 0 0.3rem;
+  font-weight: 700;
+}
+
+.alpt-grules__ex.is-hit { background: #2F9E5B; color: #FFFFFF; }
+.alpt-grules__ex.is-near { background: #E3A008; }
+
+@media (prefers-reduced-motion: reduce) {
+  .alpt-gbar__slots.is-shake { animation: none; }
+}
+
+@media print {
+  .alpt-games,
+  .alpt-gbar,
+  .alpt-grules {
+    display: none !important;
   }
 }

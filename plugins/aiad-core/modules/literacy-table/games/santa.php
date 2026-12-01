@@ -4,7 +4,7 @@
  *
  * The riddles are in data/literacy-table/santa.json, one per day, each describing a word on the table. On the table's
  * page the word of the week card is joined by the Santa card (aiad_render_literacy_santa(), drawn after it by
- * aiad_render_literacy_week()). assets/js/literacy-santa.js shows the Santa card instead of the word of the week on
+ * aiad_render_literacy_week()). assets/js/literacy-table-games/santa.js shows the Santa card instead of the word of the week on
  * 1 to 25 December, UK time, and picks the day's riddle there, so a cached page still changes at midnight. Opening a
  * word's card is free; its "Is Santa here?" button (in the panel, data-alpt-santa-slot) uses one of three guesses.
  * Progress and the streak are kept in the browser only.
@@ -69,7 +69,7 @@ function aiad_literacy_santa_due( array $santa ): bool {
 }
 
 /**
- * The Santa card, hidden until literacy-santa.js shows it, with the riddles for the script.
+ * The Santa card, hidden until assets/js/literacy-table-games/santa.js shows it, with the riddles for the script.
  */
 function aiad_render_literacy_santa(): string {
 	$santa = aiad_literacy_santa();

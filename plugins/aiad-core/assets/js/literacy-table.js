@@ -719,7 +719,7 @@
 					}
 				}
 			}
-			// Tells other scripts which element is showing (Find Santa, literacy-santa.js, fills its check in the panel).
+			// Tells other scripts which element is showing (Find Santa, literacy-table-games/santa.js, fills its check in the panel).
 			root.dispatchEvent( new CustomEvent( 'alpt:show', { bubbles: true, detail: { index: index, sym: el[ 0 ] } } ) );
 			// Announced last, once the panel is showing (on narrow screens it is hidden until a tile is chosen).
 			if ( shownOnce ) {
@@ -3922,7 +3922,7 @@
 		[ '.alpt-tryit__title', 'Try it' ],
 		[ '#alpt-compounds-title', 'Compounds' ],
 		[ '#alpt-debates-title', 'Debate cards' ],
-		[ '#alpt-challenge-title', 'Compound challenge' ],
+		[ '#alpt-games-title', 'Daily games' ],
 		[ '#alpt-buzzword-check', 'Buzzword check' ],
 		[ '#alpt-glossary-title', 'Glossary' ],
 		[ '#alpt-issues', 'The issues they raise' ],

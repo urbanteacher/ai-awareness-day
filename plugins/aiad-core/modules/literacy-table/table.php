@@ -724,7 +724,7 @@ function aiad_render_literacy_table(): string {
 				<p class="alpt-panel__labels"><span class="alpt-panel__family" data-alpt-out="family"><?php echo esc_html( $families[ $first['family'] ]['name'] ); ?></span> <span class="alpt-panel__theme alpt-th--<?php echo esc_attr( $first['theme'] ); ?>" data-alpt-theme-label><?php echo esc_html( sprintf( /* translators: %s: theme name, such as Safe */ __( '%s theme', 'aiad-core' ), $strands[ $first['theme'] ] ?? '' ) ); ?></span> <span class="alpt-panel__year" data-alpt-out="year"><?php echo esc_html( aiad_literacy_year_label( $first ) ); ?></span></p>
 				<h2 class="alpt-panel__title" data-alpt-out="title"><?php echo esc_html( $first['name'] ); ?></h2>
 				<p class="alpt-panel__def" data-alpt-out="def"><?php echo esc_html( $first['def'] ); ?></p>
-				<?php // Find Santa (December): "Is Santa here?" for the word showing, filled by literacy-santa.js. ?>
+				<?php // Find Santa (December): "Is Santa here?" for the word showing, filled by literacy-table-games/santa.js. ?>
 				<div class="alpt-santa-check" data-alpt-santa-slot hidden></div>
 				<?php if ( aiad_literacy_flows_ready() ) : ?>
 				<button type="button" class="alpt-flow-cta" data-alpt-flow hidden><span class="alpt-flow-cta__play" aria-hidden="true"></span><span class="alpt-flow-cta__text"><b><?php esc_html_e( 'See how it works', 'aiad-core' ); ?></b><small data-alpt-flow-from>&nbsp;</small></span></button>
@@ -828,7 +828,7 @@ function aiad_render_literacy_table(): string {
 		<p class="alpt-tryit__lead"><?php esc_html_e( 'Ways to put the words to work, from a five-minute quiz to a full lesson.', 'aiad-core' ); ?></p>
 		<ul class="alpt-tryit__cards">
 			<li><a class="alpt-tryit__card" href="#alpt-compounds-title"><span class="alpt-tryit__time"><?php esc_html_e( '10 min', 'aiad-core' ); ?></span><span class="alpt-tryit__name"><?php esc_html_e( 'Compound combinations', 'aiad-core' ); ?></span> <span class="alpt-tryit__about"><?php esc_html_e( 'See how elements combine into the AI people use every day.', 'aiad-core' ); ?></span><span class="alpt-tryit__go" aria-hidden="true">&darr;</span></a></li>
-			<li><a class="alpt-tryit__card" href="#alpt-challenge-title"><span class="alpt-tryit__time"><?php esc_html_e( '15–30 min', 'aiad-core' ); ?></span><span class="alpt-tryit__name"><?php esc_html_e( 'The compound challenge', 'aiad-core' ); ?></span> <span class="alpt-tryit__about"><?php esc_html_e( 'Work the compounds out yourself, at three levels.', 'aiad-core' ); ?></span><span class="alpt-tryit__go" aria-hidden="true">&darr;</span></a></li>
+			<li><a class="alpt-tryit__card" href="#alpt-games-title"><span class="alpt-tryit__time"><?php esc_html_e( '2–5 min a day', 'aiad-core' ); ?></span><span class="alpt-tryit__name"><?php esc_html_e( 'Daily games', 'aiad-core' ); ?></span> <span class="alpt-tryit__about"><?php esc_html_e( 'Compoundle, Match it and Mystery word: new puzzles every day.', 'aiad-core' ); ?></span><span class="alpt-tryit__go" aria-hidden="true">&darr;</span></a></li>
 			<li><a class="alpt-tryit__card" href="#alpt-buzzword-check"><span class="alpt-tryit__time"><?php esc_html_e( '5 min', 'aiad-core' ); ?></span><span class="alpt-tryit__name"><?php esc_html_e( 'Buzzword check', 'aiad-core' ); ?></span> <span class="alpt-tryit__about"><?php esc_html_e( 'Ten quick questions, different each time.', 'aiad-core' ); ?></span><span class="alpt-tryit__go" aria-hidden="true">&darr;</span></a></li>
 			<li><a class="alpt-tryit__card" href="#alpt-sessions"><span class="alpt-tryit__time"><?php esc_html_e( '10–50 min', 'aiad-core' ); ?></span><span class="alpt-tryit__name"><?php esc_html_e( 'Ready-made sessions', 'aiad-core' ); ?></span> <span class="alpt-tryit__about"><?php esc_html_e( 'A starter, a 50-minute lesson, a staff INSET and a page for parents.', 'aiad-core' ); ?></span><span class="alpt-tryit__go" aria-hidden="true">&darr;</span></a></li>
 		</ul>
@@ -842,7 +842,7 @@ function aiad_render_literacy_table(): string {
 			?>
 		</p>
 		<h2 id="alpt-compounds-title" class="alpt-compounds__title"><?php esc_html_e( 'Compound combinations', 'aiad-core' ); ?></h2>
-		<p class="alpt-compounds__lead"><?php esc_html_e( 'Elements combine into the AI systems people use every day. Each compound shows which elements a real system needs, where a human stays in the loop, and a question for your class to debate. Want to work them out yourself? Take the compound challenge below.', 'aiad-core' ); ?></p>
+		<p class="alpt-compounds__lead"><?php esc_html_e( 'Elements combine into the AI systems people use every day. Each compound shows which elements a real system needs, where a human stays in the loop, and a question for your class to debate. Want to test yourself? Play the daily games below.', 'aiad-core' ); ?></p>
 		<p class="alpt-compounds__key">
 			<span class="alpt-badge alpt-badge--stable"><?php esc_html_e( 'Stable', 'aiad-core' ); ?></span> <?php esc_html_e( 'A human stays in the loop.', 'aiad-core' ); ?>
 			<span class="alpt-badge alpt-badge--volatile"><?php esc_html_e( 'Volatile', 'aiad-core' ); ?></span> <?php esc_html_e( 'Risky without a human in the loop. Can you find the element that stabilises it?', 'aiad-core' ); ?>
@@ -938,6 +938,8 @@ function aiad_render_literacy_table(): string {
 	</section>
 
 	<?php echo aiad_render_literacy_debates( $by_sym, $levels ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built. ?>
+
+	<?php echo aiad_render_literacy_games(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built. ?>
 
 	<section class="alpt-challenge" aria-labelledby="alpt-challenge-title" data-alpt-challenge hidden>
 		<p class="alpt-sticker">
@@ -1352,8 +1354,10 @@ function aiad_register_literacy_table(): void {
 	// styles still print after it, and still print at all under another theme.
 	wp_register_style( 'aiad-literacy-table', aiad_core_url( $css ), array(), aiad_core_asset_version( $css ) );
 	wp_register_script( 'aiad-literacy-table', aiad_core_url( $js ), array(), aiad_core_asset_version( $js ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	$santa  = 'assets/js/literacy-santa.js';
+	$santa  = 'assets/js/literacy-table-games/santa.js';
 	wp_register_script( 'aiad-literacy-santa', aiad_core_url( $santa ), array(), aiad_core_asset_version( $santa ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$games  = 'assets/js/literacy-table-games/daily.js';
+	wp_register_script( 'aiad-literacy-games', aiad_core_url( $games ), array(), aiad_core_asset_version( $games ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_register_script( 'aiad-literacy-table-edit', aiad_core_url( $editor ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-server-side-render' ), aiad_core_asset_version( $editor ), true );
 
 	register_block_type(

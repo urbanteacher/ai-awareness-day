@@ -1,6 +1,6 @@
 /**
  * Find Santa: a riddle a day from 1 to 25 December on the AI Literacy Periodic Table's page
- * (modules/literacy-table/santa.php; styles in assets/css/pages/ai-literacy-periodic-table.css).
+ * (modules/literacy-table/games/santa.php; styles in assets/css/pages/ai-literacy-periodic-table.css).
  *
  * - On 1 to 25 December (UK time, on the reader's clock, so a cached page still changes at midnight) the Santa card
  *   takes the word of the week's place. Outside those days nothing changes.
