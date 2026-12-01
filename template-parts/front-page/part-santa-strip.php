@@ -85,10 +85,10 @@ $aiad_lights = array( '#D7263D', '#F2C14E', '#63DF93', '#00BEDD', '#FA83EB' );
 					echo wp_kses( __( 'Join our <em>festive</em> AI literacy challenge', 'ai-awareness-day' ), array( 'em' => array() ) );
 				?></p>
 				<ul class="santa-strip__pills">
-					<li><?php esc_html_e( '25 riddles, one a day', 'ai-awareness-day' ); ?></li>
-					<li><?php esc_html_e( '3 guesses a day', 'ai-awareness-day' ); ?></li>
-					<li><?php esc_html_e( 'Keep your streak', 'ai-awareness-day' ); ?></li>
-					<li><?php esc_html_e( 'Show the class the riddle of the day', 'ai-awareness-day' ); ?></li>
+					<li><a href="<?php echo esc_url( aiad_literacy_table_url() ); ?>"><?php esc_html_e( '25 riddles, one a day', 'ai-awareness-day' ); ?></a></li>
+					<li><a href="<?php echo esc_url( aiad_literacy_table_url() ); ?>"><?php esc_html_e( '3 guesses a day', 'ai-awareness-day' ); ?></a></li>
+					<li><a href="<?php echo esc_url( aiad_literacy_table_url() ); ?>"><?php esc_html_e( 'Keep your streak', 'ai-awareness-day' ); ?></a></li>
+					<li><a href="<?php echo esc_url( aiad_literacy_table_url() ); ?>"><?php esc_html_e( 'Show the class the riddle of the day', 'ai-awareness-day' ); ?></a></li>
 				</ul>
 			</div>			<a class="santa-strip__cta" href="<?php echo esc_url( aiad_literacy_table_url() ); ?>"><?php esc_html_e( 'Find Santa on the table', 'ai-awareness-day' ); ?></a>
 		</div>
