@@ -7906,7 +7906,7 @@ html.alpt-flow-open {
 }
 
 .alpt-games__status.is-done {
-  color: #176E3B;
+  color: var(--a27-responsible-deep);
 }
 
 .alpt-games__card .alpt-btn {
@@ -7919,8 +7919,8 @@ html.alpt-gaming body {
 }
 
 .alpt-gbar {
-  --hit: #2F9E5B;
-  --near: #E3A008;
+  --hit: var(--a27-responsible);
+  --near: var(--a27-smart);
   position: fixed;
   right: 0;
   bottom: 0;
@@ -7977,7 +7977,7 @@ html.alpt-gaming body {
   height: 0.3rem;
   margin-left: -1.3rem;
   border-radius: 1rem;
-  background: #6B6466;
+  background: var(--a27-dim);
 }
 
 .alpt-gbar__tabs {
@@ -7986,7 +7986,7 @@ html.alpt-gaming body {
   margin: 0 -1rem;
   padding: 0 1rem;
   overflow-x: auto;
-  border-bottom: 1px solid #4A4546;
+  border-bottom: 1px solid var(--a27-dim);
   scrollbar-width: none;
 }
 
@@ -7996,7 +7996,7 @@ html.alpt-gaming body {
   border: 0;
   border-bottom: 3px solid transparent;
   background: transparent;
-  color: #BDB8AF;
+  color: var(--a27-rule);
   font: inherit;
   font-size: 0.95rem;
   font-weight: 700;
@@ -8049,13 +8049,13 @@ html.alpt-gaming body {
 }
 
 .alpt-gbar__clues li:not(:last-child) {
-  color: #BDB8AF;
+  color: var(--a27-rule);
   font-size: 0.84rem;
 }
 
 .alpt-gbar__clock {
   height: 0.3rem;
-  background: #4A4546;
+  background: var(--a27-dim);
 }
 
 .alpt-gbar__clock i {
@@ -8095,9 +8095,9 @@ html.alpt-gaming body {
   opacity: 0.85;
 }
 
-.alpt-gbar__rows .is-hit { background: var(--hit); }
+.alpt-gbar__rows .is-hit { background: var(--hit); color: var(--a27-ink); }
 .alpt-gbar__rows .is-near { background: var(--near); color: var(--a27-ink); }
-.alpt-gbar__rows .is-miss { background: #3A3536; color: #9A9495; }
+.alpt-gbar__rows .is-miss { background: var(--a27-dim); color: var(--a27-cream); }
 
 .alpt-gbar__pick {
   display: flex;
@@ -8174,7 +8174,7 @@ html.alpt-gaming body {
 }
 
 .alpt-gbar__slot.is-right { box-shadow: inset 0 0 0 4px var(--hit); }
-.alpt-gbar__slot.is-wrong { box-shadow: inset 0 0 0 4px #C0392B; opacity: 0.7; }
+.alpt-gbar__slot.is-wrong { box-shadow: inset 0 0 0 4px var(--a27-crit); opacity: 0.7; }
 .alpt-gbar__slot.is-out,
 .alpt-gbar__slot:disabled:not(.is-right):not(.is-wrong) { opacity: 0.35; }
 
@@ -8236,7 +8236,7 @@ html.alpt-gaming body {
 }
 
 .alpt-gbar__tries i.is-used {
-  background: #4A4546;
+  background: var(--a27-dim);
 }
 
 .alpt-gbar__links {
@@ -8245,8 +8245,8 @@ html.alpt-gaming body {
   align-items: center;
   gap: 0.4rem 0.9rem;
   padding-top: 0.45rem;
-  border-top: 1px solid #3A3536;
-  color: #BDB8AF;
+  border-top: 1px solid var(--a27-dim);
+  color: var(--a27-rule);
   font-size: 0.8rem;
 }
 
@@ -8292,7 +8292,7 @@ html.alpt-gaming body {
 
 .alpt-gbar__name {
   margin: 0;
-  color: #D9D5CC;
+  color: var(--a27-rule);
   font-size: 0.85rem;
 }
 
@@ -8302,7 +8302,7 @@ html.alpt-gaming body {
 
 .alpt-gbar__grid {
   margin: 0;
-  font-family: ui-monospace, Menlo, monospace;
+  font-family: inherit;
   font-size: 1rem;
   line-height: 1.15;
   white-space: pre;
@@ -8326,13 +8326,13 @@ html.alpt-gaming body {
 }
 
 .alpt-gbar__stats span {
-  color: #BDB8AF;
+  color: var(--a27-rule);
   font-size: 0.68rem;
 }
 
 .alpt-gbar__next {
   margin: 0;
-  color: #BDB8AF;
+  color: var(--a27-rule);
   font-size: 0.85rem;
 }
 
@@ -8380,15 +8380,15 @@ html.alpt-gaming body {
 }
 
 .alpt.is-gaming .alpt-tile[data-alpt-g="hit"] {
-  box-shadow: inset 0 0 0 3px #2F9E5B;
+  box-shadow: inset 0 0 0 3px var(--a27-responsible);
 }
 
 .alpt.is-gaming .alpt-tile[data-alpt-g="hit"]::after {
-  background: #2F9E5B;
+  background: var(--a27-responsible);
 }
 
 .alpt.is-gaming .alpt-tile[data-alpt-g="near"]::after {
-  background: #E3A008;
+  background: var(--a27-smart);
 }
 
 .alpt.is-gaming .alpt-tile[data-alpt-g="miss"] {
@@ -8441,8 +8441,8 @@ html.alpt-gaming body {
   font-weight: 700;
 }
 
-.alpt-grules__ex.is-hit { background: #2F9E5B; color: #FFFFFF; }
-.alpt-grules__ex.is-near { background: #E3A008; }
+.alpt-grules__ex.is-hit { background: var(--a27-responsible); color: var(--a27-ink); }
+.alpt-grules__ex.is-near { background: var(--a27-smart); }
 
 @media (prefers-reduced-motion: reduce) {
   .alpt-gbar__slots.is-shake { animation: none; }
