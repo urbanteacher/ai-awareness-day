@@ -2,18 +2,20 @@
 
 ## Caption
 
-New word 🆕 #Slopaganda (slop + propaganda): propaganda made partly or entirely with #AI.
+New word 🆕 Slopaganda (slop + propaganda): propaganda made partly or entirely with AI.
 
-It's now a compound on our #AILiteracy Periodic Table:
-#AISlop + #GenerativeAI + Recommendation Engine = Slopaganda ⚠️
+It's now a compound on our AI Literacy Periodic Table:
+AI Slop + Generative AI + Recommendation Engine = Slopaganda ⚠️
 
-Cheap AI memes, images and videos made to push a political message, spread by feeds until they feel like what everyone thinks. It's #Misinformation's newest cousin.
+Cheap AI memes, images and videos made to push a political message, spread by feeds until they feel like what everyone thinks.
 
-Keep a human in the loop: ask who made it and what they want you to think, check whether trusted outlets report it, and don't boost it with likes or shares. That's #MediaLiteracy in action.
+Keep a human in the loop: ask who made it and what they want you to think, check whether trusted outlets report it, and don't boost it with likes or shares.
 
-#TeachersOfInstagram, debate it with your class 👇 Is a joke meme made with AI still propaganda if it is obviously fake?
+Debate it with your class 👇 Is a joke meme made with AI still propaganda if it is obviously fake?
 
-Find it on the table, free for #UKTeachers, link in bio. #AIAwarenessDay #AIinEducation
+Find it on the table, link in bio.
+
+#Slopaganda #AILiteracy #AIAwarenessDay #MediaLiteracy #Misinformation #TeachersOfInstagram #UKTeachers #AIinEducation
 
 ## Alt text
 
