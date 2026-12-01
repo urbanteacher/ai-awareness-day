@@ -1,0 +1,185 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Instagram carousel (10 slides, 1080×1350): Mis, dis or mal? The three harmful-information compounds from the AI
+     Literacy Periodic Table, word for word from compounds.json and debates.json, with the table's own element pictures.
+     Render: PW=<playwright dir> node render-literacy-in-action.mjs <out folder> ig-mis-dis-mal-slides.html -->
+<style>
+@font-face { font-family: 'AIAD Sans'; src: url('THEME/assets/fonts/aiad27/UncutSans-Regular.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'AIAD Sans'; src: url('THEME/assets/fonts/aiad27/UncutSans-Semibold.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'AIAD Sans'; src: url('THEME/assets/fonts/aiad27/UncutSans-Bold.woff2') format('woff2'); font-weight: 700; }
+:root { --cream:#F6F4ED; --ink:#231F20; --dim:#54504E; --rule:#C9C6BE;
+  --safe:#00BEDD; --smart:#FF7038; --creative:#AC91FF; --responsible:#63DF93; --future:#FA83EB;
+  --safe-d:#006A7D; --smart-d:#A7350B; --creative-d:#6441B8; --responsible-d:#176E3B; --future-d:#983488;
+  --ge:#EEE6FF; --ge-d:#6D28D9; --au:#D5F2EC; --au-d:#0F766E; --go:#FFE1E7; --go-d:#BE123C; --pr:#DFE9FF; --pr-d:#1D4ED8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #888; font-family: 'AIAD Sans', Arial, sans-serif; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; padding: 20px; width: 2400px; }
+.s { width: 540px; height: 675px; position: relative; overflow: hidden; padding: 44px 40px; background: var(--cream); color: var(--ink); }
+.s.ink { background: var(--ink); color: var(--cream); }
+.s.grad { background: linear-gradient(150deg, #FF7038 0%, #FA83EB 55%, #AC91FF 100%); color: var(--ink); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; position: relative; z-index: 3; }
+.sig { display: flex; gap: 4px; } .sig i { width: 11px; height: 11px; display: block; }
+.sig i:nth-child(1){background:var(--safe)} .sig i:nth-child(2){background:var(--smart)} .sig i:nth-child(3){background:var(--creative)} .sig i:nth-child(4){background:var(--responsible)} .sig i:nth-child(5){background:var(--future)}
+.grad .sig i { outline: 2px solid var(--ink); outline-offset: -1px; }
+h1, h2 { position: relative; z-index: 3; font-weight: 700; letter-spacing: -.045em; line-height: .98; }
+h1 { font-size: 62px; margin-top: 30px; }
+h2 { font-size: 46px; margin-top: 26px; }
+.lead { position: relative; z-index: 3; font-size: 20px; line-height: 1.35; margin-top: 14px; }
+.ink .lead { color: #D6D3CC; }
+.foot { position: absolute; left: 40px; right: 40px; bottom: 34px; z-index: 4; display: flex; justify-content: space-between; align-items: flex-end; font-size: 14px; font-weight: 600; letter-spacing: .04em; }
+.foot .lk { font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+.foot .lk u { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.swipe { font-size: 15px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.sticker { display: inline-block; padding: 6px 11px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-3deg); background: var(--st, var(--future)); color: var(--ink); }
+.step { position: absolute; top: 40px; right: 40px; z-index: 4; width: 44px; height: 44px; display: grid; place-items: center; font-size: 20px; font-weight: 700; background: var(--st, var(--smart)); color: var(--ink); transform: rotate(4deg); }
+
+/* An element tile, as on the table: chamfered top-right corner. */
+.el { --cut: 14px; position: relative; background: var(--p); color: var(--d); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 10px 11px; }
+.el .n { position: absolute; left: 11px; top: 9px; font-size: 13px; font-weight: 600; color: var(--ink); opacity: .8; }
+.el b { font-size: 44px; font-weight: 700; letter-spacing: -.05em; line-height: 1; }
+.el small { font-size: 12px; font-weight: 600; line-height: 1.15; margin-top: 4px; color: var(--ink); }
+.ge{--p:var(--ge);--d:var(--ge-d);--fam:var(--ge);--fam-deep:var(--ge-d)} .au{--p:var(--au);--d:var(--au-d);--fam:var(--au);--fam-deep:var(--au-d)} .go{--p:var(--go);--d:var(--go-d);--fam:var(--go);--fam-deep:var(--go-d)} .pr{--p:var(--pr);--d:var(--pr-d);--fam:var(--pr);--fam-deep:var(--pr-d)}
+
+/* The table's element pictures (its own SVGs), styled as on the site. */
+.alpt-pic { display: block; width: 100%; height: auto; }
+.alpt-pic text { font-family: inherit; fill: var(--ink); }
+.alpt-pic .i-bg { fill: var(--fam); }
+.alpt-pic .i-deep { fill: var(--fam-deep); }
+.alpt-pic .i-paper { fill: #FFFFFF; }
+.alpt-pic .i-cream { fill: var(--cream); }
+.alpt-pic .i-accent { fill: var(--smart); }
+.alpt-pic .i-ink { fill: var(--ink); }
+.alpt-pic .i-line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.alpt-pic .i-deepline { fill: none; stroke: var(--fam-deep); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.alpt-pic .i-main { stroke: var(--fam-deep); }
+.alpt-pic .i-head { fill: none; stroke: var(--ink); stroke-width: 1.67; stroke-linecap: round; stroke-linejoin: round; }
+.alpt-pic .i-head--deep { stroke: var(--fam-deep); }
+.alpt-pic .i-dot { fill: var(--ink); }
+.alpt-pic .i-dot--deep { fill: var(--fam-deep); }
+.alpt-pic .i-dash { stroke-dasharray: 7 7; }
+.alpt-pic .i-faint { opacity: 0.35; }
+.alpt-pic .t-xs { font-size: 13px; font-weight: 600; }
+.alpt-pic .t-s { font-size: 16px; font-weight: 600; }
+.alpt-pic .t-m { font-size: 22px; font-weight: 700; }
+.alpt-pic .t-l { font-size: 34px; font-weight: 700; }
+.alpt-pic .t-w { fill: #FFFFFF; }
+.alpt-pic .t-d { fill: var(--fam-deep); }
+/* A picture tile: the drawing in the tile's place, cut corner and all, the symbol a badge in its clear top-left. */
+.pic { position: relative; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
+.pic .badge { position: absolute; left: 0; top: 0; width: 29%; aspect-ratio: 1; display: grid; place-items: center; font-size: var(--bs, 34px); font-weight: 700; letter-spacing: -.05em; color: var(--fam-deep); }
+
+/* Word highlights with symbol tags, as on the board. */
+.mk { background: var(--fam); color: var(--ink); padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mk sup { margin-left: .25em; padding: .05em .3em; background: var(--ink); color: var(--fam); font-size: .5em; font-weight: 800; line-height: 1; vertical-align: .9em; }
+
+
+/* Mis, dis or mal? carousel */
+.res3 { position: relative; z-index: 3; margin-top: 30px; display: grid; gap: 10px; }
+.res3 div { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; font-size: 30px; font-weight: 700; letter-spacing: -.03em; color: var(--ink); background: var(--c); box-shadow: 5px 5px 0 var(--cream); }
+.res3 small { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.keyt { position: relative; z-index: 3; margin-top: 24px; width: 100%; border-collapse: collapse; font-size: 18px; }
+.keyt th { text-align: left; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); padding: 0 8px 8px 0; }
+.keyt td { padding: 12px 8px 12px 0; border-top: 2px solid var(--ink); font-weight: 700; vertical-align: top; }
+.keyt td:first-child { font-size: 22px; letter-spacing: -.02em; }
+.keyt .y { color: #A7350B; } .keyt .n { color: #176E3B; }
+.box { position: relative; z-index: 3; margin-top: 16px; padding: 14px; background: #fff; border: 2px solid var(--ink); box-shadow: 7px 7px 0 var(--bs2, var(--smart)); }
+.eq { display: flex; align-items: flex-start; gap: 8px; }
+.eq figure { width: 150px; }
+.eq .pic { --bs: 22px; position: relative; }
+.eq figcaption { font-size: 14px; font-weight: 700; line-height: 1.15; margin-top: 5px; }
+.op { font-size: 28px; font-weight: 700; color: var(--dim); padding-top: 60px; }
+.resl { margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.resl b { font-size: 32px; letter-spacing: -.03em; }
+.vol { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 9px; background: #FFE1C2; color: #A7350B; }
+.what { margin-top: 8px; font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; }
+.ex { position: relative; z-index: 3; margin-top: 18px; padding-left: 14px; border-left: 5px solid var(--c); font-size: 17px; line-height: 1.4; }
+.ex b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 3px; }
+.ink .q { position: relative; z-index: 3; margin-top: 26px; font-size: 42px; font-weight: 700; letter-spacing: -.035em; line-height: 1.08; }
+.ink .q::before { content: '“'; display: block; font-size: 84px; line-height: .6; color: var(--c); margin-bottom: 8px; }
+.from { position: relative; z-index: 3; margin-top: 14px; font-size: 15px; font-weight: 600; color: #B9B5AD; }
+.sides { position: relative; z-index: 3; margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sides div { padding: 12px 14px 14px; background: var(--c2); color: var(--ink); box-shadow: 5px 5px 0 var(--cream); }
+.sides b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+.sides p { font-size: 15.5px; line-height: 1.32; font-weight: 600; }
+.sides p + p { margin-top: 6px; }
+.habits { position: relative; z-index: 3; margin-top: 20px; display: grid; gap: 12px; }
+.habits div { padding: 12px 14px; background: #fff; border-left: 8px solid var(--c); font-size: 16.5px; line-height: 1.38; }
+.habits b { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.cta { position: relative; z-index: 3; margin-top: 34px; display: inline-block; background: var(--ink); color: var(--cream); padding: 14px 18px; font-size: 19px; font-weight: 700; }
+.cta small { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--smart); margin-bottom: 4px; }
+.safe { position: absolute; left: 40px; right: 40px; bottom: 84px; z-index: 3; font-size: 15px; line-height: 1.4; font-weight: 600; }
+.date { position: relative; z-index: 3; margin-top: 18px; background: var(--cream); }
+[data-card] h2 { font-size: 38px; margin-top: 20px; }
+[data-card] .box { margin-top: 14px; padding: 12px; }
+[data-card] .eq figure { width: 122px; }
+[data-card] .op { padding-top: 48px; font-size: 24px; }
+[data-card] .resl b { font-size: 28px; }
+[data-card] .what { font-size: 16.5px; line-height: 1.38; }
+[data-card] .ex { margin-top: 14px; font-size: 15.5px; }
+.res3.small { margin-top: 26px; gap: 8px; } .res3.small div { font-size: 22px; padding: 10px 14px; box-shadow: 4px 4px 0 var(--ink); }
+</style></head>
+<body>
+<section class="s ink" data-eb="AI Literacy Periodic Table" data-swipe="1">
+  <h1>Mis, dis<br>or mal?</h1>
+  <p class="lead">Three kinds of harmful information, each made from words on the table. Can your class tell them apart?</p>
+  <div class="res3"><div style="--c:var(--safe)">Misinformation<small>Swipe</small></div><div style="--c:var(--smart)">Disinformation<small>Swipe</small></div><div style="--c:var(--future)">Malinformation<small>Swipe</small></div></div>
+</section>
+<section class="s cream" data-eb="The key" data-swipe="1">
+  <h2>Two questions sort them out.</h2>
+  <table class="keyt"><tr><th></th><th>Is it false?</th><th>Meant to cause harm?</th></tr><tr><td>Misinformation</td><td class="y">Yes</td><td class="n">No, shared by mistake</td></tr><tr><td>Disinformation</td><td class="y">Yes</td><td class="y">Yes, on purpose</td></tr><tr><td>Malinformation</td><td class="n">No, it’s true</td><td class="y">Yes, used to hurt</td></tr></table>
+  <p class="lead" style="margin-top:22px;font-weight:600">Each one is a compound on the AI Literacy Periodic Table: two elements that, together, make the harm.</p>
+</section>
+<section class="s cream" data-eb="Misinformation" data-swipe="1" style="--c:var(--safe)" data-card="1">
+  <h2>False, but shared by mistake.</h2>
+  <div class="box" style="--bs2:var(--safe)"><div class="eq"><figure><div class="pic ge"><!--SVG:ha--><span class="badge">Ha</span></div><figcaption>Hallucination</figcaption></figure><span class="op">+</span><figure><div class="pic pr"><!--SVG:rc--><span class="badge">Rc</span></div><figcaption>Recommendation Engine</figcaption></figure></div>
+    <div class="resl"><span class="op" style="padding:0">=</span><b>Misinformation</b><span class="vol">Volatile</span></div>
+    <p class="what">A false claim made up by an AI that people believe and pass on by mistake, while recommendation feeds show it to more and more people.</p></div>
+  <p class="ex"><b>For example</b>A chatbot’s invented “fact” about a school closure is screenshotted and shared in a parents’ group.</p>
+</section>
+<section class="s ink" data-eb="Debate it · Misinformation" data-swipe="1" style="--c:var(--safe);--c2:var(--safe)">
+  <p class="q">If you share something false without knowing, is it your fault?</p>
+  <p class="from">Hands up, then hear both sides</p>
+  <div class="sides"><div><b>Yes, because…</b><p>Pressing share makes you a publisher.</p><p>The harm is the same whether you meant it or not.</p></div><div><b>No, because…</b><p>Nobody has time to check everything they see.</p><p>Feeds are built to make you share before you think.</p></div></div>
+</section>
+<section class="s cream" data-eb="Disinformation" data-swipe="1" style="--c:var(--smart)" data-card="1">
+  <h2>False, and shared on purpose.</h2>
+  <div class="box" style="--bs2:var(--smart)"><div class="eq"><figure><div class="pic ge"><!--SVG:ga--><span class="badge">Ga</span></div><figcaption>Generative AI</figcaption></figure><span class="op">+</span><figure><div class="pic ge"><!--SVG:dk--><span class="badge">Dk</span></div><figcaption>Deepfake</figcaption></figure></div>
+    <div class="resl"><span class="op" style="padding:0">=</span><b>Disinformation</b><span class="vol">Volatile</span></div>
+    <p class="what">Generative AI used on purpose to make fake images, audio or video that mislead people.</p></div>
+  <p class="ex"><b>For example</b>A faked audio clip of a head teacher announcing a snow day, made to cause confusion.</p>
+</section>
+<section class="s ink" data-eb="Debate it · Disinformation" data-swipe="1" style="--c:var(--smart);--c2:var(--smart)">
+  <p class="q">Should making AI fakes designed to mislead be a crime?</p>
+  <p class="from">Hands up, then hear both sides</p>
+  <div class="sides"><div><b>Yes, because…</b><p>A fake can ruin someone’s name in hours.</p><p>Fakes made to fool people hurt trust in everything real.</p></div><div><b>No, because…</b><p>Who decides what counts as “designed to mislead”?</p><p>Satire and parody could get caught by mistake.</p></div></div>
+</section>
+<section class="s cream" data-eb="Malinformation" data-swipe="1" style="--c:var(--future)" data-card="1">
+  <h2>True, but used to cause harm.</h2>
+  <div class="box" style="--bs2:var(--future)"><div class="eq"><figure><div class="pic pr"><!--SVG:cv--><span class="badge">Cv</span></div><figcaption>Computer Vision</figcaption></figure><span class="op">+</span><figure><div class="pic pr"><!--SVG:rc--><span class="badge">Rc</span></div><figcaption>Recommendation Engine</figcaption></figure></div>
+    <div class="resl"><span class="op" style="padding:0">=</span><b>Malinformation</b><span class="vol">Volatile</span></div>
+    <p class="what">Real photos or videos turned against someone: computer vision picks out who is in them, and recommendation feeds push them, out of context, to strangers.</p></div>
+  <p class="ex"><b>For example</b>A real video from years ago is cut short and shared as if it happened today, to turn people against the person in it.</p>
+</section>
+<section class="s ink" data-eb="Debate it · Malinformation" data-swipe="1" style="--c:var(--future);--c2:var(--future)">
+  <p class="q">Can sharing something true ever be wrong?</p>
+  <p class="from">Hands up, then hear both sides</p>
+  <div class="sides"><div><b>Yes, because…</b><p>A true clip cut short can tell a false story.</p><p>Private details can hurt someone even when they’re real.</p></div><div><b>No, because…</b><p>People have a right to know what really happened.</p><p>Hiding true things can protect people who do wrong.</p></div></div>
+</section>
+<section class="s cream" data-eb="Keep humans in the loop" data-swipe="1">
+  <h2>Three habits to take away.</h2>
+  <div class="habits"><div style="--c:var(--safe)"><b>Misinformation</b>Check a claim with a trusted source before you share it, and correct it if you already passed it on.</div><div style="--c:var(--smart)"><b>Disinformation</b>Pause and check where it came from: an official website, a trusted news outlet or the person themselves.</div><div style="--c:var(--future)"><b>Malinformation</b>Before you share, ask: is this the whole story, is it recent, and would sharing it hurt someone? Report posts that target a person.</div></div>
+</section>
+<section class="s grad" data-eb="Free · for secondary pupils">
+  <h1>Try it with your class.</h1>
+  <div class="res3 small"><div style="--c:var(--safe)">Misinformation<small>False, by mistake</small></div><div style="--c:var(--smart)">Disinformation<small>False, on purpose</small></div><div style="--c:var(--future)">Malinformation<small>True, used to hurt</small></div></div>
+  <div class="cta"><small>Find the debate cards on</small>aiawarenessday.co.uk/ai-literacy-periodic-table</div>
+  <p class="safe">If anything comes up, follow your school’s safeguarding procedures. Pupils can talk to Childline, free, on 0800 1111.</p>
+</section>
+<script>
+const SIG = '<span class="sig"><i></i><i></i><i></i><i></i><i></i></span>';
+document.querySelectorAll('.s').forEach(s => {
+  if (s.dataset.eb) s.insertAdjacentHTML('afterbegin', `<div class="eyebrow">${SIG}${s.dataset.eb}</div>`);
+  s.insertAdjacentHTML('beforeend', `<div class="foot"><span class="lk">AI Awareness Day <u>2027</u></span><span class="swipe">${s.dataset.swipe ? 'Swipe →' : 'aiawarenessday.co.uk'}</span></div>`);
+});
+</script>
+</body></html>
