@@ -1,0 +1,96 @@
+# December 2026 newsletter: the AI Literacy Periodic Table (plus the November round-up)
+
+Banners: `beehiiv-upload/` (transparent, 1200×600), made by `archive/design-kit/dec-banners.html` + `render-dec-banners.mjs`, plus two November banners reused (12-partner-with-us, 06-ways-to-engage). The website version is `inc/articles/december-2026-newsletter.html`; both are written by one script, so they say the same thing.
+
+- **Title / subject (32 characters):** 142 AI words, one periodic table
+- **Subtitle / preview text (84 characters):** Plus Find Santa every day in December, and one month to the National AI Conversation.
+
+---
+
+[01-periodic-table.png] Alt text: December newsletter. 142 AI words, one table: the AI Literacy Periodic Table, free for every classroom. Seven families, 51 compounds. Tiles for Artificial Intelligence, Machine Learning, Large Language Model, Prompt, Hallucination, Deepfake, AI Agent, Chatbot, Bias, Guardrails and Algorithm.
+
+Hello,
+
+Most students already use a chatbot. Far fewer could tell you what one actually is. So in November we launched our most complete AI literacy tool yet, for primary, secondary and sixth form: the **AI Literacy Periodic Table**.
+
+It breaks AI down into 142 words, grouped into seven families like a chemistry table, from the foundations everything is built on to the governance that holds it together. Every word has:
+
+- **A picture** made for the classroom, and a plain-English definition
+- **A question to talk about**, and the issues it raises
+- **The lessons and resources** that teach it
+
+Put a word on the board with the definition hidden and let the room guess first. Combine words into compounds (Chatbot + Hallucination = Confident but Wrong), run a debate, try the ten-question Buzzword check, or print cards and an A3 poster for a display. Free, no sign-up, from Key Stage 2 up.
+
+Which word would you put on your board first? Just reply and tell us.
+
+Button: **Explore the periodic table** → https://aiawarenessday.co.uk/ai-literacy-periodic-table/
+
+## Find Santa
+
+[02-find-santa.png] Alt text: Every day in December. Find Santa: a riddle a day on the periodic table. Which word is Santa hiding in? 1 to 25 December, three guesses a day. A calendar of days 1 to 25.
+
+From today until 25 December, the periodic table has a riddle a day. Each one describes a word on the table, and Santa is hiding in that word’s card. You get three guesses, with warm and cold hints, and a streak to keep going.
+
+It makes a five-minute festive starter: press Show to class to put the riddle on the board, and let the room argue over the answer.
+
+Button: **Play today’s riddle** → https://aiawarenessday.co.uk/ai-literacy-periodic-table/
+
+## One month to go
+
+[03-one-month-to-go.png] Alt text: National AI Conversation. One month to go: classrooms, schools and trusts start debating AI on 1 January 2027.
+
+The National AI Conversation opens on **1 January 2027**. From January to April, primary, secondary and post-16 students question, discuss and debate the role AI should play in their lives, building to AI Awareness Day on **Thursday 29 April 2027**.
+
+[06b-ways-to-engage.png] Alt text: More ways to engage. Pick your level: start with one class, go as far as a national debate. Classroom Conversation, School Debate, MAT Debate and the National Debate Network.
+
+- **Classroom Conversation:** one theme, a five-minute starter and a class discussion.
+- **School Debate:** class vs class, house vs house or year vs year.
+- **MAT Debate:** schools across your trust debate each other.
+- **National Debate Network:** our flagship, debating schools beyond your own.
+
+We’ll share how to sign up in the January issue. Want a head start? The lesson starters on our resources page are ready to use now.
+
+Button: **Explore the National Conversation** → https://aiawarenessday.co.uk/national-conversation/
+
+## Four new reads
+
+[04-four-new-reads.png] Alt text: Worth a read: four new reads. England’s AI rules depend on where you study. The Milburn Review and AI skills. The 2 Out of 3 Principle. The crazy week in AI.
+
+**England’s AI rules depend on where you study.** No Act of Parliament requires an AI policy, so every school, trust, college and university writes its own. We read ten published policies, from a Sheffield primary to three universities, and set out six simple checks for yours. [Read the article](https://aiawarenessday.co.uk/timeline/england-ai-policy-schools-colleges-universities/)
+
+**The Milburn Review and AI skills.** Alan Milburn’s review calls for AI skills training for every young person, but doesn’t say what AI skills are. Here’s our view, from the classroom to the workplace. [Read our response](https://aiawarenessday.co.uk/timeline/milburn-review-ai-work-readiness/)
+
+**The 2 Out of 3 Principle.** In a guest post, Phil Wickins suggests splitting any task into thinking, doing and evaluating, and keeping humans in charge of at least two. Then let pupils argue about which two. [Read the guest post](https://aiawarenessday.co.uk/timeline/two-out-of-three-principle/)
+
+**The crazy week in AI.** Seven stories from one week, in plain English, each with what it means for teachers. [Catch up](https://aiawarenessday.co.uk/timeline/crazy-week-in-ai/)
+
+## For A-level students
+
+[05-a-level-courses.png] Alt text: For A-level students. AI under the hood: interactive stories that follow one question from the prompt to the chip and back. Part 1, From Sand to Sentence. Part 2, From Answer to Action. Part 3, From Agent to Team.
+
+**AI Under the Hood** is a new series of interactive stories for A-level students. Part 1, From Sand to Sentence, follows one late-night revision question through tokens, a data centre and a GPU, back to the sand and chemistry behind the chip. Parts 2 and 3 move on to tools, agents and how AI agents work together. Students collect tiles from the periodic table as they go, and there’s a lesson plan for teachers.
+
+Button: **Start the series** → https://aiawarenessday.co.uk/courses/ai-under-the-hood/
+
+## Partner with us
+
+[12-partner-with-us.png] Alt text: Partner with us. Join the loop: we’re welcoming new partners and sponsors for AI Awareness Day 2027. The five theme tiles in a ring, with one open place marked Your organisation.
+
+The National Conversation is our biggest season yet, and for the first time we’re inviting organisations to support the campaign directly, as partners and sponsors: from contributing resources to supporting the National Debate Network or sponsoring the day itself. If that sounds like your organisation, get in touch through our contact form (choose “Organisation”) or simply reply to this email.
+
+Button: **Talk to us about partnering** → https://aiawarenessday.co.uk/#contact
+
+## Coming up
+
+[06-coming-up.png] Alt text: Coming up. 1 to 25 December: Find Santa on the periodic table. 1 January 2027: the National Conversation opens. 29 April 2027: AI Awareness Day.
+
+- **1–25 December:** Find Santa, a riddle a day on the periodic table
+- **1 January 2027:** the National AI Conversation opens
+- **Thursday 29 April 2027:** AI Awareness Day
+
+Thank you for everything you’ve done with us this year. Have a restful break, and we’ll see you in January.
+
+Know a colleague who'd enjoy this? Forward it on, or send them to aiawarenessday.co.uk to sign up. And just reply to this email to tell us what you'd like to see next.
+
+Keep Humans in the Loop,
+The AI Awareness Day team

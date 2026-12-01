@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- December 2026 newsletter banners (the November round-up). Same frame as nov-banners.html; render-dec-banners.mjs renders them transparent at 2x. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'AIAD Sans'; src: url('THEME/assets/fonts/aiad27/UncutSans-Regular.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'AIAD Sans'; src: url('THEME/assets/fonts/aiad27/UncutSans-Semibold.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'AIAD Sans'; src: url('THEME/assets/fonts/aiad27/UncutSans-Bold.woff2') format('woff2'); font-weight: 700; }
+:root {
+  --cream: #F6F4ED; --ink: #231F20; --dim: #54504E; --rule: #C9C6BE;
+  --safe: #00BEDD; --smart: #FF7038; --creative: #AC91FF; --responsible: #63DF93; --future: #FA83EB;
+  --safe-deep: #006A7D; --creative-deep: #6441B8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #F6F4ED; font-family: 'AIAD Sans', Arial, sans-serif; color: var(--ink); padding: 20px; display: grid; gap: 20px; }
+svg.i { width: 1em; height: 1em; fill: currentColor; display: block; }
+.b { width: 600px; height: 300px; position: relative; overflow: hidden; padding: 26px 28px;
+     clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px)); }
+.cream { background: #EAE7DF; } .ink { background: var(--ink); color: var(--cream); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.sig { display: flex; gap: 3px; } .sig i { width: 8px; height: 8px; display: block; }
+.sig i:nth-child(1){background:var(--safe)} .sig i:nth-child(2){background:var(--smart)} .sig i:nth-child(3){background:var(--creative)} .sig i:nth-child(4){background:var(--responsible)} .sig i:nth-child(5){background:var(--future)}
+.on-colour .sig i { outline: 1.5px solid var(--ink); outline-offset: -0.5px; }
+h2 { font-weight: 700; letter-spacing: -.035em; line-height: .98; }
+.lead { font-size: 16px; line-height: 1.4; }
+.ink .lead { color: #C9C6BE; } .cream .lead { color: var(--dim); }
+.tile { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+
+
+/* d01 lead: the AI Literacy Periodic Table, a corner of real tiles in the table's family colours */
+#d01 h2 { font-size: 46px; margin: 20px 0 12px; width: 300px; }
+#d01 .lead { width: 270px; }
+#d01 .pt { position: absolute; left: 322px; top: 34px; display: grid; grid-template-columns: repeat(4, 58px); gap: 6px; }
+#d01 .el { height: 58px; padding: 5px 6px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); --k: 9px; }
+#d01 .el b { font-size: 24px; letter-spacing: -.03em; line-height: 1; }
+#d01 .el span { font-size: 7.5px; font-weight: 600; line-height: 1.05; }
+#d01 .el small { font-size: 8px; font-weight: 600; opacity: .6; text-align: right; }
+#d01 .count { position: absolute; left: 28px; bottom: 28px; display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 600; color: #C9C6BE; }
+#d01 .count b { background: var(--cream); color: var(--ink); font-size: 20px; padding: 8px 12px; }
+
+/* d02 Find Santa: a riddle a day, 1 to 25 December */
+#d02 { background: var(--smart); }
+#d02 h2 { font-size: 50px; margin: 20px 0 12px; }
+#d02 .lead { color: var(--ink); width: 290px; font-weight: 600; }
+#d02 .cal { position: absolute; left: 340px; top: 30px; display: grid; grid-template-columns: repeat(5, 42px); gap: 5px; }
+#d02 .cal i { height: 42px; background: var(--cream); display: grid; place-items: center; font-style: normal; font-size: 15px; font-weight: 700; --k: 7px; }
+#d02 .cal i.done { background: rgba(35,31,32,.18); color: rgba(35,31,32,.55); }
+#d02 .cal i.today { background: var(--ink); color: var(--cream); }
+#d02 .hat { position: absolute; left: 28px; bottom: 26px; display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 700; }
+#d02 .hat b { background: var(--ink); color: var(--cream); padding: 8px 12px; font-size: 18px; }
+
+/* d03 one month to go */
+#d03 h2 { font-size: 58px; margin: 22px 0 10px; }
+#d03 .lead { width: 270px; }
+#d03 .big { position: absolute; left: 352px; top: 40px; width: 220px; height: 220px; background: var(--ink); color: var(--cream); display: flex; flex-direction: column; justify-content: space-between; padding: 18px 20px; }
+#d03 .big small { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--safe); }
+#d03 .big b { display: block; font-size: 78px; line-height: .9; letter-spacing: -.05em; }
+#d03 .big span { display: block; font-size: 20px; font-weight: 700; margin-top: 6px; color: #C9C6BE; }
+#d03 .big .bar { display: flex; gap: 4px; } #d03 .big .bar i { flex: 1; height: 8px; display: block; }
+
+/* d04 four new reads */
+#d04 h2 { font-size: 36px; margin: 18px 0 0; }
+#d04 .as { position: absolute; left: 28px; right: 28px; bottom: 26px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#d04 .a { height: 168px; padding: 12px; color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; }
+#d04 .a small { font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+#d04 .a b { font-size: 17px; letter-spacing: -.025em; line-height: 1.05; }
+#d04 .a .bar { width: 34px; height: 3px; background: var(--ink); }
+
+/* d05 A-level courses */
+#d05 { background: var(--creative); }
+#d05 h2 { font-size: 40px; margin: 20px 0 12px; width: 290px; }
+#d05 .lead { color: var(--ink); width: 280px; font-weight: 600; }
+#d05 .path { position: absolute; left: 330px; top: 40px; width: 244px; display: grid; gap: 7px; }
+#d05 .st { height: 52px; background: var(--cream); display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+#d05 .st em { font-style: normal; width: 28px; height: 28px; background: var(--ink); color: var(--cream); display: grid; place-items: center; font-size: 14px; font-weight: 700; flex: none; --k: 5px; }
+#d05 .st b { font-size: 15px; letter-spacing: -.02em; line-height: 1.1; }
+#d05 .st:nth-child(2) { margin-left: 14px; } #d05 .st:nth-child(3) { margin-left: 28px; } #d05 .st:nth-child(4) { margin-left: 42px; }
+
+/* d06 coming up */
+#d06 h2 { font-size: 36px; margin-top: 18px; }
+#d06 .tl { position: absolute; left: 28px; right: 28px; bottom: 30px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr); gap: 10px; align-items: end; }
+#d06 .d { padding: 14px; height: 116px; display: flex; flex-direction: column; justify-content: space-between; }
+#d06 .d b { font-size: 22px; letter-spacing: -.03em; line-height: 1.05; }
+#d06 .d span { font-size: 15px; font-weight: 600; line-height: 1.2; }
+#d06 .d.big { height: 150px; background: var(--ink); color: var(--cream); }
+#d06 .d.big b { font-size: 30px; } #d06 .d.big span { color: var(--smart); }
+
+/* Website cover: no text */
+#cover { width: 750px; height: 500px; position: relative; overflow: hidden; background: var(--ink); }
+#cover .el { position: absolute; color: var(--ink); padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; --k: 14px; }
+#cover .el b { font-size: 40px; letter-spacing: -.04em; line-height: 1; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="safe" viewBox="0 0 24 24"><path d="M12 2 L21 6 V12 C21 16.8 17 20.6 12 22 C7 20.6 3 16.8 3 12 V6 Z"/></symbol>
+  <symbol id="smart" viewBox="0 0 24 24"><path d="M12 2 A7 7 0 0 0 8 14.8 V17 h8 v-2.2 A7 7 0 0 0 12 2 Z M9 18.6 h6 v1.6 h-6 Z M10 21.2 h4 v1.4 h-4 Z"/></symbol>
+  <symbol id="creative" viewBox="0 0 24 24"><path d="M12 1 L14.4 8.6 L22 11 L14.4 13.4 L12 21 L9.6 13.4 L2 11 L9.6 8.6 Z"/></symbol>
+  <symbol id="responsible" viewBox="0 0 24 24"><path d="M11 2 h2 v3.2 h6.4 v1.8 H13 V20 h5 v2 H6 v-2 h5 V7 H4.6 V5.2 H11 Z M4.6 8.4 L1.4 15 h6.4 Z M19.4 8.4 L16.2 15 h6.4 Z"/></symbol>
+  <symbol id="future" viewBox="0 0 24 24"><path d="M3 21 C3 14 8 12 12 12 C16 12 18 10 18 6 h-3.4 L19.6 1 L24 6 h-3.4 c0 6-4 8-8.6 8 C8.4 14 5.6 15.6 5.4 21 Z"/></symbol>
+</svg>
+
+<!-- d01 Lead: AI Literacy Periodic Table -->
+<section class="b ink" id="d01">
+  <div class="eyebrow"><span class="sig"><i></i><i></i><i></i><i></i><i></i></span>December newsletter</div>
+  <h2>142 AI words, one table</h2>
+  <p class="lead">The AI Literacy Periodic Table: free, for every classroom.</p>
+  <div class="count"><b class="tile">7 families</b>51 compounds</div>
+  <div class="pt"><div class="el tile" style="background:#E3E8EF"><b>Ai</b><span>Artificial Intelligence</span></div><div class="el tile" style="background:#E3E8EF"><b>Ml</b><span>Machine Learning</span></div><div class="el tile" style="background:#EEE6FF"><b>Ll</b><span>Large Language Model</span></div><div class="el tile" style="background:#EEE6FF"><b>Pr</b><span>Prompt</span></div><div class="el tile" style="background:#EEE6FF"><b>Ha</b><span>Hallucination</span></div><div class="el tile" style="background:#EEE6FF"><b>Dk</b><span>Deepfake</span></div><div class="el tile" style="background:#FFEDD5"><b>Ag</b><span>AI Agent</span></div><div class="el tile" style="background:#D5F2EC"><b>Cb</b><span>Chatbot</span></div><div class="el tile" style="background:#FFE1E7"><b>Bi</b><span>Bias</span></div><div class="el tile" style="background:#FFE1E7"><b>Gr</b><span>Guardrails</span></div><div class="el tile" style="background:#E3E8EF"><b>Al</b><span>Algorithm</span></div><div class="el tile" style="background:#E8F3D6"><b>?</b><span>142 words</span></div></div>
+</section>
+
+<!-- d02 Find Santa -->
+<section class="b on-colour" id="d02">
+  <div class="eyebrow"><span class="sig"><i></i><i></i><i></i><i></i><i></i></span>Every day in December</div>
+  <h2>Find Santa</h2>
+  <p class="lead">A riddle a day on the periodic table. Which word is Santa hiding in?</p>
+  <div class="hat"><b class="tile">1–25 Dec</b>three guesses a day</div>
+  <div class="cal"><i class="tile today">1</i><i class="tile">2</i><i class="tile">3</i><i class="tile">4</i><i class="tile">5</i><i class="tile">6</i><i class="tile">7</i><i class="tile">8</i><i class="tile">9</i><i class="tile">10</i><i class="tile">11</i><i class="tile">12</i><i class="tile">13</i><i class="tile">14</i><i class="tile">15</i><i class="tile">16</i><i class="tile">17</i><i class="tile">18</i><i class="tile">19</i><i class="tile">20</i><i class="tile">21</i><i class="tile">22</i><i class="tile">23</i><i class="tile">24</i><i class="tile">25</i></div>
+</section>
+
+<!-- d03 One month to go -->
+<section class="b cream" id="d03">
+  <div class="eyebrow"><span class="sig"><i></i><i></i><i></i><i></i><i></i></span>National AI Conversation</div>
+  <h2>One month<br>to go</h2>
+  <p class="lead">Classrooms, schools and trusts start debating AI on 1 January.</p>
+  <div class="big tile"><small>OPENS</small><div><b>1 Jan</b><span>2027</span></div><div class="bar"><i style="background:var(--safe)"></i><i style="background:var(--smart)"></i><i style="background:var(--creative)"></i><i style="background:var(--responsible)"></i><i style="background:var(--future)"></i></div></div>
+</section>
+
+<!-- d04 Four new reads -->
+<section class="b ink" id="d04">
+  <div class="eyebrow"><span class="sig"><i></i><i></i><i></i><i></i><i></i></span>Worth a read</div>
+  <h2>Four new reads</h2>
+  <div class="as">
+    <div class="a tile" style="background:var(--safe)"><small>POLICY</small><b>England’s AI rules depend on where you study</b><div class="bar"></div></div>
+    <div class="a tile" style="background:var(--responsible)"><small>CAREERS</small><b>The Milburn Review and AI skills</b><div class="bar"></div></div>
+    <div class="a tile" style="background:var(--future)"><small>GUEST POST</small><b>The 2 Out of 3 Principle</b><div class="bar"></div></div>
+    <div class="a tile" style="background:var(--smart)"><small>NEWS</small><b>The crazy week in AI</b><div class="bar"></div></div>
+  </div>
+</section>
+
+<!-- d05 A-level courses -->
+<section class="b on-colour" id="d05">
+  <div class="eyebrow"><span class="sig"><i></i><i></i><i></i><i></i><i></i></span>For A-level students</div>
+  <h2>AI under the hood</h2>
+  <p class="lead">Interactive stories that follow one question from the prompt to the chip and back.</p>
+  <div class="path">
+    <div class="st tile"><em class="tile">1</em><b>From Sand to Sentence</b></div>
+    <div class="st tile"><em class="tile">2</em><b>From Answer to Action</b></div>
+    <div class="st tile"><em class="tile">3</em><b>From Agent to Team</b></div>
+  </div>
+</section>
+
+<!-- d06 Coming up -->
+<section class="b cream" id="d06">
+  <div class="eyebrow"><span class="sig"><i></i><i></i><i></i><i></i><i></i></span>Coming up</div>
+  <h2>Mark your calendar</h2>
+  <div class="tl">
+    <div class="d tile" style="background:var(--smart)"><b>1–25 Dec</b><span>Find Santa on the periodic table</span></div>
+    <div class="d tile" style="background:var(--safe);height:134px"><b>1 Jan 2027</b><span>National Conversation opens</span></div>
+    <div class="d big tile"><b>29 April 2027</b><span>AI Awareness Day</span></div>
+  </div>
+</section>
+
+<section id="cover"></section>
+<script>
+{ const F={'foundations': '#E3E8EF', 'generative': '#EEE6FF', 'predictive': '#DFE9FF', 'agents': '#FFEDD5', 'automation': '#D5F2EC', 'governance': '#FFE1E7', 'infra': '#E8F3D6'}, C=document.getElementById('cover');
+  const sy=["Ai", "Ls", "Si", "Ml", "Dl", "Nn", "Al", "Md", "Tr", "If", "Pm", "Tk", "Em", "Tf", "Fm", "Ll", "Ga", "Pr", "Pe", "Cw", "Mm", "Df", "Gn", "Ti", "Ts", "Ft", "Rg", "Te", "Ct", "Fs", "Rm", "Sd", "Ha", "Dk", "Vc", "Ce", "Gv", "Sp", "2d", "3d"], fk=Object.keys(F); let h='';
+  for (let r=0;r<5;r++) for (let c=0;c<8;c++) { const k=r*8+c; if ((k*7)%5===0) continue; const s=sy[k%sy.length], f=fk[(r+c)%fk.length];
+    h+=`<div class="el tile" style="background:${F[f]};left:${28+c*90}px;top:${18+r*96}px;width:82px;height:86px;opacity:${.35+((k*13)%7)/10}"><b>${s}</b></div>`; }
+  C.innerHTML=h; }
+</script>
+</body></html>

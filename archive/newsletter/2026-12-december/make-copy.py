@@ -1,0 +1,78 @@
+# One source for the December newsletter: writes the Beehiiv copy (markdown) and the site update (block markup).
+# Run from the theme root: python3 archive/newsletter/2026-12-december/make-copy.py
+import html, re
+SITE='SITE_URI'
+doc=[]  # (kind, payload)
+def P(t): doc.append(('p',t))
+def H(t): doc.append(('h',t))
+def I(n,alt): doc.append(('img',(n,alt)))
+def B(l,u): doc.append(('btn',(l,u)))
+def L(items): doc.append(('ul',items))
+def O(items): doc.append(('ol',items))
+def A(t,u): return f'<a href="{u}">{t}</a>'
+
+I('01-periodic-table','December newsletter. 142 AI words, one table: the AI Literacy Periodic Table, free for every classroom. Seven families, 51 compounds. Tiles for Artificial Intelligence, Machine Learning, Large Language Model, Prompt, Hallucination, Deepfake, AI Agent, Chatbot, Bias, Guardrails and Algorithm.')
+P('Hello,')
+P('Most students already use a chatbot. Far fewer could tell you what one actually is. So in November we launched our most complete AI literacy tool yet, for primary, secondary and sixth form: the <strong>AI Literacy Periodic Table</strong>.')
+P('It breaks AI down into 142 words, grouped into seven families like a chemistry table, from the foundations everything is built on to the governance that holds it together. Every word has:')
+L(['<strong>A picture</strong> made for the classroom, and a plain-English definition','<strong>A question to talk about</strong>, and the issues it raises','<strong>The lessons and resources</strong> that teach it'])
+P('Put a word on the board with the definition hidden and let the room guess first. Combine words into compounds (Chatbot + Hallucination = Confident but Wrong), run a debate, try the ten-question Buzzword check, or print cards and an A3 poster for a display. Free, no sign-up, from Key Stage 2 up.')
+P('Which word would you put on your board first? Just reply and tell us.')
+B('Explore the periodic table',SITE+'/ai-literacy-periodic-table/')
+H('Find Santa'); I('02-find-santa','Every day in December. Find Santa: a riddle a day on the periodic table. Which word is Santa hiding in? 1 to 25 December, three guesses a day. A calendar of days 1 to 25.')
+P('From today until 25 December, the periodic table has a riddle a day. Each one describes a word on the table, and Santa is hiding in that word’s card. You get three guesses, with warm and cold hints, and a streak to keep going.')
+P('It makes a five-minute festive starter: press Show to class to put the riddle on the board, and let the room argue over the answer.')
+B('Play today’s riddle',SITE+'/ai-literacy-periodic-table/')
+H('One month to go'); I('03-one-month-to-go','National AI Conversation. One month to go: classrooms, schools and trusts start debating AI on 1 January 2027.')
+P('The National AI Conversation opens on <strong>1 January 2027</strong>. From January to April, primary, secondary and post-16 students question, discuss and debate the role AI should play in their lives, building to AI Awareness Day on <strong>Thursday 29 April 2027</strong>.')
+I('06b-ways-to-engage','More ways to engage. Pick your level: start with one class, go as far as a national debate. Classroom Conversation, School Debate, MAT Debate and the National Debate Network.')
+L(['<strong>Classroom Conversation:</strong> one theme, a five-minute starter and a class discussion.','<strong>School Debate:</strong> class vs class, house vs house or year vs year.','<strong>MAT Debate:</strong> schools across your trust debate each other.','<strong>National Debate Network:</strong> our flagship, debating schools beyond your own.'])
+P('We’ll share how to sign up in the January issue. Want a head start? The lesson starters on our resources page are ready to use now.')
+B('Explore the National Conversation',SITE+'/national-conversation/')
+H('Four new reads'); I('04-four-new-reads','Worth a read: four new reads. England’s AI rules depend on where you study. The Milburn Review and AI skills. The 2 Out of 3 Principle. The crazy week in AI.')
+P('<strong>England’s AI rules depend on where you study.</strong> No Act of Parliament requires an AI policy, so every school, trust, college and university writes its own. We read ten published policies, from a Sheffield primary to three universities, and set out six simple checks for yours. '+A('Read the article',SITE+'/timeline/england-ai-policy-schools-colleges-universities/'))
+P('<strong>The Milburn Review and AI skills.</strong> Alan Milburn’s review calls for AI skills training for every young person, but doesn’t say what AI skills are. Here’s our view, from the classroom to the workplace. '+A('Read our response',SITE+'/timeline/milburn-review-ai-work-readiness/'))
+P('<strong>The 2 Out of 3 Principle.</strong> In a guest post, Phil Wickins suggests splitting any task into thinking, doing and evaluating, and keeping humans in charge of at least two. Then let pupils argue about which two. '+A('Read the guest post',SITE+'/timeline/two-out-of-three-principle/'))
+P('<strong>The crazy week in AI.</strong> Seven stories from one week, in plain English, each with what it means for teachers. '+A('Catch up',SITE+'/timeline/crazy-week-in-ai/'))
+H('For A-level students'); I('05-a-level-courses','For A-level students. AI under the hood: interactive stories that follow one question from the prompt to the chip and back. Part 1, From Sand to Sentence. Part 2, From Answer to Action. Part 3, From Agent to Team.')
+P('<strong>AI Under the Hood</strong> is a new series of interactive stories for A-level students. Part 1, From Sand to Sentence, follows one late-night revision question through tokens, a data centre and a GPU, back to the sand and chemistry behind the chip. Parts 2 and 3 move on to tools, agents and how AI agents work together. Students collect tiles from the periodic table as they go, and there’s a lesson plan for teachers.')
+B('Start the series',SITE+'/courses/ai-under-the-hood/')
+H('Partner with us'); I('12-partner-with-us','Partner with us. Join the loop: we’re welcoming new partners and sponsors for AI Awareness Day 2027. The five theme tiles in a ring, with one open place marked Your organisation.')
+P('The National Conversation is our biggest season yet, and for the first time we’re inviting organisations to support the campaign directly, as partners and sponsors: from contributing resources to supporting the National Debate Network or sponsoring the day itself. If that sounds like your organisation, get in touch through our contact form (choose “Organisation”) or simply reply to this email.')
+B('Talk to us about partnering',SITE+'/#contact')
+H('Coming up'); I('06-coming-up','Coming up. 1 to 25 December: Find Santa on the periodic table. 1 January 2027: the National Conversation opens. 29 April 2027: AI Awareness Day.')
+L(['<strong>1–25 December:</strong> Find Santa, a riddle a day on the periodic table','<strong>1 January 2027:</strong> the National AI Conversation opens','<strong>Thursday 29 April 2027:</strong> AI Awareness Day'])
+P('Thank you for everything you’ve done with us this year. Have a restful break, and we’ll see you in January.')
+
+def block(k,v,site):
+    if k=='p': return f'<!-- wp:paragraph -->\n<p>{v}</p>\n<!-- /wp:paragraph -->'
+    if k=='h': return f'<!-- wp:heading {{"textColor":"responsible-deep"}} -->\n<h2 class="wp-block-heading has-responsible-deep-color has-text-color">{v}</h2>\n<!-- /wp:heading -->'
+    if k=='img': return f'<!-- wp:image {{"sizeSlug":"full","linkDestination":"none"}} -->\n<figure class="wp-block-image size-full"><img src="IMG:{v[0]}" alt="{html.escape(v[1])}"/></figure>\n<!-- /wp:image -->'
+    if k=='btn': return f'<!-- wp:buttons -->\n<div class="wp-block-buttons"><!-- wp:button -->\n<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{v[1]}">{v[0]}</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->'
+    if k=='ol': return '<!-- wp:list {"ordered":true} -->\n<ol class="wp-block-list">'+''.join(f'<!-- wp:list-item -->\n<li>{i}</li>\n<!-- /wp:list-item -->' for i in v)+'</ol>\n<!-- /wp:list -->'
+    if k=='ul': return '<!-- wp:list -->\n<ul class="wp-block-list">'+''.join(f'<!-- wp:list-item -->\n<li>{i}</li>\n<!-- /wp:list-item -->' for i in v)+'</ul>\n<!-- /wp:list -->'
+# On the website there is no email to reply to.
+WEB={' or simply reply to this email.':'.','Which word would you put on your board first? Just reply and tell us.':'Which word would you put on your board first? Tell us on <a href="https://www.instagram.com/aiawarenessday/">Instagram</a> or LinkedIn.'}
+def web(v):
+    if isinstance(v,str):
+        for a,b in WEB.items(): v=v.replace(a,b)
+    return v
+site=[block(k,web(v),True) for k,v in doc if not (k=='p' and v=='Hello,')]
+site.append(block('p','Get every newsletter in your inbox: <a href="https://aiawarenessday.beehiiv.com/subscribe">subscribe for free</a>.',True))
+open('inc/articles/december-2026-newsletter.html','w').write('\n\n'.join(site)+'\n')
+
+def md(t):
+    t=re.sub(r'<a href="([^"]+)">([^<]+)</a>',r'[\2](\1)',t); t=re.sub(r'</?strong>','**',t); return t.replace('&amp;','&').replace('SITE_URI','https://aiawarenessday.co.uk')
+out=['# December 2026 newsletter: the AI Literacy Periodic Table (plus the November round-up)','',
+'Banners: `beehiiv-upload/` (transparent, 1200×600), made by `archive/design-kit/dec-banners.html` + `render-dec-banners.mjs`, plus two November banners reused (12-partner-with-us, 06-ways-to-engage). The website version is `inc/articles/december-2026-newsletter.html`; both are written by one script, so they say the same thing.','',
+'- **Title / subject (32 characters):** 142 AI words, one periodic table',
+'- **Subtitle / preview text (84 characters):** Plus Find Santa every day in December, and one month to the National AI Conversation.','','---','']
+for k,v in doc:
+    if k=='p': out+= [md(v),'']
+    elif k=='h': out+= ['## '+md(v),'']
+    elif k=='img': out+= [f'[{v[0]}.png] Alt text: {v[1]}','']
+    elif k=='btn': out+= [f'Button: **{v[0]}** → {md(v[1])}','']
+    elif k=='ol': out+= [f'{n}. '+md(i) for n,i in enumerate(v,1)]+['']
+    elif k=='ul': out+= ['- '+md(i) for i in v]+['']
+out+=["Know a colleague who'd enjoy this? Forward it on, or send them to aiawarenessday.co.uk to sign up. And just reply to this email to tell us what you'd like to see next.",'','Keep Humans in the Loop,','The AI Awareness Day team','']
+open('archive/newsletter/2026-12-december/newsletter-copy.md','w').write('\n'.join(out))
