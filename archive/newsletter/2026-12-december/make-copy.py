@@ -32,7 +32,7 @@ L(['<strong>A picture</strong> made for the classroom, and a plain-English defin
 P('Put a word on the board with the definition hidden and let the room guess first. Combine words into compounds (Chatbot + Hallucination = Confident but Wrong), run a debate, try the ten-question Buzzword check, or print cards and an A3 poster for a display. Free, no sign-up, from Key Stage 2 up.')
 P('Which word would you put on your board first? Just reply and tell us.')
 B('Explore the periodic table',SITE+'/ai-literacy-periodic-table/')
-H('Find Santa'); I('02-find-santa','Every day in December. Find Santa: a riddle a day on the periodic table. Which word is Santa hiding in? 1 to 25 December, three guesses a day. A calendar of days 1 to 25.')
+H('Find Santa'); I('02-find-santa','AI Literacy Periodic Table, 1 to 25 December. Where is Santa hiding today? New riddle every day. 1, read the riddle. 2, open a word’s card. 3, “Is Santa here?” Christmas lights, snow, holly and a question-mark tile in a Santa hat, on a dark background.')
 P('From today until 25 December, the periodic table has a riddle a day. Each one describes a word on the table, and Santa is hiding in that word’s card. You get three guesses, with warm and cold hints, and a streak to keep going.')
 P('It makes a five-minute festive starter: press Show to class to put the riddle on the board, and let the room argue over the answer.')
 B('Play today’s riddle',SITE+'/ai-literacy-periodic-table/')

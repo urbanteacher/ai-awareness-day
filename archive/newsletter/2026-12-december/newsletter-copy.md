@@ -58,7 +58,7 @@ Button: **Explore the periodic table** → https://aiawarenessday.co.uk/ai-liter
 
 ## Find Santa
 
-[02-find-santa.png] Alt text: Every day in December. Find Santa: a riddle a day on the periodic table. Which word is Santa hiding in? 1 to 25 December, three guesses a day. A calendar of days 1 to 25.
+[02-find-santa.png] Alt text: AI Literacy Periodic Table, 1 to 25 December. Where is Santa hiding today? New riddle every day. 1, read the riddle. 2, open a word’s card. 3, “Is Santa here?” Christmas lights, snow, holly and a question-mark tile in a Santa hat, on a dark background.
 
 From today until 25 December, the periodic table has a riddle a day. Each one describes a word on the table, and Santa is hiding in that word’s card. You get three guesses, with warm and cold hints, and a streak to keep going.
 
