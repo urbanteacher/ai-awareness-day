@@ -15,11 +15,28 @@ It’s been a big few weeks for AI in schools. The Prime Minister has said human
 
 **The Prime Minister: humans must remain in control of AI.** In a speech to MPs, Andy Burnham called on nations to unite around one principle: humans must always keep control over AI systems. He set out four guardrails, a new AI Cabinet Committee that he will chair, and a push for a global agreement through the UK’s G20 presidency. It is the idea at the heart of our 2027 theme, Keep Humans in the Loop, and a ready-made question for any classroom: who should be in control of AI, and how would we know if we weren’t? [Read the government’s announcement](https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai)
 
-**A new national curriculum, with AI literacy from Year 1.** The government has published its plans for England’s new national curriculum. Digital and media literacy start in Year 1, when pupils look at different kinds of media and news sources. From Year 3 they learn to check whether online information is accurate, and at secondary they judge the accuracy and bias of AI-generated content. The Computing GCSE broadens to include data and AI, and data and AI is among the proposed new vocational GCSEs. The new curriculum is due next summer, with first teaching from September 2028 and new GCSEs from 2029. The consultation is open until 7 February 2027, and teachers can have their say. [Respond to the consultation](https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child)
+**A new national curriculum, with AI literacy from Year 1.** The government has published its plans for England’s new national curriculum. Digital and media literacy start in Year 1, so pupils as young as five will look at different kinds of media and news sources. From Year 3 they learn to check whether online information is accurate, and at secondary they judge the accuracy and bias of AI-generated content. The Computing GCSE broadens to include data and AI, and data and AI is among the proposed new vocational GCSEs. The new curriculum is due next summer, with first teaching from September 2028 and new GCSEs from 2029. The consultation is open until 7 February 2027, and teachers can have their say. [Respond to the consultation](https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child)
 
 **Safety certificates for AI used in schools.** The DfE is consulting on a scheme to certify the safety of edtech and AI products used in schools: filtering, tools that handle sensitive pupil data, and AI tools that students use directly. It would check safety, not whether a tool helps pupils learn, and would take at least 18 months to set up. Until then, choosing AI tools stays a human judgement for every school. The consultation closes on 4 February 2027. [Have your say](https://www.gov.uk/government/consultations/introducing-an-edtech-and-ai-product-safety-certification-scheme)
 
-You can start now: Misinformation, Disinformation and Malinformation are all on our new AI Literacy Periodic Table (below), each with a picture, a question to talk about and a debate card.
+## Try it: Mis, dis or mal?
+
+[08-mis-dis-mal.png] Alt text: Try it: Mis, dis or mal? One card from the table. Hallucination plus Recommendation Engine equals Misinformation: false, shared by mistake. Is it false? Yes. Meant to cause harm? No, shared by mistake. Debate it: if you share something false without knowing, is it your fault? Yes: pressing share makes you a publisher. No: nobody has time to check everything they see.
+
+Here’s a taste of how our new periodic table handles it. Two elements, Hallucination and Recommendation Engine, combine into **Misinformation**: a false claim made up by an AI that people believe and pass on by mistake, while recommendation feeds show it to more and more people.
+
+**For example:** a chatbot’s invented “fact” about a school closure is screenshotted and shared in a parents’ group.
+
+**Debate it:** if you share something false without knowing, is it your fault?
+
+- **Yes:** pressing share makes you a publisher. The harm is the same whether you meant it or not, and a ten-second check is a small thing to ask.
+- **No:** nobody has time to check everything they see. Feeds are built to make you share before you think, and AI mistakes sound sure of themselves and look real.
+
+**Keep humans in the loop:** check a claim with a trusted source before you share it, and correct it if you already passed it on.
+
+Then try its two partners: **Disinformation** (false, and shared on purpose) and **Malinformation** (true, but used to cause harm). This card is written for secondary pupils. With younger ones, start with the word Misinformation and its question: “Have you ever shared something that turned out to be false? How did you find out?”
+
+Button: **Try Mis, dis or mal?** → https://aiawarenessday.co.uk/ai-literacy-periodic-table/
 
 ## The AI Literacy Periodic Table
 

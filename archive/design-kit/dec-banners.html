@@ -96,6 +96,24 @@ h2 { font-weight: 700; letter-spacing: -.035em; line-height: .98; }
 #d07 .n small { font-size: 10px; font-weight: 700; letter-spacing: .14em; }
 #d07 .n b { font-size: 20px; letter-spacing: -.035em; line-height: 1.02; }
 #d07 .n span { font-size: 11.5px; font-weight: 600; line-height: 1.25; }
+
+/* d08 a taste of the table: the real Misinformation card (compounds.json ha-rc, debates.json). Taller: 600x400. */
+#d08 { height: 400px; }
+#d08 h2 { font-size: 34px; margin: 16px 0 0; }
+#d08 .eq { position: absolute; left: 28px; top: 112px; display: flex; align-items: center; gap: 7px; font-size: 22px; font-weight: 700; }
+#d08 .el { width: 70px; height: 74px; padding: 7px 8px; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink); --k: 11px; }
+#d08 .el b { font-size: 28px; letter-spacing: -.03em; line-height: 1; }
+#d08 .el span { font-size: 7.5px; font-weight: 600; line-height: 1.1; }
+#d08 .res { background: var(--safe); width: 128px; }
+#d08 .res b { font-size: 17px; }
+#d08 .key { position: absolute; left: 400px; top: 112px; width: 172px; display: grid; gap: 6px; }
+#d08 .key div { background: var(--cream); padding: 8px 10px; font-size: 11px; font-weight: 600; color: var(--dim); }
+#d08 .key b { display: block; color: var(--ink); font-size: 13px; margin-top: 2px; }
+#d08 .deb { position: absolute; left: 28px; right: 28px; top: 214px; background: var(--ink); color: var(--cream); padding: 14px 16px; }
+#d08 .deb small { font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--safe); }
+#d08 .deb p { font-size: 19px; font-weight: 700; letter-spacing: -.02em; margin: 5px 0 10px; }
+#d08 .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px; line-height: 1.3; color: #C9C6BE; }
+#d08 .sides b { color: var(--cream); }
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -176,6 +194,20 @@ h2 { font-weight: 700; letter-spacing: -.035em; line-height: .98; }
     <div class="n tile" style="background:var(--responsible)"><small>THE CURRICULUM</small><b>Media literacy from Year&nbsp;1</b><span>Plus AI in the GCSEs. Consultation closes 7 Feb</span></div>
     <div class="n tile" style="background:var(--future)"><small>SAFETY</small><b>Safety certificates for school AI</b><span>Consultation closes 4 Feb</span></div>
   </div>
+</section>
+
+<!-- d08 A taste: Mis, dis or mal? -->
+<section class="b cream" id="d08">
+  <div class="eyebrow"><span class="sig"><i></i><i></i><i></i><i></i><i></i></span>Try it: Mis, dis or mal?</div>
+  <h2>One card from the table</h2>
+  <div class="eq">
+    <div class="el tile" style="background:#EEE6FF"><b>Ha</b><span>Hallucination</span></div>+
+    <div class="el tile" style="background:#DFE9FF"><b>Rc</b><span>Recommendation Engine</span></div>=
+    <div class="el tile res"><b>Misin&shy;formation</b><span>False, shared by mistake</span></div>
+  </div>
+  <div class="key"><div>Is it false?<b>Yes</b></div><div>Meant to cause harm?<b>No, shared by mistake</b></div></div>
+  <div class="deb tile"><small>DEBATE IT</small><p>If you share something false without knowing, is it your fault?</p>
+    <div class="sides"><div><b>Yes:</b> pressing share makes you a publisher.</div><div><b>No:</b> nobody has time to check everything they see.</div></div></div>
 </section>
 
 <section id="cover"></section>
