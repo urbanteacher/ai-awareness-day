@@ -82,6 +82,8 @@ wp_print_inline_script_tag(
 	"(function(){var h=document.getElementById('hero');if(!h||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var s=['creative','responsible','future','safe','smart'],i=0;setInterval(function(){if(document.hidden)return;i=(i+1)%s.length;h.dataset.strand=s[i];},6000);})();"
 );
 ?>
+<?php /* From 1 to 25 December: the Find Santa strip, between the hero and the Conversation's lane. */ ?>
+<?php get_template_part( 'template-parts/front-page/part', 'santa-strip' ); ?>
 <?php if ( $nc_dates ) : ?>
 <?php /* The Conversation's own lane, straight after the hero: a full-width dark band, so it reads as a programme of
          its own rather than part of the Day's hero. */ ?>

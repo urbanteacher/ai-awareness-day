@@ -872,3 +872,93 @@
    a strip of the hero's purple still showing above it. WordPress already adds the admin bar's height when signed in
    (scroll-padding-top on html). */
 .flagship-lane { scroll-margin-top: 72px; }
+
+/* Find Santa strip (template-parts/front-page/part-santa-strip.php), 1 to 25 December, after the hero: the Santa
+   card's Christmas look (ink, red glow, lights, holly), with one red button to the periodic table. */
+.santa-strip {
+	position: relative;
+	overflow: hidden;
+	background: radial-gradient(60% 140% at 100% 0%, rgba(215, 38, 61, .38), transparent 70%),
+		radial-gradient(50% 120% at 0% 100%, rgba(47, 125, 79, .28), transparent 70%), #231F20;
+	color: #F6F4ED;
+	padding: 2.6rem 0 1.9rem;
+	border-bottom: 6px solid #D7263D;
+}
+.santa-strip__lights {
+	position: absolute;
+	inset: 0 0 auto;
+	display: flex;
+	justify-content: space-around;
+	height: 26px;
+	border-top: 2px solid #6B6466;
+}
+.santa-strip__lights i {
+	width: 12px;
+	height: 17px;
+	margin-top: 6px;
+	border-radius: 50%;
+	box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .12), 0 0 10px currentColor;
+	animation: santa-strip-twinkle 2.4s ease-in-out infinite;
+}
+.santa-strip__lights i:nth-child(odd) { animation-delay: 1.2s; }
+@keyframes santa-strip-twinkle { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .santa-strip__lights i { animation: none; } }
+.santa-strip__inner {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 1.25rem 1.75rem;
+}
+.santa-strip__tile {
+	position: relative;
+	width: 72px;
+	height: 72px;
+	display: grid;
+	place-items: center;
+	background: #FFE1E5;
+	color: #D7263D;
+	transform: rotate(-4deg);
+	clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+.santa-strip__tile b { font-size: 3.1rem; line-height: 1; margin-top: .4rem; }
+.santa-strip__hat { position: absolute; width: 54px; left: 18px; top: -10px; transform: rotate(-12deg); }
+.santa-strip__eyebrow {
+	margin: 0 0 .3rem;
+	color: #FF8F9C;
+	font-size: .8rem;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+.santa-strip__title {
+	margin: 0;
+	color: #F6F4ED;
+	font-size: clamp(1.6rem, 3vw, 2.3rem);
+	line-height: 1.05;
+	letter-spacing: -.03em;
+}
+.santa-strip__desc { margin: .45rem 0 0; color: #DDD8CE; max-width: 46rem; }
+.santa-strip__cta {
+	display: inline-block;
+	padding: .85rem 1.4rem;
+	background: #D7263D;
+	color: #fff;
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+	clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+.santa-strip__cta:hover,
+.santa-strip__cta:focus-visible { background: #B3172C; color: #fff; }
+.santa-strip__cta:focus-visible { outline: 3px solid #FF8F9C; outline-offset: 3px; }
+.santa-strip__holly { position: absolute; right: -8px; bottom: -30px; width: 70px; pointer-events: none; }
+@media (max-width: 720px) {
+	.santa-strip { padding: 2.4rem 0 1.6rem; }
+	.santa-strip__inner { grid-template-columns: auto minmax(0, 1fr); }
+	.santa-strip__tile { width: 58px; height: 58px; }
+	.santa-strip__tile b { font-size: 2.5rem; }
+	.santa-strip__hat { width: 44px; left: 14px; }
+	.santa-strip__cta { grid-column: 1 / -1; justify-self: start; }
+	.santa-strip__holly { display: none; }
+}
