@@ -7,9 +7,23 @@ Banners: `beehiiv-upload/` (transparent, 1200×600), made by `archive/design-kit
 
 ---
 
-[01-periodic-table.png] Alt text: December newsletter. 142 AI words, one table: the AI Literacy Periodic Table, free for every classroom. Seven families, 51 compounds. Tiles for Artificial Intelligence, Machine Learning, Large Language Model, Prompt, Hallucination, Deepfake, AI Agent, Chatbot, Bias, Guardrails and Algorithm.
+[07-big-news-for-schools.png] Alt text: December newsletter, big news for schools: three stories to know. The Prime Minister, Andy Burnham: humans must remain in control of AI. The curriculum: media literacy from Year 1, plus AI in the GCSEs; consultation closes 7 February. Safety: safety certificates for school AI; consultation closes 4 February.
 
 Hello,
+
+It’s been a big few weeks for AI in schools. The Prime Minister has said humans must stay in control of AI, the government has set out a new curriculum with AI and media literacy from Year 1, and the DfE wants views on safety certificates for the AI tools schools use. Here’s what each means for you, then the rest of our news.
+
+**The Prime Minister: humans must remain in control of AI.** In a speech to MPs, Andy Burnham called on nations to unite around one principle: humans must always keep control over AI systems. He set out four guardrails, a new AI Cabinet Committee that he will chair, and a push for a global agreement through the UK’s G20 presidency. It is the idea at the heart of our 2027 theme, Keep Humans in the Loop, and a ready-made question for any classroom: who should be in control of AI, and how would we know if we weren’t? [Read the government’s announcement](https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai)
+
+**A new national curriculum, with AI literacy from Year 1.** The government has published its plans for England’s new national curriculum. Digital and media literacy start in Year 1, when pupils look at different kinds of media and news sources. From Year 3 they learn to check whether online information is accurate, and at secondary they judge the accuracy and bias of AI-generated content. The Computing GCSE broadens to include data and AI, and data and AI is among the proposed new vocational GCSEs. The new curriculum is due next summer, with first teaching from September 2028 and new GCSEs from 2029. The consultation is open until 7 February 2027, and teachers can have their say. [Respond to the consultation](https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child)
+
+**Safety certificates for AI used in schools.** The DfE is consulting on a scheme to certify the safety of edtech and AI products used in schools: filtering, tools that handle sensitive pupil data, and AI tools that students use directly. It would check safety, not whether a tool helps pupils learn, and would take at least 18 months to set up. Until then, choosing AI tools stays a human judgement for every school. The consultation closes on 4 February 2027. [Have your say](https://www.gov.uk/government/consultations/introducing-an-edtech-and-ai-product-safety-certification-scheme)
+
+You can start now: Misinformation, Disinformation and Malinformation are all on our new AI Literacy Periodic Table (below), each with a picture, a question to talk about and a debate card.
+
+## The AI Literacy Periodic Table
+
+[01-periodic-table.png] Alt text: New on our site. 142 AI words, one table: the AI Literacy Periodic Table, free for every classroom. Seven families, 51 compounds. Tiles for Artificial Intelligence, Machine Learning, Large Language Model, Prompt, Hallucination, Deepfake, AI Agent, Chatbot, Bias, Guardrails and Algorithm.
 
 Most students already use a chatbot. Far fewer could tell you what one actually is. So in November we launched our most complete AI literacy tool yet, for primary, secondary and sixth form: the **AI Literacy Periodic Table**.
 
@@ -24,18 +38,6 @@ Put a word on the board with the definition hidden and let the room guess first.
 Which word would you put on your board first? Just reply and tell us.
 
 Button: **Explore the periodic table** → https://aiawarenessday.co.uk/ai-literacy-periodic-table/
-
-## Big news for schools
-
-[07-big-news-for-schools.png] Alt text: Big news for schools: three stories to know. The Prime Minister, Andy Burnham: humans must remain in control of AI. The curriculum: media literacy from Year 1, plus AI in the GCSEs; consultation closes 7 February. Safety: safety certificates for school AI; consultation closes 4 February.
-
-**The Prime Minister: humans must remain in control of AI.** In a speech to MPs, Andy Burnham called on nations to unite around one principle: humans must always keep control over AI systems. He set out four guardrails, a new AI Cabinet Committee that he will chair, and a push for a global agreement through the UK’s G20 presidency. It is the idea at the heart of our 2027 theme, Keep Humans in the Loop, and a ready-made question for any classroom: who should be in control of AI, and how would we know if we weren’t? [Read the government’s announcement](https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai)
-
-**A new national curriculum, with AI literacy from Year 1.** The government has published its plans for England’s new national curriculum. Digital and media literacy start in Year 1, when pupils look at different kinds of media and news sources. From Year 3 they learn to check whether online information is accurate, and at secondary they judge the accuracy and bias of AI-generated content. The Computing GCSE broadens to include data and AI, and data and AI is among the proposed new vocational GCSEs. The new curriculum is due next summer, with first teaching from September 2028 and new GCSEs from 2029. The consultation is open until 7 February 2027, and teachers can have their say. [Respond to the consultation](https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child)
-
-**Safety certificates for AI used in schools.** The DfE is consulting on a scheme to certify the safety of edtech and AI products used in schools: filtering, tools that handle sensitive pupil data, and AI tools that students use directly. It would check safety, not whether a tool helps pupils learn, and would take at least 18 months to set up. Until then, choosing AI tools stays a human judgement for every school. The consultation closes on 4 February 2027. [Have your say](https://www.gov.uk/government/consultations/introducing-an-edtech-and-ai-product-safety-certification-scheme)
-
-You can start now: Misinformation, Disinformation and Malinformation are all on the AI Literacy Periodic Table, each with a picture, a question to talk about and a debate card.
 
 ## Find Santa
 
