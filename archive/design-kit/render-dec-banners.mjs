@@ -8,7 +8,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const THEME = path.resolve(here, '../..');
 const OUT = process.argv[2]; fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(here, 'dec-banners.built.html'), fs.readFileSync(path.join(here, 'dec-banners.html'), 'utf8').replaceAll('THEME', pathToFileURL(THEME).href));
-const names = { d01: '01-periodic-table', d02: '02-find-santa', d03: '03-one-month-to-go', d04: '04-four-new-reads', d05: '05-a-level-courses', d06: '06-coming-up' };
+const names = { d01: '01-periodic-table', d02: '02-find-santa', d03: '03-one-month-to-go', d04: '04-four-new-reads', d05: '05-a-level-courses', d06: '06-coming-up', d07: '07-big-news-for-schools' };
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const p = await b.newPage({ viewport: { width: 660, height: 800 }, deviceScaleFactor: 2 });
 await p.goto(pathToFileURL(path.join(here, 'dec-banners.built.html')).href, { waitUntil: 'networkidle' });

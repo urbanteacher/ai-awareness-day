@@ -25,6 +25,16 @@ Which word would you put on your board first? Just reply and tell us.
 
 Button: **Explore the periodic table** → https://aiawarenessday.co.uk/ai-literacy-periodic-table/
 
+## Big news for schools
+
+[07-big-news-for-schools.png] Alt text: Big news for schools: two announcements this week. The Prime Minister, Andy Burnham: humans must remain in control of AI. The curriculum: media literacy from Year 1, proposed, with first teaching from 2028.
+
+**The Prime Minister: humans must remain in control of AI.** In a speech to MPs, Andy Burnham called on nations to unite around one principle: humans must always keep control over AI systems. He set out four guardrails, a new AI Cabinet Committee that he will chair, and a push for a global agreement through the UK’s G20 presidency. It is the idea at the heart of our 2027 theme, Keep Humans in the Loop, and a ready-made question for any classroom: who should be in control of AI, and how would we know if we weren’t? [Read the government’s announcement](https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai)
+
+**Digital and media literacy from Year 1.** Under the proposed new national curriculum, pupils meet different kinds of media and news sources from Year 1, learn to check whether online information is accurate from Year 3, and judge the accuracy and bias of AI-generated content at secondary. The plans now go out for consultation, with the new curriculum due next summer and first teaching from September 2028. [Read more](https://www.yahoo.com/news/world/articles/pupils-learn-financial-literacy-spot-002850839.html)
+
+You can start now: Misinformation, Disinformation and Malinformation are all on the AI Literacy Periodic Table, each with a picture, a question to talk about and a debate card.
+
 ## Find Santa
 
 [02-find-santa.png] Alt text: Every day in December. Find Santa: a riddle a day on the periodic table. Which word is Santa hiding in? 1 to 25 December, three guesses a day. A calendar of days 1 to 25.
@@ -86,6 +96,7 @@ Button: **Talk to us about partnering** → https://aiawarenessday.co.uk/#contac
 
 - **1–25 December:** Find Santa, a riddle a day on the periodic table
 - **1 January 2027:** the National AI Conversation opens
+- **Summer 2027:** the new national curriculum is due to be published
 - **Thursday 29 April 2027:** AI Awareness Day
 
 Thank you for everything you’ve done with us this year. Have a restful break, and we’ll see you in January.
