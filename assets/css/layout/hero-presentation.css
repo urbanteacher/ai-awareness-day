@@ -878,8 +878,9 @@
 .santa-strip {
 	position: relative;
 	overflow: hidden;
-	background: radial-gradient(60% 140% at 100% 0%, rgba(215, 38, 61, .38), transparent 70%),
-		radial-gradient(50% 120% at 0% 100%, rgba(47, 125, 79, .28), transparent 70%), #231F20;
+	background: radial-gradient(55% 150% at 100% 0%, rgba(215, 38, 61, .45), transparent 70%),
+		radial-gradient(45% 120% at 0% 100%, rgba(242, 193, 78, .14), transparent 70%),
+		linear-gradient(120deg, #0E3B28 0%, #145236 45%, #0B2E20 100%);
 	color: #F6F4ED;
 	padding: 2.6rem 0 1.9rem;
 	border-bottom: 6px solid #D7263D;
@@ -903,6 +904,43 @@
 .santa-strip__lights i:nth-child(odd) { animation-delay: 1.2s; }
 @keyframes santa-strip-twinkle { 50% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .santa-strip__lights i { animation: none; } }
+.santa-strip__pattern {
+	position: absolute;
+	inset: -10px -20px;
+	display: grid;
+	grid-template-columns: repeat(18, 1fr);
+	gap: 10px;
+	align-content: center;
+	transform: rotate(-6deg) scale(1.15);
+	opacity: .5;
+	pointer-events: none;
+}
+.santa-strip__pattern span {
+	aspect-ratio: 1;
+	display: grid;
+	place-items: center;
+	border: 1.5px solid rgba(246, 244, 237, .12);
+	color: rgba(246, 244, 237, .14);
+	font-weight: 700;
+	font-size: 1.1rem;
+	clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+.santa-strip__pattern span.is-lit { background: rgba(215, 38, 61, .22); color: rgba(255, 143, 156, .45); }
+.santa-strip__snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.santa-strip__snow i {
+	position: absolute;
+	top: -10px;
+	border-radius: 50%;
+	background: #fff;
+	opacity: .55;
+	animation: santa-strip-snow linear infinite;
+}
+@keyframes santa-strip-snow { to { transform: translateY(320px) translateX(24px); } }
+@media (prefers-reduced-motion: reduce) {
+	.santa-strip__snow i { animation: none; top: auto; bottom: 20%; }
+}
+.santa-strip__riddle, .santa-strip__tile { box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.santa-strip__riddle { background: rgba(14, 46, 31, .78); }
 .santa-strip__inner {
 	position: relative;
 	display: grid;
@@ -974,6 +1012,7 @@
 .santa-strip__holly { position: absolute; right: -8px; bottom: -30px; width: 70px; pointer-events: none; }
 @media (max-width: 720px) {
 	.santa-strip { padding: 2.4rem 0 1.6rem; }
+	.santa-strip__pattern { grid-template-columns: repeat(8, 1fr); }
 	.santa-strip__inner { grid-template-columns: auto minmax(0, 1fr); }
 	.santa-strip__tile { width: 58px; height: 58px; }
 	.santa-strip__tile b { font-size: 2.5rem; }

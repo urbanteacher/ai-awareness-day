@@ -42,6 +42,20 @@ foreach ( $aiad_santa['days'] as $aiad_entry ) {
 $aiad_lights = array( '#D7263D', '#F2C14E', '#63DF93', '#00BEDD', '#FA83EB' );
 ?>
 <section class="santa-strip" aria-labelledby="santa-strip-title">
+	<div class="santa-strip__pattern" aria-hidden="true">
+		<?php
+		// Faint tiles from the table itself behind the strip, a few lit like baubles, and snow falling over them.
+		$aiad_syms = array( 'Ai', 'Ml', 'Ll', 'Pr', 'Ha', 'Dk', 'Ag', 'Cb', 'Bi', 'Gr', 'Al', 'Nn', 'Tk', 'Rc', 'Ge', 'Pv', 'Sp', 'Hi' );
+		foreach ( $aiad_syms as $aiad_k => $aiad_sym ) :
+			?>
+			<span class="<?php echo 0 === $aiad_k % 5 ? 'is-lit' : ''; ?>"><?php echo esc_html( $aiad_sym ); ?></span>
+		<?php endforeach; ?>
+	</div>
+	<div class="santa-strip__snow" aria-hidden="true">
+		<?php for ( $aiad_i = 0; $aiad_i < 28; $aiad_i++ ) : ?>
+			<i style="left:<?php echo esc_attr( ( $aiad_i * 37 ) % 100 ); ?>%;animation-delay:-<?php echo esc_attr( ( $aiad_i * 7 ) % 12 ); ?>s;animation-duration:<?php echo esc_attr( 9 + ( $aiad_i * 3 ) % 7 ); ?>s;width:<?php echo esc_attr( 3 + $aiad_i % 4 ); ?>px;height:<?php echo esc_attr( 3 + $aiad_i % 4 ); ?>px"></i>
+		<?php endfor; ?>
+	</div>
 	<div class="santa-strip__lights" aria-hidden="true">
 		<?php for ( $aiad_i = 0; $aiad_i < 14; $aiad_i++ ) : ?>
 			<i style="background:<?php echo esc_attr( $aiad_lights[ $aiad_i % 5 ] ); ?>"></i>
