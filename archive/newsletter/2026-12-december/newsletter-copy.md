@@ -19,24 +19,7 @@ Are we ready for the AI curriculum shake-up? Under the government’s new plans,
 
 **Safety certificates for AI used in schools.** The DfE is consulting on a scheme to certify the safety of edtech and AI products used in schools: filtering, tools that handle sensitive pupil data, and AI tools that students use directly. It would check safety, not whether a tool helps pupils learn, and would take at least 18 months to set up. Until then, choosing AI tools stays a human judgement for every school. The consultation closes on 4 February 2027. [Have your say](https://www.gov.uk/government/consultations/introducing-an-edtech-and-ai-product-safety-certification-scheme)
 
-## Try it: Mis, dis or mal?
-
-[08-mis-dis-mal.png] Alt text: Try it: Mis, dis or mal? One card from the table. Hallucination plus Recommendation Engine equals Misinformation: false, shared by mistake. Is it false? Yes. Meant to cause harm? No, shared by mistake. Debate it: if you share something false without knowing, is it your fault? Yes: pressing share makes you a publisher. No: nobody has time to check everything they see.
-
-Here’s a taste of how our new periodic table handles it. Two elements, Hallucination and Recommendation Engine, combine into **Misinformation**: a false claim made up by an AI that people believe and pass on by mistake, while recommendation feeds show it to more and more people.
-
-**For example:** a chatbot’s invented “fact” about a school closure is screenshotted and shared in a parents’ group.
-
-**Debate it:** if you share something false without knowing, is it your fault?
-
-- **Yes:** pressing share makes you a publisher. The harm is the same whether you meant it or not, and a ten-second check is a small thing to ask.
-- **No:** nobody has time to check everything they see. Feeds are built to make you share before you think, and AI mistakes sound sure of themselves and look real.
-
-**Keep humans in the loop:** check a claim with a trusted source before you share it, and correct it if you already passed it on.
-
-Then try its two partners: **Disinformation** (false, and shared on purpose) and **Malinformation** (true, but used to cause harm). This card is written for secondary pupils. With younger ones, start with the word Misinformation and its question: “Have you ever shared something that turned out to be false? How did you find out?”
-
-Button: **Try Mis, dis or mal?** → https://aiawarenessday.co.uk/ai-literacy-periodic-table/
+You can start now: our new AI Literacy Periodic Table, below, has Misinformation, Disinformation and Malinformation ready for your class.
 
 ## The AI Literacy Periodic Table
 
@@ -62,11 +45,32 @@ Which word would you put on your board first? Just reply and tell us.
 
 Button: **Explore the periodic table** → https://aiawarenessday.co.uk/ai-literacy-periodic-table/
 
+## Try it: Mis, dis or mal?
+
+[08-mis-dis-mal.png] Alt text: Try it: Mis, dis or mal? One card from the table. Hallucination plus Recommendation Engine equals Misinformation: false, shared by mistake. Is it false? Yes. Meant to cause harm? No, shared by mistake. Debate it: if you share something false without knowing, is it your fault? Yes: pressing share makes you a publisher. No: nobody has time to check everything they see.
+
+Here’s a taste of how the table handles it, with the misinformation the new curriculum wants pupils to spot. Two elements, Hallucination and Recommendation Engine, combine into **Misinformation**: a false claim made up by an AI that people believe and pass on by mistake, while recommendation feeds show it to more and more people.
+
+**For example:** a chatbot’s invented “fact” about a school closure is screenshotted and shared in a parents’ group.
+
+**Debate it:** if you share something false without knowing, is it your fault?
+
+- **Yes:** pressing share makes you a publisher. The harm is the same whether you meant it or not, and a ten-second check is a small thing to ask.
+- **No:** nobody has time to check everything they see. Feeds are built to make you share before you think, and AI mistakes sound sure of themselves and look real.
+
+**Keep humans in the loop:** check a claim with a trusted source before you share it, and correct it if you already passed it on.
+
+Then try its two partners: **Disinformation** (false, and shared on purpose) and **Malinformation** (true, but used to cause harm). This card is written for secondary pupils. With younger ones, start with the word Misinformation and its question: “Have you ever shared something that turned out to be false? How did you find out?”
+
+Button: **Try Mis, dis or mal?** → https://aiawarenessday.co.uk/ai-literacy-periodic-table/
+
 ## Find Santa
 
 [02-find-santa.png] Alt text: AI Literacy Periodic Table, 1 to 25 December. Where is Santa hiding today? New riddle every day. 1, read the riddle. 2, open a word’s card. 3, “Is Santa here?” Christmas lights, snow, holly and a question-mark tile in a Santa hat, on a dark background.
 
 From today until 25 December, the periodic table has a riddle a day. Each one describes a word on the table, and Santa is hiding in that word’s card. You get three guesses, with warm and cold hints, and a streak to keep going.
+
+**Day 1’s riddle, to get you started:** “Ask me out loud to set a timer for the mince pies or add tinsel to the shopping list, and I’ll do it. I live in your phone or smart speaker. Who am I?” Open a word’s card on the table and press “Is Santa here?” to check.
 
 It makes a five-minute festive starter: press Show to class to put the riddle on the board, and let the room argue over the answer.
 
