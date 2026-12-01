@@ -78,8 +78,8 @@ def md(t):
     t=re.sub(r'<a href="([^"]+)">([^<]+)</a>',r'[\2](\1)',t); t=re.sub(r'</?strong>','**',t); return t.replace('&amp;','&').replace('SITE_URI','https://aiawarenessday.co.uk')
 out=['# December 2026 newsletter: the AI Literacy Periodic Table (plus the November round-up)','',
 'Banners: `beehiiv-upload/` (transparent, 1200×600), made by `archive/design-kit/dec-banners.html` + `render-dec-banners.mjs`, plus two November banners reused (12-partner-with-us, 06-ways-to-engage). The website version is `inc/articles/december-2026-newsletter.html`; both are written by one script, so they say the same thing.','',
-'- **Title / subject (32 characters):** 142 AI words, one periodic table',
-'- **Subtitle / preview text (84 characters):** Plus Find Santa every day in December, and one month to the National AI Conversation.','','---','']
+'- **Title / subject (58 characters):** The stakes are higher than ever to keep humans in the loop',
+'- **Subtitle / preview text (88 characters):** The PM on human control of AI, media literacy from age five, and our new periodic table.','','---','']
 for k,v in doc:
     if k=='p': out+= [md(v),'']
     elif k=='h': out+= ['## '+md(v),'']

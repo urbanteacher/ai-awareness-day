@@ -1,6 +1,6 @@
 <?php
 /**
- * One-time: publish the November 2026 newsletter (the AI Literacy Periodic Table, plus the November round-up) as a campaign update, the way the October issue
+ * One-time: publish the November 2026 newsletter (the stakes of keeping humans in the loop, the AI Literacy Periodic Table and the November round-up) as a campaign update, the way the October issue
  * is at /timeline/october-newsletter/ (this one at /timeline/december-2026/). The text is inc/articles/december-2026-newsletter.html, the same words as the
  * Beehiiv issue (archive/newsletter/2026-12-december/newsletter-copy.md). Its banners, in
  * assets/images/newsletter/2026-12/ (from archive/design-kit/dec-banners.html), are imported into the media library and
@@ -39,8 +39,8 @@ function aiad_migrate_december_2026_newsletter(): void {
 			'post_type'    => 'timeline',
 			'post_status'  => 'publish',
 			'post_name'    => $slug,
-			'post_title'   => 'December Newsletter: 142 AI Words, One Periodic Table',
-			'post_excerpt' => 'The AI Literacy Periodic Table: 142 AI words for every classroom. Plus Find Santa every day in December, one month to the National AI Conversation, four new reads and a new series for A-level students.',
+			'post_title'   => 'December Newsletter: The Stakes Are Higher Than Ever to Keep Humans in the Loop',
+			'post_excerpt' => 'The Prime Minister says humans must stay in control of AI, media literacy starts from age five, and the DfE is consulting on safety checks for school AI. Plus a taste of the AI Literacy Periodic Table, Find Santa and one month to the National AI Conversation.',
 			'post_content' => '',
 		)
 	);
