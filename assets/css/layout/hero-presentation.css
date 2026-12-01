@@ -694,6 +694,28 @@
   transform: scale(1.08);
 }
 
+/* A small button under each theme's question: the whole tile opens the theme's resource pack. */
+.hero-flagship__theme-pack {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: .55rem;
+  padding: .3rem .6rem;
+  border: 1.5px solid rgb(246 244 237 / .45);
+  color: var(--a27-cream);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+.hero-flagship__theme-pack::after { content: ' →'; }
+.hero-flagship__theme:hover .hero-flagship__theme-pack,
+.hero-flagship__theme:focus-visible .hero-flagship__theme-pack {
+  text-decoration: none;
+  background: var(--a27-cream);
+  color: var(--a27-ink);
+}
+
 .hero-flagship__theme:focus-visible {
   outline: 3px solid var(--a27-safe);
   outline-offset: 3px;
