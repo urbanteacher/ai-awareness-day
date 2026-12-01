@@ -1992,6 +1992,11 @@
 		var boardShowPic = false;
 		// Talk about it (Debate it on a compound) waits behind its own button, so the definition can be shown on its own.
 		var boardShowTalk = false;
+		// Both sides: a debate card's points for and against (data.debates, by compound id), shown under Debate it.
+		var debateSides = data.debates || {};
+		var boardShowSides = false;
+		// Opened from a debate card, Previous and Next step through the debate cards only.
+		var boardSet = null;
 		// Tags on a compound's description, the Tags button cycling through them: 'symbols' (each element's words in its
 		// tile colour, ending with its symbol), 'colour' (the colour alone), 'minimal' (plain words, each element's
 		// symbol a pill in its tile colour after them) and 'off' (plain words).
@@ -3000,6 +3005,9 @@
 		// The compounds Previous and Next step through: those in the level on show and, during the challenge, only the
 		// ones already discovered, so stepping never gives an answer away. The one on the board is always included.
 		function compoundSteps() {
+			if ( boardSet ) {
+				return boardSet;
+			}
 			var list = [];
 			compounds.forEach( function ( c, i ) {
 				var inLevel = ! level || c[ 4 ] === level;
@@ -3070,6 +3078,24 @@
 					q.appendChild( el( 'span', 'alpt-board__talk-label', 'Debate it' ) );
 					q.appendChild( document.createTextNode( c[ 6 ] ) );
 					text.appendChild( q );
+					var sides = debateSides[ c[ 0 ] ];
+					if ( sides && boardShowSides ) {
+						var both = el( 'div', 'alpt-board__sides' );
+						[ [ 'Yes, because…', sides[ 0 ] ], [ 'No, because…', sides[ 1 ] ] ].forEach( function ( side ) {
+							if ( ! side[ 1 ] || ! side[ 1 ].length ) {
+								return;
+							}
+							var box = el( 'div', 'alpt-board__side' );
+							box.appendChild( el( 'p', 'alpt-board__talk-label', side[ 0 ] ) );
+							var list = el( 'ul' );
+							side[ 1 ].forEach( function ( point ) {
+								list.appendChild( el( 'li', '', point ) );
+							} );
+							box.appendChild( list );
+							both.appendChild( box );
+						} );
+						text.appendChild( both );
+					}
 				}
 			}
 			wrap.appendChild( text );
@@ -3098,6 +3124,11 @@
 			}
 			if ( ! boardHideDef && c[ 6 ] ) {
 				appendTalkButton( bar, 'Debate it' );
+				if ( boardShowTalk && debateSides[ c[ 0 ] ] ) {
+					var sidesButton = boardButton( 'Both sides', 'sides', 'alpt-board__btn--sides' );
+					sidesButton.setAttribute( 'aria-pressed', String( boardShowSides ) );
+					bar.appendChild( sidesButton );
+				}
 			}
 			appendFlowButton( bar );
 			appendCardButtons( bar, c[ 1 ] );
@@ -3162,9 +3193,14 @@
 			} );
 		}
 
-		function openBoard( mode, index, opener ) {
+		function openBoard( mode, index, opener, set ) {
 			boardMode = mode;
 			boardIndex = index;
+			boardSet = set || null;
+			boardShowSides = false;
+			if ( set ) {
+				boardShowTalk = true; // A debate card opens on its question.
+			}
 			boardHideDef = 'element' === mode ? boardPrefHide : false;
 			boardOpener = opener || null;
 			renderBoard();
@@ -3279,6 +3315,13 @@
 				var talkAgain = board.querySelector( '[data-alpt-board-action="talk"]' );
 				if ( talkAgain ) {
 					talkAgain.focus();
+				}
+			} else if ( 'sides' === action ) {
+				boardShowSides = ! boardShowSides;
+				renderBoard();
+				var sidesAgain = board.querySelector( '[data-alpt-board-action="sides"]' );
+				if ( sidesAgain ) {
+					sidesAgain.focus();
 				}
 			} else if ( 'pic' === action ) {
 				boardShowPic = ! boardShowPic;
@@ -3601,6 +3644,36 @@
 				} );
 			} );
 		}
+		// Debate cards: Both sides opens the points on the card; Show to class opens the compound on the board, on its
+		// question, stepping through the debate cards only.
+		Array.prototype.forEach.call( root.querySelectorAll( '[data-alpt-debate-sides]' ), function ( button ) {
+			var target = document.getElementById( button.getAttribute( 'aria-controls' ) );
+			if ( ! target ) {
+				return;
+			}
+			target.hidden = true;
+			button.hidden = false;
+			button.addEventListener( 'click', function () {
+				var open = 'true' !== button.getAttribute( 'aria-expanded' );
+				button.setAttribute( 'aria-expanded', String( open ) );
+				target.hidden = ! open;
+			} );
+		} );
+		var debateButtons = Array.prototype.slice.call( root.querySelectorAll( '[data-alpt-board-debate]' ) );
+		var debateSet = [];
+		debateButtons.forEach( function ( button ) {
+			var id = button.getAttribute( 'data-alpt-board-debate' );
+			for ( var k = 0; k < compounds.length; k++ ) {
+				if ( compounds[ k ][ 0 ] === id ) {
+					debateSet.push( k );
+					button.hidden = false;
+					button.addEventListener( 'click', function () {
+						openBoard( 'compound', k, button, debateSet );
+					} );
+					return;
+				}
+			}
+		} );
 		Array.prototype.forEach.call( root.querySelectorAll( '[data-alpt-board-compound]' ), function ( button ) {
 			button.hidden = false;
 			button.addEventListener( 'click', function () {
@@ -3848,6 +3921,7 @@
 	var sections = [
 		[ '.alpt-tryit__title', 'Try it' ],
 		[ '#alpt-compounds-title', 'Compounds' ],
+		[ '#alpt-debates-title', 'Debate cards' ],
 		[ '#alpt-challenge-title', 'Compound challenge' ],
 		[ '#alpt-buzzword-check', 'Buzzword check' ],
 		[ '#alpt-glossary-title', 'Glossary' ],

@@ -118,6 +118,8 @@ function aiad_bundled_plugin_sentinel_files(): array {
 			'modules/literacy-table/santa.php',
 			'assets/js/literacy-santa.js',
 			'data/literacy-table/santa.json',
+			'modules/literacy-table/debates.php',
+			'data/literacy-table/debates.json',
 			'assets/js/literacy-table.js',
 			'assets/css/pages/ai-literacy-periodic-table.css',
 			'data/literacy-table/compounds.json',

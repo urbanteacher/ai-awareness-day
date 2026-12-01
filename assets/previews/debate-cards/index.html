@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debate cards · AI Literacy Periodic Table (mock)</title>
+<link rel="stylesheet" href="../../css/base/fonts.css">
+<link rel="stylesheet" href="../../css/base/tokens.css">
+<style>
+/* MOCK: a new "Debate cards" section on the table's page, trialled with Misinformation, Disinformation and
+   Malinformation. Styled from the compound cards (ink border, offset shadow, strand tint, sticker). */
+:root{--ink:#231F20;--cream:#F6F4ED;--rule:#C9C6BE;--dim:#54504E;--safe:#00BEDD;--safe-deep:#006A7D;--volatile:#FF7038;font:16px/1.45 'AIAD Sans',Arial,sans-serif;color:var(--ink);background:var(--cream)}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,h4,p,ul,dl,dd{margin:0}button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #005fcc;outline-offset:2px}
+.f-generative{--fam:#EEE6FF;--deep:#6D28D9}.f-predictive{--fam:#DFE9FF;--deep:#1D4ED8}.f-perception{--fam:#DDF3FF;--deep:#0369A1}
+.mock-bar{padding:.5rem 1rem;background:#fff3c4;font-size:.85rem;border-bottom:1px solid #e6d58f;text-align:center}
+.wrap{max-width:1180px;margin:0 auto;padding:2.5rem clamp(1rem,3vw,2rem) 4rem}
+.sticker{display:inline-block;padding:.3rem .65rem;background:var(--safe);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.85rem}
+.title{font-size:clamp(1.75rem,3.5vw,2.6rem);letter-spacing:-.02em}
+.lead{max-width:46rem;margin:.75rem 0 1.5rem;color:var(--dim)}
+.btn{padding:.5rem .95rem;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:.85rem}
+.btn[aria-expanded="true"]{background:var(--ink);color:var(--cream)}
+
+/* The three at a glance */
+.key{width:100%;max-width:46rem;border-collapse:collapse;margin:0 0 2rem;font-size:.9rem;background:#fff;border:2px solid var(--ink)}
+.key th,.key td{padding:.5rem .7rem;border-bottom:1px solid var(--rule);text-align:left}
+.key thead th{background:var(--ink);color:var(--cream);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.key tbody th{font-weight:700}
+.yes{font-weight:700}.no{color:var(--dim)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1.25rem;padding:0 8px 8px 0;align-items:start}
+.card{border:2px solid var(--ink);background:color-mix(in srgb,var(--safe) 12%,#fff);box-shadow:6px 6px 0 var(--ink);padding:1rem;display:flex;flex-direction:column;gap:.75rem}
+.tags{display:flex;gap:.4rem;font-size:.72rem;font-weight:700}
+.badge{padding:.15rem .45rem;background:var(--volatile)}.lvl{padding:.15rem .45rem;border:1px solid var(--ink);background:#fff}
+.card h3{font-size:1.4rem;letter-spacing:-.02em}
+.def{font-size:.88rem}
+.formula{display:flex;gap:.4rem;align-items:center;list-style:none;padding:0}
+.el{background:var(--fam);padding:.35rem .5rem;min-width:4.4rem;border:1px solid var(--ink)}.el b{display:block;color:var(--deep);font-size:1.25rem;line-height:1}.el span{font-size:.64rem;font-weight:600}
+.plus{font-weight:700}
+.debate{padding:.7rem .75rem .75rem;background:var(--cream);border:1px solid var(--ink)}
+.label{color:var(--dim);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.q{font-size:1rem;font-weight:700;line-height:1.3;margin:.2rem 0 .65rem}
+.sides{display:grid;gap:.6rem;margin-top:.7rem}.sides[hidden]{display:none}
+.sides ul{padding-left:1.05rem;font-size:.84rem;line-height:1.35;display:grid;gap:.15rem;margin-top:.15rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.board-btn{background:var(--ink);color:var(--cream)}
+</style>
+</head>
+<body>
+<p class="mock-bar"><strong>Mock:</strong> a new Debate cards section, trialled with three. Both sides stay hidden until the teacher opens them.</p>
+<main class="wrap">
+  <section aria-labelledby="dc-title">
+    <p class="sticker">Debate cards · 3 to try</p>
+    <h2 class="title" id="dc-title">Mis, dis or mal?</h2>
+    <p class="lead">Three kinds of harmful information, each made from elements on the table. Work out which is which, then debate the question on each card. Open both sides when the class has had its say.</p>
+
+    <table class="key">
+      <thead><tr><th scope="col"></th><th scope="col">Is it false?</th><th scope="col">Meant to cause harm?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Misinformation</th><td class="yes">Yes</td><td class="no">No, shared by mistake</td></tr>
+        <tr><th scope="row">Disinformation</th><td class="yes">Yes</td><td class="yes">Yes, on purpose</td></tr>
+        <tr><th scope="row">Malinformation</th><td class="no">No, it’s true</td><td class="yes">Yes, used to hurt</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid">
+      <article class="card">
+        <div class="tags"><span class="badge">Volatile</span><span class="lvl">Secondary</span></div>
+        <h3>Misinformation</h3>
+        <p class="def">False, but shared by mistake. An AI makes up a claim, people believe it and pass it on, and feeds spread it further.</p>
+        <ul class="formula"><li class="el f-generative"><b>Ha</b><span>Hallucination</span></li><li class="plus">+</li><li class="el f-predictive"><b>Rc</b><span>Recommendation Algorithm</span></li></ul>
+        <div class="debate">
+          <p class="label">Debate it</p>
+          <p class="q">If you share something false without knowing, is it your fault?</p>
+          <div class="actions">
+            <button class="btn" type="button" aria-expanded="false" aria-controls="s1" data-toggle>Both sides</button>
+            <button class="btn board-btn" type="button">Show to class</button>
+          </div>
+          <div class="sides" id="s1" hidden>
+            <div><p class="label">Yes, because…</p><ul><li>Pressing share makes you a publisher.</li><li>The harm is the same whether you meant it or not.</li><li>A ten-second check is a small thing to ask.</li></ul></div>
+            <div><p class="label">No, because…</p><ul><li>Nobody has time to check everything they see.</li><li>Feeds are built to make you share before you think.</li><li>AI mistakes sound sure of themselves and look real.</li></ul></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tags"><span class="badge">Volatile</span><span class="lvl">Secondary</span></div>
+        <h3>Disinformation</h3>
+        <p class="def">False, and shared on purpose. Generative AI is used to make fake images, audio or video that mislead people.</p>
+        <ul class="formula"><li class="el f-generative"><b>Ga</b><span>Generative AI</span></li><li class="plus">+</li><li class="el f-generative"><b>Dk</b><span>Deepfake</span></li></ul>
+        <div class="debate">
+          <p class="label">Debate it</p>
+          <p class="q">Should making AI fakes designed to mislead be a crime?</p>
+          <div class="actions">
+            <button class="btn" type="button" aria-expanded="true" aria-controls="s2" data-toggle>Both sides</button>
+            <button class="btn board-btn" type="button">Show to class</button>
+          </div>
+          <div class="sides" id="s2">
+            <div><p class="label">Yes, because…</p><ul><li>A fake can ruin someone’s name in hours.</li><li>Fakes made to fool people hurt trust in everything real.</li><li>A law makes platforms and makers take it seriously.</li></ul></div>
+            <div><p class="label">No, because…</p><ul><li>Who decides what counts as “designed to mislead”?</li><li>Satire and parody could get caught by mistake.</li><li>Fakers can hide abroad, so a law may change little.</li></ul></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tags"><span class="badge">Volatile</span><span class="lvl">Secondary</span></div>
+        <h3>Malinformation</h3>
+        <p class="def">True, but used to cause harm. Real photos or videos are picked out, cut from their context and pushed to strangers.</p>
+        <ul class="formula"><li class="el f-perception"><b>Cv</b><span>Computer Vision</span></li><li class="plus">+</li><li class="el f-predictive"><b>Rc</b><span>Recommendation Algorithm</span></li></ul>
+        <div class="debate">
+          <p class="label">Debate it</p>
+          <p class="q">Can sharing something true ever be wrong?</p>
+          <div class="actions">
+            <button class="btn" type="button" aria-expanded="false" aria-controls="s3" data-toggle>Both sides</button>
+            <button class="btn board-btn" type="button">Show to class</button>
+          </div>
+          <div class="sides" id="s3" hidden>
+            <div><p class="label">Yes, because…</p><ul><li>A true clip cut short can tell a false story.</li><li>Private details can hurt someone even when they’re real.</li><li>Sharing to shame someone is about harm, not truth.</li></ul></div>
+            <div><p class="label">No, because…</p><ul><li>People have a right to know what really happened.</li><li>Hiding true things can protect people who do wrong.</li><li>Who decides which truths are too harmful to share?</li></ul></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('[data-toggle]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('aria-controls'));var open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));t.hidden=!open;});});
+</script>
+</body>
+</html>

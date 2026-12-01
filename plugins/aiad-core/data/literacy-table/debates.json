@@ -1,0 +1,59 @@
+{
+    "schema": "aiad.literacy-table/1",
+    "kind": "debates",
+    "about": "Debate cards: a section after the compounds on the table's page. Each card is a compound (by its id: its symbols, lowercase, sorted, joined with '-') with a one-line 'short' description, two answers for the key table ('false': is it false?, 'harm': is it meant to cause harm?) and three points on each side of the compound's own debate question, kept hidden until the teacher opens them. Keep the points short and even. A card whose compound isn't in compounds.json is left out.",
+    "sticker": "Debate cards · 3 to try",
+    "title": "Mis, dis or mal?",
+    "lead": "Three kinds of harmful information, each made from elements on the table. Work out which is which, then debate the question on each card. Open both sides when the class has had its say.",
+    "key": ["Is it false?", "Meant to cause harm?"],
+    "cards": [
+        {
+            "compound": "ha-rc",
+            "short": "False, but shared by mistake. An AI makes up a claim, people believe it and pass it on, and feeds spread it further.",
+            "false": "Yes",
+            "harm": "No, shared by mistake",
+            "yes": [
+                "Pressing share makes you a publisher.",
+                "The harm is the same whether you meant it or not.",
+                "A ten-second check is a small thing to ask."
+            ],
+            "no": [
+                "Nobody has time to check everything they see.",
+                "Feeds are built to make you share before you think.",
+                "AI mistakes sound sure of themselves and look real."
+            ]
+        },
+        {
+            "compound": "dk-ga",
+            "short": "False, and shared on purpose. Generative AI is used to make fake images, audio or video that mislead people.",
+            "false": "Yes",
+            "harm": "Yes, on purpose",
+            "yes": [
+                "A fake can ruin someone’s name in hours.",
+                "Fakes made to fool people hurt trust in everything real.",
+                "A law makes platforms and makers take it seriously."
+            ],
+            "no": [
+                "Who decides what counts as “designed to mislead”?",
+                "Satire and parody could get caught by mistake.",
+                "Fakers can hide abroad, so a law may change little."
+            ]
+        },
+        {
+            "compound": "cv-rc",
+            "short": "True, but used to cause harm. Real photos or videos are picked out, cut from their context and pushed to strangers.",
+            "false": "No, it’s true",
+            "harm": "Yes, used to hurt",
+            "yes": [
+                "A true clip cut short can tell a false story.",
+                "Private details can hurt someone even when they’re real.",
+                "Sharing to shame someone is about harm, not truth."
+            ],
+            "no": [
+                "People have a right to know what really happened.",
+                "Hiding true things can protect people who do wrong.",
+                "Who decides which truths are too harmful to share?"
+            ]
+        }
+    ]
+}

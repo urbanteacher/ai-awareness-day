@@ -6750,6 +6750,18 @@ html.alpt-flow-open {
     font-size: calc(26 * var(--v));
   }
 
+  /* Both sides: the same size and rule as the Debate it question above them. */
+  .alpt-board .alpt-board__sides {
+    gap: calc(16 * var(--v)) calc(36 * var(--v));
+    margin-top: calc(22 * var(--v));
+  }
+
+  .alpt-board .alpt-board__side {
+    padding-left: calc(18 * var(--v));
+    border-left-width: calc(6 * var(--v));
+    font-size: calc(26 * var(--v));
+  }
+
   .alpt-board__bar {
     gap: calc(10 * var(--u));
   }
@@ -6953,6 +6965,17 @@ html.alpt-flow-open {
   /* A compound with its Tags button: row 2 is Show pictures · Debate it · download, row 3 ▶ How it works. */
   .alpt-board .alpt-board__bar:has(.alpt-board__btn--sym):has(.alpt-board__btn--talk) .alpt-board__btn--pic { grid-area: 2 / 1 / 3 / 4; }
   .alpt-board .alpt-board__bar:has(.alpt-board__btn--sym):has(.alpt-board__btn--talk) .alpt-board__btn--flow { grid-area: 3 / 1 / 4 / 7; }
+
+  /* A debate card's Both sides (after Debate it is on) shares row 3 with ▶ How it works, or has it to itself. */
+  .alpt-board .alpt-board__bar:has(.alpt-board__btn--sym):has(.alpt-board__btn--talk):has(.alpt-board__btn--sides) .alpt-board__btn--flow,
+  .alpt-board .alpt-board__bar:has(.alpt-board__btn--sides) .alpt-board__btn--flow { grid-area: 3 / 1 / 4 / 4; }
+  .alpt-board .alpt-board__bar .alpt-board__btn--sides { grid-area: 3 / 4 / 4 / 7; padding-inline: 0.3rem; font-size: 0.86rem; }
+  .alpt-board .alpt-board__bar:not(:has(.alpt-board__btn--flow)) .alpt-board__btn--sides { grid-area: 3 / 1 / 4 / 7; }
+}
+
+.alpt-board .alpt-board__bar .alpt-board__btn--sides[aria-pressed="true"] {
+  background: var(--a27-cream);
+  color: var(--a27-ink);
 }
 
 /* ==========================================================================
@@ -7586,5 +7609,215 @@ html.alpt-flow-open {
 
   .alpt-santa__holly {
     width: 76px;
+  }
+}
+
+/* ---- Debate cards (modules/literacy-table/debates.php): after the compounds, built like the compound cards, with the
+   Debate it box and its points for and against behind Both sides. ---- */
+.alpt-debates {
+  --panel-accent: var(--a27-safe);
+  margin-top: 3rem;
+}
+
+.alpt-debates__title {
+  font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+}
+
+.alpt-debates__lead {
+  max-width: 46rem;
+  margin: 0.75rem 0 1.25rem;
+  color: var(--a27-dim);
+}
+
+.alpt-debates__key-wrap {
+  max-width: 46rem;
+  margin: 0 0 1.75rem;
+  overflow-x: auto;
+}
+
+.alpt-debates__key {
+  width: 100%;
+  border: 2px solid var(--a27-ink);
+  border-collapse: collapse;
+  background: #FFFFFF;
+  font-size: 0.9rem;
+}
+
+.alpt-debates__key th,
+.alpt-debates__key td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--a27-rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.alpt-debates__key thead th,
+.alpt-debates__key thead td {
+  background: var(--a27-ink);
+  color: var(--a27-cream);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.alpt-debates__key tbody th,
+.alpt-debates__key td.is-yes {
+  font-weight: 700;
+}
+
+.alpt-debates__key td {
+  color: var(--a27-dim);
+}
+
+.alpt-debates__key td.is-yes {
+  color: var(--a27-ink);
+}
+
+.alpt-debates__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0 8px 8px 0;
+  list-style: none;
+}
+
+.alpt-debate {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 1rem;
+  border: 2px solid var(--a27-ink);
+  background: color-mix(in srgb, var(--strand-accent, var(--a27-cream)) 12%, #FFFFFF);
+  box-shadow: 6px 6px 0 var(--a27-ink);
+}
+
+.alpt-debate--safe { --strand-accent: var(--a27-safe); }
+.alpt-debate--smart { --strand-accent: var(--a27-smart); }
+.alpt-debate--creative { --strand-accent: var(--a27-creative); }
+.alpt-debate--responsible { --strand-accent: var(--a27-responsible); }
+.alpt-debate--future { --strand-accent: var(--a27-future); }
+
+/* Volatile, as on the compound cards: an amber line along the top. */
+.alpt-debate--volatile {
+  box-shadow: inset 0 5px 0 #D97706, 6px 6px 0 var(--a27-ink);
+}
+
+.alpt-debate .alpt-compound__made,
+.alpt-debate .alpt-compound__formula {
+  margin: 0;
+}
+
+.alpt-debate__name {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.alpt-debate__short {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.alpt-debate__box {
+  padding: 0.7rem 0.75rem 0.8rem;
+  border: 1px solid var(--a27-ink);
+  background: var(--a27-cream);
+}
+
+.alpt-debate__label {
+  margin: 0;
+  color: var(--a27-dim);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.alpt-debate__q {
+  margin: 0.2rem 0 0.7rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.alpt-debate__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.alpt-debate__toggle[aria-expanded="true"] {
+  background: var(--a27-ink);
+  color: var(--a27-cream);
+}
+
+.alpt-debate__sides {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.alpt-debate__sides[hidden] {
+  display: none;
+}
+
+.alpt-debate__side ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+/* Both sides on the class board: the same cyan rule and label as Debate it, two columns under the question. */
+.alpt-board__sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem 1.75rem;
+  margin-top: 1.25rem;
+}
+
+.alpt-board__side {
+  padding-left: 1.1rem;
+  border-left: 6px solid var(--a27-safe);
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  line-height: 1.35;
+}
+
+.alpt-board__side ul {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+@media screen and (max-width: 767px) {
+  .alpt-board__sides {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    margin-top: 0.9rem;
+  }
+
+  .alpt-board__side {
+    font-size: calc(1.45rem * var(--t, 1));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alpt-debate {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .alpt-debate:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--strand-accent, var(--a27-ink));
+  }
+
+  .alpt-debate--volatile:hover {
+    box-shadow: inset 0 5px 0 #D97706, 9px 9px 0 var(--strand-accent, var(--a27-ink));
   }
 }

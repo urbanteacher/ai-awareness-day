@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debate sides · AI Literacy Periodic Table (mock)</title>
+<link rel="stylesheet" href="../../css/base/fonts.css">
+<link rel="stylesheet" href="../../css/base/tokens.css">
+<style>
+/* MOCK: "Debate it" gets two sides (Yes / No points) on the compound card and the class board. */
+:root{--ink:#231F20;--cream:#F6F4ED;--card:#EAE7DF;--rule:#C9C6BE;--dim:#54504E;--safe:#00BEDD;--safe-deep:#006A7D;font:16px/1.45 'AIAD Sans',Arial,sans-serif;color:var(--ink);background:var(--cream)}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p,ul,dl,dd{margin:0}button{font:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid #005fcc;outline-offset:2px}
+.f-generative{--fam:#EEE6FF;--deep:#6D28D9}.f-predictive{--fam:#DFE9FF;--deep:#1D4ED8}
+.mock-bar{padding:.5rem 1rem;background:#fff3c4;font-size:.85rem;border-bottom:1px solid #e6d58f;text-align:center}
+.wrap{max-width:1180px;margin:0 auto;padding:2rem clamp(1rem,3vw,2rem) 4rem;display:grid;gap:2.5rem}
+.part{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:.7rem}
+.btn{padding:.45rem .9rem;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:.85rem}
+.btn[aria-expanded="true"]{background:var(--ink);color:var(--cream)}
+
+/* ---- Compound card (as on the page, "More about it" open) ---- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1rem;align-items:start}
+.card{background:#fff;border-top:6px solid var(--safe);padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+.tags{display:flex;gap:.4rem;font-size:.72rem;font-weight:700}
+.badge{padding:.15rem .45rem;background:var(--no);color:var(--ink)}.lvl{padding:.15rem .45rem;border:1px solid var(--rule)}
+.card h3{font-size:1.35rem;letter-spacing:-.02em}.strand{color:var(--safe-deep);font-size:.8rem;font-weight:700}
+.made{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.formula{display:flex;gap:.4rem;align-items:center;list-style:none;padding:0;margin:0}
+.el{background:var(--fam);padding:.35rem .5rem;min-width:4.4rem}.el b{display:block;color:var(--deep);font-size:1.3rem;line-height:1}.el span{font-size:.66rem;font-weight:600}
+.plus{font-weight:700}
+details summary{font-weight:700;font-size:.9rem;cursor:pointer}
+.what{font-size:.88rem;margin:.6rem 0}
+.facts{display:grid;gap:.5rem;font-size:.82rem;margin-bottom:.6rem}.facts dt{font-weight:700}
+.debate{padding:.6rem .7rem .7rem;background:var(--cream)}
+.debate__label{color:var(--dim);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.debate__q{font-size:.86rem;font-weight:700;line-height:1.35;margin:.15rem 0 .55rem}
+.sides-btn{font-size:.78rem;padding:.3rem .65rem}
+.sides{display:grid;gap:.5rem;margin-top:.6rem}
+.sides[hidden]{display:none}
+.side h4{margin:0 0 .2rem;color:var(--dim);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.side ul{padding-left:1.05rem;font-size:.82rem;line-height:1.35;display:grid;gap:.15rem}
+.note{font-size:.75rem;color:var(--dim);margin-top:.5rem}
+
+/* ---- Class board ---- */
+.board{background:var(--ink);color:var(--cream);padding:clamp(1.2rem,3vw,2.4rem);aspect-ratio:16/9;display:flex;flex-direction:column;min-height:0}
+.board__label{color:var(--safe);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.board__name{font-size:clamp(1.6rem,3.2vw,2.7rem);letter-spacing:-.03em;line-height:1.05;margin:.25rem 0 .9rem}
+.board__main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.board__q{max-width:40ch;padding-left:1.1rem;border-left:6px solid var(--safe);font-size:clamp(1.1rem,1.9vw,1.6rem);line-height:1.35}
+.board__q span{display:block;color:var(--safe);font-size:.7em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem}
+.board__sides{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:60rem}
+.board__sides[hidden]{display:none}
+/* Same as the board's Debate it block: a cyan rule on the left and a cyan label. */
+.bside{padding-left:1.1rem;border-left:6px solid var(--safe)}
+.bside h4{margin:0 0 .3rem;color:var(--safe);font-size:clamp(.8rem,1.3vw,1.1rem);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.bside ul{padding-left:1.2rem;font-size:clamp(.95rem,1.6vw,1.3rem);line-height:1.35;display:grid;gap:.3rem}
+.board__bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.board__bar .btn{border-color:var(--cream);color:var(--cream)}
+.board__bar .btn[aria-expanded="true"],.board__bar .btn[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+@media (max-width:700px){.board{aspect-ratio:auto;min-height:32rem}.board__sides{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<p class="mock-bar"><strong>Mock v2 (house style only, no new colours):</strong> “Debate it” with both sides. The points stay hidden until a teacher asks for them, so the class argues first.</p>
+<main class="wrap">
+
+<section>
+  <p class="part">1 · On the class board (Show to class → Debate it → Both sides)</p>
+  <div class="board">
+    <p class="board__label">Compound · Safe</p>
+    <h2 class="board__name">Misinformation</h2>
+    <div class="board__main">
+      <p class="board__q"><span>Debate it</span>If you share something false without knowing, is it your fault?</p>
+      <div class="board__sides" id="b-sides" hidden>
+        <div class="bside bside--yes"><h4>Yes, because…</h4><ul>
+          <li>Pressing share makes you a publisher.</li>
+          <li>The harm is the same whether you meant it or not.</li>
+          <li>A ten-second check is a small thing to ask.</li></ul></div>
+        <div class="bside bside--no"><h4>No, because…</h4><ul>
+          <li>Nobody has time to check everything they see.</li>
+          <li>Feeds are built to make you share before you think.</li>
+          <li>AI mistakes sound sure of themselves and look real.</li></ul></div>
+      </div>
+    </div>
+    <div class="board__bar">
+      <button class="btn" type="button">← Previous</button>
+      <button class="btn" type="button">Next →</button>
+      <button class="btn" type="button">Hide the answer</button>
+      <button class="btn" type="button" aria-pressed="true">Debate it</button>
+      <button class="btn" type="button" aria-expanded="false" aria-controls="b-sides" data-toggle>Both sides</button>
+      <button class="btn" type="button">Close</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="part">2 · On the compound card (More about it, open)</p>
+  <div class="cards">
+    <article class="card">
+      <div class="tags"><span class="badge">Volatile</span><span class="lvl">Secondary</span></div>
+      <div><h3>Misinformation</h3><p class="strand">Safe strand</p></div>
+      <p class="made">Made from</p>
+      <ul class="formula"><li class="el f-generative"><b>Ha</b><span>Hallucination</span></li><li class="plus">+</li><li class="el f-predictive"><b>Rc</b><span>Recommendation Algorithm</span></li></ul>
+      <details open>
+        <summary>More about it</summary>
+        <p class="what">A false claim made up by an AI that people believe and pass on by mistake, while recommendation feeds show it to more and more people.</p>
+        <dl class="facts"><div><dt>In real life</dt><dd>A chatbot’s invented “fact” about a school closure is screenshotted and shared in a parents’ group.</dd></div><div><dt>Human in the loop</dt><dd>Check a claim with a trusted source before you share it, and correct it if you already passed it on.</dd></div></dl>
+        <div class="debate">
+          <p class="debate__label">Debate it</p>
+          <p class="debate__q">If you share something false without knowing, is it your fault?</p>
+          <button class="btn sides-btn" type="button" aria-expanded="true" aria-controls="c1" data-toggle>Both sides</button>
+          <div class="sides" id="c1">
+            <div class="side side--yes"><h4>Yes, because…</h4><ul><li>Pressing share makes you a publisher.</li><li>The harm is the same whether you meant it or not.</li><li>A ten-second check is a small thing to ask.</li></ul></div>
+            <div class="side side--no"><h4>No, because…</h4><ul><li>Nobody has time to check everything they see.</li><li>Feeds are built to make you share before you think.</li><li>AI mistakes sound sure of themselves and look real.</li></ul></div>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <article class="card">
+      <div class="tags"><span class="badge">Volatile</span><span class="lvl">Secondary</span></div>
+      <div><h3>Disinformation</h3><p class="strand">Safe strand</p></div>
+      <p class="made">Made from</p>
+      <ul class="formula"><li class="el f-generative"><b>Ga</b><span>Generative AI</span></li><li class="plus">+</li><li class="el f-generative"><b>Dk</b><span>Deepfake</span></li></ul>
+      <details open>
+        <summary>More about it</summary>
+        <div class="debate" style="margin-top:.6rem">
+          <p class="debate__label">Debate it</p>
+          <p class="debate__q">Should making AI fakes designed to mislead be a crime?</p>
+          <button class="btn sides-btn" type="button" aria-expanded="false" aria-controls="c2" data-toggle>Both sides</button>
+          <div class="sides" id="c2" hidden>
+            <div class="side side--yes"><h4>Yes, because…</h4><ul><li>A fake can ruin someone’s name in hours.</li><li>Fakes made to fool people hurt trust in everything real.</li><li>A law makes platforms and makers take it seriously.</li></ul></div>
+            <div class="side side--no"><h4>No, because…</h4><ul><li>Who decides what counts as “designed to mislead”?</li><li>Satire and parody could get caught by mistake.</li><li>Fakers can hide abroad, so a law may change little.</li></ul></div>
+          </div>
+        </div>
+      </details>
+    </article>
+  </div>
+  <p class="note">Points are short and even: three for each side. A teacher can open them after the class has argued, or skip them.</p>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-toggle]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('aria-controls'));var open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));t.hidden=!open;});});
+</script>
+</body>
+</html>
