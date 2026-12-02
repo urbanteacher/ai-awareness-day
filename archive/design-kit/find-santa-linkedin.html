@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Find Santa LinkedIn riddle</title>
+<!-- Find Santa for LinkedIn: one square riddle card a day (600×600, rendered at 2× to 1200×1200), for teachers rather than
+     pupils: today's riddle as a class starter, guesses in the comments, the answer in tomorrow's post. Never shows the
+     answer. render-santa-linkedin.mjs <out folder> <day> fills DAYNUM and RIDDLE from data/literacy-table/santa.json. -->
+<style>
+@font-face { font-family: 'AIAD Sans'; src: url('THEME/assets/fonts/aiad27/UncutSans-Semibold.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'AIAD Sans'; src: url('THEME/assets/fonts/aiad27/UncutSans-Bold.woff2') format('woff2'); font-weight: 700; }
+:root { --santa: #D7263D; --santa-text: #FF8F9C; --ink: #231F20; --cream: #F6F4ED; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--ink); }
+#post { width: 600px; height: 600px; position: relative; overflow: hidden; background: var(--ink); color: var(--cream); font-family: 'AIAD Sans', Arial, sans-serif; padding: 84px 44px 40px; }
+.glow { position: absolute; border-radius: 50%; filter: blur(70px); }
+.lights { position: absolute; left: 0; right: 0; top: 0; height: 70px; } .lights svg { width: 100%; height: 100%; display: block; }
+.snow { position: absolute; inset: 0; } .snow i { position: absolute; border-radius: 50%; background: #fff; }
+.z { position: relative; z-index: 1; }
+.kick { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .14em; }
+.kick i { display: inline-block; width: 11px; height: 11px; margin-right: 4px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 14px; }
+h1 { font-size: 40px; line-height: 1; letter-spacing: -.045em; font-weight: 700; }
+h1 em { font-style: normal; color: var(--santa-text); }
+.badge { flex: none; width: 96px; height: 96px; background: var(--santa); color: #fff; display: grid; place-items: center; text-align: center; transform: rotate(4deg);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+.badge small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+.badge b { display: block; font-size: 44px; line-height: .95; letter-spacing: -.04em; }
+.riddle { margin-top: 18px; border: 4px solid var(--santa); padding: 22px 26px; min-height: 180px; display: flex; flex-direction: column; justify-content: center; background: var(--ink); }
+.riddle .lab { color: var(--santa-text); font-size: 12px; font-weight: 700; letter-spacing: .16em; margin-bottom: 10px; }
+.riddle p { font-size: 27px; line-height: 1.22; font-weight: 700; letter-spacing: -.02em; }
+.riddle p.long { font-size: 23px; }
+.holly { position: absolute; right: -16px; bottom: -26px; width: 100px; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+.row div { background: #353031; border-top: 4px solid var(--c); padding: 10px 12px; font-size: 14px; line-height: 1.3; font-weight: 600; color: #E8E4DB; }
+.row b { display: block; font-size: 15px; color: var(--cream); margin-bottom: 2px; }
+.foot { position: absolute; left: 44px; right: 44px; bottom: 34px; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; font-weight: 700; }
+.foot u { text-underline-offset: 4px; } .foot span { font-weight: 600; letter-spacing: .1em; font-size: 13px; color: var(--santa-text); }
+</style></head><body>
+<section id="post">
+  <div class="glow" style="width:340px;height:340px;right:-120px;top:-110px;background:rgba(215,38,61,.30)"></div>
+  <div class="glow" style="width:300px;height:300px;left:-130px;bottom:-120px;background:rgba(47,125,79,.22)"></div>
+  <div class="lights" id="lights"></div><div class="snow" id="snow"></div>
+  <div class="kick z"><span><i style="background:#00BEDD"></i><i style="background:#FF7038"></i><i style="background:#AC91FF"></i><i style="background:#63DF93"></i><i style="background:#FA83EB"></i></span>FIND SANTA · AI LITERACY PERIODIC TABLE</div>
+  <div class="top z"><h1>Today’s class starter:<br><em>can they find Santa?</em></h1><div class="badge"><div><small>DAY</small><b>DAYNUM</b><small>OF 25</small></div></div></div>
+  <div class="riddle z"><p class="lab">TODAY’S RIDDLE</p><p id="rid">RIDDLE</p><svg class="holly" viewBox="0 0 90 60" aria-hidden="true"><path d="M45 34C34 20 18 22 6 14c4 10 0 16 6 22-6 2-8 6-6 10 12-6 26 0 39-12z" fill="#2F7D4F"/><path d="M45 34C56 20 72 22 84 14c-4 10 0 16-6 22 6 2 8 6 6 10-12-6-26 0-39-12z" fill="#1F6A40"/><circle cx="40" cy="38" r="6" fill="#D7263D"/><circle cx="51" cy="37" r="6" fill="#E4314A"/><circle cx="45.5" cy="46" r="6" fill="#C21D33"/></svg></div>
+  <div class="row z"><div style="--c:#00BEDD"><b>Put it on the board</b>Show to class plays it full screen</div><div style="--c:#63DF93"><b>Three guesses</b>Warm or cold after each one</div><div style="--c:#FA83EB"><b>Answer tomorrow</b>Post your class’s guess below</div></div>
+  <div class="foot"><div>AI Awareness Day <u>2027</u></div><span>1–25 DECEMBER</span></div>
+</section>
+<script>
+// Lights: a drooping wire with bulbs in the brand colours, as on the Santa card.
+(function () {
+  var W = 600, n = 9, cols = ['#D7263D', '#F2C14E', '#63DF93', '#00BEDD', '#FA83EB'], s = '<svg viewBox="0 0 ' + W + ' 70" preserveAspectRatio="none">', d = 'M0 12';
+  for (var i = 0; i < n; i++) { var x0 = i * W / n, x1 = (i + 1) * W / n; d += ' Q' + ((x0 + x1) / 2) + ' 34 ' + x1 + ' 12'; }
+  s += '<path d="' + d + '" stroke="#6B6466" stroke-width="3" fill="none"/>';
+  for (var j = 0; j < n; j++) { var x = (j + .5) * W / n; s += '<rect x="' + (x - 5) + '" y="20" width="10" height="7" fill="#8A8485"/><ellipse cx="' + x + '" cy="37" rx="9" ry="12" fill="' + cols[j % 5] + '"/><ellipse cx="' + (x - 3) + '" cy="33" rx="3" ry="4" fill="#fff" opacity=".45"/>'; }
+  document.getElementById('lights').innerHTML = s + '</svg>';
+  var snow = '', seed = 7;
+  function r() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  for (var k = 0; k < 26; k++) { var sz = 3 + r() * 6; snow += '<i style="left:' + (r() * 590) + 'px;top:' + (70 + r() * 520) + 'px;width:' + sz + 'px;height:' + sz + 'px;opacity:' + (.25 + r() * .5) + '"></i>'; }
+  document.getElementById('snow').innerHTML = snow;
+  var rid = document.getElementById('rid');
+  if (rid.textContent.length > 130) rid.className = 'long';
+})();
+</script>
+</body></html>
