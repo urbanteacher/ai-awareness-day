@@ -20,3 +20,4 @@ require_once __DIR__ . '/tracking/rest.php';
 // Same order the theme loaded them in.
 require_once __DIR__ . '/tracking/dashboard.php';
 require_once __DIR__ . '/tracking/engagement-tracking.php';
+require_once __DIR__ . '/tracking/trends.php';
