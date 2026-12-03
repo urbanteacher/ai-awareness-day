@@ -368,12 +368,12 @@ function aiad_seo_guide_close( string $content ): string {
 				array(
 					__( 'Verification', 'aiad-core' ),
 					__( 'An outside body has checked the tool is safe.', 'aiad-core' ),
-					__( 'Before an AI tool enters the classroom it meets external standards for safety, data protection and reliability, such as the DfE’s product safety expectations for generative AI in education, UK GDPR, or ISO/IEC 42001 for AI management. AI tools change with every model update, so the check is repeated when the tool changes and at least once a year.', 'aiad-core' ),
+					__( 'Before an AI tool enters the classroom it meets external standards for safety, data protection and reliability, such as the DfE’s product safety expectations for generative AI in education, UK GDPR, or ISO/IEC 42001 for AI management. The DfE is <a href="https://www.gov.uk/government/consultations/introducing-an-edtech-and-ai-product-safety-certification-scheme">consulting on a safety certificate</a> for AI tools used in schools (closes 4 February 2027), but it would take at least 18 months to set up; until then, the school makes this check itself. AI tools change with every model update, so the check is repeated when the tool changes and at least once a year.', 'aiad-core' ),
 				),
 				array(
 					__( 'Validation', 'aiad-core' ),
 					__( 'The tool has proved it works in our classrooms.', 'aiad-core' ),
-					__( 'Verification says a tool is safe; validation says it helps students learn. Its impact is checked through student outcomes, teacher observation and learner feedback, and reviewed every term, not once.', 'aiad-core' ),
+					__( 'Verification says a tool is safe; validation says it helps students learn. Even the DfE’s proposed certificate would check safety, not whether a tool helps pupils learn, so this check stays with the school. Its impact is checked through student outcomes, teacher observation and learner feedback, and reviewed every term, not once.', 'aiad-core' ),
 				),
 			),
 			'note'    => __( 'Tools students choose themselves, at home or on their phones, have not passed the gate. Students learn to treat them with extra care: no personal data, every answer checked, and any use declared.', 'aiad-core' ),
@@ -404,7 +404,7 @@ function aiad_seo_guide_close( string $content ): string {
 		<li>
 			<h4><span aria-hidden="true"><?php echo esc_html( (string) $n ); ?></span> <?php echo esc_html( $pillar[0] ); ?></h4>
 			<p class="aiad-guide-soon__q"><?php echo esc_html( $pillar[1] ); ?></p>
-			<p><?php echo wp_kses( $pillar[2], array( 'strong' => array() ) ); ?></p>
+			<p><?php echo wp_kses( $pillar[2], array( 'strong' => array(), 'a' => array( 'href' => true ) ) ); ?></p>
 		</li>
 		<?php endforeach; ?>
 	</ol>
