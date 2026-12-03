@@ -114,6 +114,7 @@ function aiad_bundled_plugin_sentinel_files(): array {
 			'modules/seo/sharing.php',
 			'modules/seo/seo.php',
 			'modules/seo/search.php', // The AI literacy guide and The AI Pedagogy card.
+			'modules/seo/guides.php', // The curriculum, teacher, leader and parent guides.
 			'modules/tracking.php',
 			'modules/tracking/trends.php', // The Dashboard trends widget.
 			// The AI Literacy Periodic Table changes often on its own: any of these newer refreshes the copy.

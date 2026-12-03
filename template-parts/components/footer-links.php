@@ -24,6 +24,18 @@ if ( ! defined( 'ABSPATH' ) ) {
         $guide_page = get_page_by_path( 'ai-literacy-for-uk-schools' );
         if ( $guide_page && 'publish' === $guide_page->post_status ) {
             $resource_links[ __( 'AI Literacy Guidelines & Framework', 'ai-awareness-day' ) ] = get_permalink( $guide_page );
+        }
+        // The topic guides (plugins/aiad-core/modules/seo/guides.php), each once its page exists.
+        foreach ( array(
+            'ai-curriculum-for-schools'      => __( 'AI Curriculum', 'ai-awareness-day' ),
+            'ai-training-for-teachers'       => __( 'AI Training for Teachers', 'ai-awareness-day' ),
+            'ai-training-for-school-leaders' => __( 'AI Training for SLT', 'ai-awareness-day' ),
+            'ai-for-parents'                 => __( 'AI for Parents', 'ai-awareness-day' ),
+        ) as $guide_slug => $guide_label ) {
+            $topic_page = get_page_by_path( $guide_slug );
+            if ( $topic_page && 'publish' === $topic_page->post_status ) {
+                $resource_links[ $guide_label ] = get_permalink( $topic_page );
+            }
         } ?>
         <nav class="footer-links" aria-label="<?php esc_attr_e( 'Downloads and resources', 'ai-awareness-day' ); ?>">
             <?php foreach ( array_filter( $resource_links ) as $label => $url ) : ?>

@@ -397,7 +397,7 @@ add_action( 'init', 'aiad_seo_maybe_create_guide_page', 50 );
  * Give it a readable measure, visible links in the deep brand colour, and room under the header.
  */
 function aiad_seo_guide_styles(): void {
-	if ( ! is_page( AIAD_SEO_GUIDE_SLUG ) ) {
+	if ( ! aiad_seo_is_guide_page() ) {
 		return;
 	}
 	$css = '.aiad-guide .page-default{padding-top:calc(79px + clamp(1.5rem,4vw,3rem))}'
@@ -440,6 +440,10 @@ function aiad_seo_guide_styles(): void {
 		. '.aiad-guide .aiad-guide-soon__promise{margin:0 0 1rem;padding:.25rem 0 .25rem 1rem;border-left:6px solid var(--a27-smart,#FF7038)}'
 		. '.aiad-guide .entry-content .aiad-guide-soon__promise p{margin:0;font-size:1.2rem;font-weight:700;line-height:1.4}'
 		. '@media (max-width:640px){.aiad-guide .entry-content .aiad-guide-soon__line{grid-template-columns:1fr 1fr;gap:.75rem}.aiad-guide .aiad-guide-soon__line li::after{display:none}.aiad-guide .entry-content .aiad-guide-soon__pillars{grid-template-columns:1fr}}'
+		// More free guides: links to the other guides, above the band.
+		. '.aiad-guide .aiad-guide-more{margin:3rem 0 0;padding:1.25rem 1.5rem;border:2px solid var(--a27-ink,#231F20);background:var(--a27-cream,#F6F4ED)}'
+		. '.aiad-guide .entry-content .aiad-guide-more h2{margin:0 0 .75rem;font-size:1.25rem}'
+		. '.aiad-guide .entry-content .aiad-guide-more ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.4rem 1.5rem;margin:0;padding-left:1.1rem}'
 		// The closing band, as on the Periodic Table page (its stylesheet is not loaded here), full width.
 		. '.aiad-guide .page-default{padding-bottom:0;overflow-x:clip}'
 		. '.aiad-guide .entry-content .alpt-close{margin:3.5rem calc(50% - 50vw) 0;padding:3.5rem 16px 4.5rem;background:var(--a27-ink,#231F20);color:var(--a27-cream,#F6F4ED)}'
@@ -464,7 +468,7 @@ add_action( 'wp_enqueue_scripts', 'aiad_seo_guide_styles', 30 );
  * @return string[]
  */
 function aiad_seo_guide_body_class( array $classes ): array {
-	if ( is_page( AIAD_SEO_GUIDE_SLUG ) ) {
+	if ( aiad_seo_is_guide_page() ) {
 		$classes[] = 'aiad-guide';
 	}
 	return $classes;
@@ -478,9 +482,10 @@ add_filter( 'body_class', 'aiad_seo_guide_body_class' );
  * @param string $content The page's content.
  */
 function aiad_seo_guide_close( string $content ): string {
-	if ( ! is_page( AIAD_SEO_GUIDE_SLUG ) || ! in_the_loop() || ! is_main_query() ) {
+	if ( ! aiad_seo_is_guide_page() || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
 	}
+	$topic = function_exists( 'aiad_seo_current_topic_guide' ) ? aiad_seo_current_topic_guide() : null;
 	$bench = home_url( '/timeline/student-parent-teacher-or-school-leader-audit-your-ai-usage-with-our-ai-risk-readiness-benchmark/' );
 	ob_start();
 	?>
@@ -488,16 +493,31 @@ function aiad_seo_guide_close( string $content ): string {
 	<div class="aiad-guide-close__inner">
 		<p class="alpt-sticker"><?php esc_html_e( 'Thursday 29 April 2027', 'aiad-core' ); ?></p>
 		<h2 id="aiad-guide-close" class="alpt-close__title"><?php esc_html_e( 'Ready for AI Awareness Day?', 'aiad-core' ); ?></h2>
+		<?php if ( ! empty( $topic['close'] ) ) : // A guide with its own message, such as the one for parents. ?>
+		<p class="alpt-close__text"><?php echo esc_html( $topic['close']['text'] ); ?></p>
+		<p class="alpt-actions">
+			<a class="alpt-btn alpt-btn--ink" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Get involved', 'aiad-core' ); ?></a>
+			<?php foreach ( $topic['close']['links'] as $link ) : ?>
+			<a class="alpt-btn alpt-btn--ghost" href="<?php echo esc_url( home_url( $link[0] ) ); ?>"><?php echo esc_html( $link[1] ); ?></a>
+			<?php endforeach; ?>
+		</p>
+		<?php else : ?>
 		<p class="alpt-close__text"><?php esc_html_e( 'On Thursday 29 April 2027, put the poster up, run the 50-minute lesson, and turn a Talk about it question into a debate for the National AI Conversation. Know the word, question it, and keep humans in the loop.', 'aiad-core' ); ?></p>
 		<p class="alpt-actions">
 			<a class="alpt-btn alpt-btn--ink" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Get involved', 'aiad-core' ); ?></a>
 			<a class="alpt-btn alpt-btn--ghost" href="<?php echo esc_url( home_url( '/national-conversation/' ) ); ?>"><?php esc_html_e( 'Join the National AI Conversation', 'aiad-core' ); ?></a>
 			<a class="alpt-btn alpt-btn--ghost" href="<?php echo esc_url( $bench ); ?>"><?php esc_html_e( 'Take the benchmark', 'aiad-core' ); ?></a>
 		</p>
+		<?php endif; ?>
 	</div>
 </section>
 	<?php
-	$close = ob_get_clean();
+	$close = ( function_exists( 'aiad_seo_more_guides' ) ? aiad_seo_more_guides() : '' ) . ob_get_clean();
+
+	// The topic guides end with the band; The AI Pedagogy card belongs to the AI literacy guide.
+	if ( $topic ) {
+		return $content . $close;
+	}
 
 	// Coming soon: The AI Pedagogy, before "Take part in AI Awareness Day 2027" (else just before the band).
 	ob_start();

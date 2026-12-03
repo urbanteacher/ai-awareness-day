@@ -21,3 +21,4 @@ require_once __DIR__ . '/seo/settings.php';
 require_once __DIR__ . '/seo/sharing.php';
 require_once __DIR__ . '/seo/seo.php';
 require_once __DIR__ . '/seo/search.php';
+require_once __DIR__ . '/seo/guides.php';
