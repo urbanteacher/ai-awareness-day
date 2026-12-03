@@ -118,3 +118,64 @@ function aiad_hub_resource_assets(): void {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'aiad_hub_resource_assets', 15 );
+
+/**
+ * Blog posts featured on a hub page, by the page's slug: the post's slug, and the heading the card goes before (it
+ * goes at the end of the page if that heading isn't there).
+ *
+ * @return array<string, array{post: string, before: string}>
+ */
+function aiad_hub_resource_featured_posts(): array {
+	return array(
+		// Ten real AI policies compared, from a Sheffield primary to three universities: after "Why This Matters",
+		// which says no one policy fits every school.
+		'ai-policy-generator' => array(
+			'post'   => 'england-ai-policy-schools-colleges-universities',
+			'before' => 'Before You Adapt Your Policy',
+		),
+	);
+}
+
+/**
+ * A card for the hub page's featured blog post, placed in the page's content.
+ *
+ * @param string $content The page's content.
+ */
+function aiad_hub_resource_featured_post( string $content ): string {
+	if ( ! is_page() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$map  = aiad_hub_resource_featured_posts();
+	$slug = (string) get_post_field( 'post_name', get_the_ID() );
+	if ( ! isset( $map[ $slug ] ) ) {
+		return $content;
+	}
+	$post = get_page_by_path( $map[ $slug ]['post'], OBJECT, 'timeline' );
+	if ( ! $post || 'publish' !== $post->post_status ) {
+		return $content;
+	}
+	$url     = get_permalink( $post );
+	$excerpt = has_excerpt( $post ) ? get_the_excerpt( $post ) : wp_trim_words( wp_strip_all_tags( $post->post_content ), 40, '…' );
+	ob_start();
+	?>
+<aside class="hub-featured-post" aria-labelledby="hub-featured-post-title">
+	<?php if ( has_post_thumbnail( $post ) ) : ?>
+	<a class="hub-featured-post__media" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true">
+		<?php echo get_the_post_thumbnail( $post, 'medium_large', array( 'class' => 'hub-featured-post__img', 'alt' => '', 'loading' => 'lazy' ) ); ?>
+	</a>
+	<?php endif; ?>
+	<div class="hub-featured-post__body">
+		<p class="hub-featured-post__eyebrow"><?php esc_html_e( 'From our blog', 'ai-awareness-day' ); ?></p>
+		<h2 id="hub-featured-post-title" class="hub-featured-post__title"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( get_the_title( $post ) ); ?></a></h2>
+		<p class="hub-featured-post__excerpt"><?php echo esc_html( $excerpt ); ?></p>
+		<a class="hub-featured-post__cta" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Read the article', 'ai-awareness-day' ); ?> <span aria-hidden="true">→</span></a>
+	</div>
+</aside>
+	<?php
+	$card = ob_get_clean();
+	if ( preg_match( '#<h2\b[^>]*>\s*' . preg_quote( esc_html( $map[ $slug ]['before'] ), '#' ) . '#u', $content, $m, PREG_OFFSET_CAPTURE ) ) {
+		return substr_replace( $content, $card, $m[0][1], 0 );
+	}
+	return $content . $card;
+}
+add_filter( 'the_content', 'aiad_hub_resource_featured_post', 20 );
