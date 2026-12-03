@@ -113,6 +113,83 @@ function aiad_seo_document_title( string $title ): string {
 add_filter( 'pre_get_document_title', 'aiad_seo_document_title', 15 );
 
 /**
+ * Hand-written search titles and descriptions for pages Google shows often but few people click
+ * (Search Console, September to November 2026). Keyed by path; the page's own title and text are unchanged.
+ *
+ * @return array<string, array{0: string, 1: string}> Path => [ title, description ].
+ */
+function aiad_seo_search_copy(): array {
+	return array(
+		// 11,000 impressions at position 4.4, 0.4% clicked: searches for "who's behind the screen".
+		'/resources/whos-really-behind-the-screen/' => array(
+			__( 'Who’s Behind the Screen? A 5-Minute Deepfake Lesson | AI Awareness Day', 'aiad-core' ),
+			__( 'Free 5-minute lesson on deepfakes and AI image abuse, with slides, teacher notes and safeguarding tips, so students can check who is behind the screen.', 'aiad-core' ),
+		),
+		'/timeline/english-premier-league/' => array(
+			__( 'How the Premier League Uses AI | AI Awareness Day', 'aiad-core' ),
+			__( 'How AI tracks players, predicts injuries, scouts talent and checks big refereeing calls in the Premier League, and why football is a great way into AI.', 'aiad-core' ),
+		),
+		'/resources/how-ai-uses-our-drinking-water-bbc/' => array(
+			__( 'How Does AI Use Water? A BBC Video Lesson | AI Awareness Day', 'aiad-core' ),
+			__( 'Free 16-minute lesson built on the BBC video: how data centres use water to cool AI, why it matters for water security, and questions for class debate.', 'aiad-core' ),
+		),
+		'/from-partners/' => array(
+			__( 'Free AI Games and Activities for Schools | AI Awareness Day', 'aiad-core' ),
+			__( 'Free AI games, quests and classroom activities from Google, the BBC, Microsoft and other trusted organisations, by theme, session length and format.', 'aiad-core' ),
+		),
+		'/timeline/ai-tutors/' => array(
+			__( 'AI Tutors in Schools: Hope or Hype? | AI Awareness Day', 'aiad-core' ),
+			__( 'AI tutors promise personal help for every pupil, and the government is backing them. What past edtech promises teach us, and what to ask first.', 'aiad-core' ),
+		),
+		'/timeline/parent-tips/' => array(
+			__( '5 Tips to Help Your Child Use AI Well | AI Awareness Day', 'aiad-core' ),
+			__( 'Five practical tips for parents: teach your child to prompt AI well, explore it together, and spot the signs of an unhealthy bond with a chatbot.', 'aiad-core' ),
+		),
+		'/timeline/is-ai-killing-computer-science-in-uk-schools/' => array(
+			__( 'Is AI Killing Computer Science? What the Data Says | AI Awareness Day', 'aiad-core' ),
+			__( 'GCSE Computing entries fell 7% in 2026, but the data points to the curriculum, not fear of AI. What the Ofqual, BCS and Royal Society figures show.', 'aiad-core' ),
+		),
+	);
+}
+
+/**
+ * The hand-written search copy for the current request, if it has any.
+ *
+ * @return array{0: string, 1: string}|null
+ */
+function aiad_seo_current_search_copy(): ?array {
+	if ( is_admin() || is_feed() ) {
+		return null;
+	}
+	$path = (string) wp_parse_url( add_query_arg( array() ), PHP_URL_PATH );
+	$path = trailingslashit( '/' . ltrim( $path, '/' ) );
+	return aiad_seo_search_copy()[ $path ] ?? null;
+}
+
+/**
+ * @param string $title Title so far.
+ */
+function aiad_seo_search_copy_title( string $title ): string {
+	$copy = aiad_seo_current_search_copy();
+	return $copy ? $copy[0] : $title;
+}
+add_filter( 'pre_get_document_title', 'aiad_seo_search_copy_title', 16 );
+
+/**
+ * @param array<string, mixed> $data Share and search data.
+ * @return array<string, mixed>
+ */
+function aiad_seo_search_copy_og( array $data ): array {
+	$copy = aiad_seo_current_search_copy();
+	if ( $copy ) {
+		$data['title']       = $copy[0];
+		$data['description'] = $copy[1];
+	}
+	return $data;
+}
+add_filter( 'aiad_og_data', 'aiad_seo_search_copy_og' );
+
+/**
  * A page whose own title already ends with the site name ("National Survey 2026 — AI Awareness Day") would
  * otherwise get it twice.
  *

@@ -330,6 +330,13 @@ function aiad_get_og_data(): array {
 		}
 	}
 
+	/**
+	 * Filter the share and search data before it is tidied (modules/seo/search.php sets hand-written search copy).
+	 *
+	 * @param array<string, mixed> $data Title, description, image, url, type, site_name.
+	 */
+	$data = (array) apply_filters( 'aiad_og_data', $data );
+
 	// Normalise description: strip HTML, collapse whitespace, trim to 155 chars
 	if ( ! empty( $data['description'] ) ) {
 		$data['description'] = wp_strip_all_tags( $data['description'] );
