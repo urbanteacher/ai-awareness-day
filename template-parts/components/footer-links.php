@@ -19,9 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
             __( 'Asset Pack', 'ai-awareness-day' )           => function_exists( 'aiad_get_assets_pack_public_url' ) ? aiad_get_assets_pack_public_url() : aiad_site_value( 'asset_pack_url', '' ),
             __( 'Implementation Guide', 'ai-awareness-day' ) => aiad_site_value( 'implementation_guide_url', '' ),
         );
-        // Shown once the page exists (it is created the first time the theme loads: inc/editable-pages.php).
-        if ( function_exists( 'aiad_editable_page_post' ) && aiad_editable_page_post( 'ai-literacy-periodic-table' ) ) {
-            $resource_links[ __( 'AI Literacy Periodic Table', 'ai-awareness-day' ) ] = aiad_literacy_table_url();
+        // The AI literacy guide (plugins/aiad-core/modules/seo/search.php creates it), shown once the page exists.
+        // It leads with the Periodic Table, which the main menu already links.
+        $guide_page = get_page_by_path( 'ai-literacy-for-uk-schools' );
+        if ( $guide_page && 'publish' === $guide_page->post_status ) {
+            $resource_links[ __( 'AI Literacy Guidelines & Framework', 'ai-awareness-day' ) ] = get_permalink( $guide_page );
         } ?>
         <nav class="footer-links" aria-label="<?php esc_attr_e( 'Downloads and resources', 'ai-awareness-day' ); ?>">
             <?php foreach ( array_filter( $resource_links ) as $label => $url ) : ?>
