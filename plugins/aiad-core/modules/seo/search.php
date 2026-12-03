@@ -1,7 +1,7 @@
 <?php
 /**
  * Search rankings: page titles and descriptions that say what the site is about, and the
- * "AI literacy for UK schools" guide page.
+ * "AI literacy for schools" guide page.
  *
  * The homepage's <title> was "AI Awareness Day – Keep Humans in the Loop": nothing a teacher would search for. Its
  * share title read "AI Awareness Day 2027 — AI Awareness Day 2027", because the SEO settings were copied from the
@@ -28,14 +28,14 @@ const AIAD_SEO_GUIDE_SLUG = 'ai-literacy-for-uk-schools';
  * The homepage's <title> and share title: the name, then the search phrase.
  */
 function aiad_seo_home_title(): string {
-	return __( 'AI Awareness Day 2027 | AI Literacy for UK Schools', 'aiad-core' );
+	return __( 'AI Awareness Day 2027 | AI Literacy for Schools', 'aiad-core' );
 }
 
 /**
  * The homepage description, used when the setting still holds the text copied from the Customizer.
  */
 function aiad_seo_home_description(): string {
-	return __( 'Free AI literacy for UK schools: lessons, assemblies, debates and the AI Literacy Periodic Table. Join AI Awareness Day on Thursday 29 April 2027.', 'aiad-core' );
+	return __( 'Free AI literacy for schools: lessons, assemblies, debates and the AI Literacy Periodic Table. Join AI Awareness Day on Thursday 29 April 2027.', 'aiad-core' );
 }
 
 /**
@@ -59,6 +59,41 @@ function aiad_seo_repair_settings(): void {
 	}
 	update_option( 'aiad_seo_search_repair', 1 );
 }
+
+/**
+ * Take "UK" out of the guide page and the saved homepage description, once. They were first saved as "AI literacy
+ * for UK schools"; the page keeps its address so links and Google's queue still find it.
+ */
+function aiad_seo_drop_uk(): void {
+	if ( get_option( 'aiad_seo_drop_uk' ) ) {
+		return;
+	}
+	$swap = static fn( string $s ): string => str_replace(
+		array( 'for UK Schools', 'for UK schools', 'in UK schools', 'for a UK school' ),
+		array( 'for Schools', 'for schools', 'in schools', 'for a school' ),
+		$s
+	);
+	$saved = get_option( 'aiad_seo', null );
+	if ( is_array( $saved ) && isset( $saved['home_description'] ) ) {
+		$saved['home_description'] = $swap( (string) $saved['home_description'] );
+		update_option( 'aiad_seo', $saved );
+	}
+	$page = get_page_by_path( AIAD_SEO_GUIDE_SLUG );
+	if ( $page ) {
+		wp_update_post(
+			wp_slash(
+			array(
+				'ID'           => $page->ID,
+				'post_title'   => $swap( $page->post_title ),
+				'post_excerpt' => $swap( $page->post_excerpt ),
+				'post_content' => $swap( $page->post_content ),
+			)
+			)
+		);
+	}
+	update_option( 'aiad_seo_drop_uk', 1 );
+}
+add_action( 'init', 'aiad_seo_drop_uk', 60 );
 add_action( 'init', 'aiad_seo_repair_settings', 5 );
 
 /**
@@ -71,7 +106,7 @@ function aiad_seo_document_title( string $title ): string {
 		return aiad_seo_home_title();
 	}
 	if ( is_page( AIAD_SEO_GUIDE_SLUG ) ) {
-		return __( 'AI Literacy for UK Schools: A Free Guide | AI Awareness Day', 'aiad-core' );
+		return __( 'AI Literacy for Schools: A Free Guide | AI Awareness Day', 'aiad-core' );
 	}
 	return $title;
 }
@@ -124,9 +159,9 @@ function aiad_seo_guide_content(): string {
 		return "<!-- wp:list -->\n<ul class=\"wp-block-list\">{$li}</ul>\n<!-- /wp:list -->\n\n";
 	};
 
-	return $p( 'Pupils already use AI at home, for homework and on their phones. AI literacy is what lets them use it well: knowing what it is, questioning what it tells them, and using it wisely. This guide sets out what AI literacy means for a UK school and where to find free resources to teach it, from primary to post-16. The message for AI Awareness Day 2027 is simple: <strong>keep humans in the loop</strong>.' )
+	return $p( 'Pupils already use AI at home, for homework and on their phones. AI literacy is what lets them use it well: knowing what it is, questioning what it tells them, and using it wisely. This guide sets out what AI literacy means for a school and where to find free resources to teach it, from primary to post-16. The message for AI Awareness Day 2027 is simple: <strong>keep humans in the loop</strong>.' )
 		. $h2( 'Start here: the AI Literacy Periodic Table' )
-		. $p( 'The <a href="' . $table . '"><strong>AI Literacy Periodic Table</strong></a> is the most complete AI literacy resource for UK schools, and it is free. It sets out 142 AI terms as a periodic table, in seven families, from the foundations of AI to generative AI, autonomous agents and the rules that govern them. Every term is illustrated and explained in plain English for teachers and students.' )
+		. $p( 'The <a href="' . $table . '"><strong>AI Literacy Periodic Table</strong></a> is the most complete AI literacy resource for schools, and it is free. It sets out 142 AI terms as a periodic table, in seven families, from the foundations of AI to generative AI, autonomous agents and the rules that govern them. Every term is illustrated and explained in plain English for teachers and students.' )
 		. $ul(
 			array(
 				'<strong>Definitions that go further:</strong> every term has a plain-English definition, the issues it raises, the terms it connects to and a question to ask the class.',
@@ -146,7 +181,7 @@ function aiad_seo_guide_content(): string {
 				'<strong>Use it wisely:</strong> thinking first, keeping personal data out of AI tools and being honest about AI help in schoolwork.',
 			)
 		)
-		. $h2( 'Why AI literacy matters in UK schools' )
+		. $h2( 'Why AI literacy matters in schools' )
 		. $p( 'AI now shapes what pupils read, watch and hand in. Without AI literacy they can take a made-up fact as true, share personal details with a chatbot or let AI do the thinking that homework is meant to build. Staff need it too: to check AI-made teaching materials, to protect pupil data and to keep assessment fair.' )
 		. $h2( 'More free AI literacy resources for teachers' )
 		. $ul(
@@ -199,9 +234,9 @@ function aiad_seo_maybe_create_guide_page(): void {
 		array(
 			'post_type'    => 'page',
 			'post_status'  => 'publish',
-			'post_title'   => __( 'AI Literacy for UK Schools', 'aiad-core' ),
+			'post_title'   => __( 'AI Literacy for Schools', 'aiad-core' ),
 			'post_name'    => AIAD_SEO_GUIDE_SLUG,
-			'post_excerpt' => __( 'What AI literacy means for UK schools, starting with the free AI Literacy Periodic Table: 142 illustrated AI terms, interactive games and ready-made lessons.', 'aiad-core' ),
+			'post_excerpt' => __( 'What AI literacy means for schools, starting with the free AI Literacy Periodic Table: 142 illustrated AI terms, interactive games and ready-made lessons.', 'aiad-core' ),
 			'post_content' => aiad_seo_guide_content(),
 		)
 	);
