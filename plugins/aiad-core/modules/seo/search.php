@@ -247,6 +247,10 @@ function aiad_seo_guide_styles(): void {
 		. '.aiad-guide .entry-content .aiad-guide-soon__pillars p{margin:0 0 .5rem;font-size:.95rem;line-height:1.5}'
 		. '.aiad-guide .entry-content .aiad-guide-soon__pillars p:last-child{margin-bottom:0}'
 		. '.aiad-guide .entry-content .aiad-guide-soon__q{font-weight:700}'
+		. '.aiad-guide .aiad-guide-soon__field{margin:.25rem 0 .5rem}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__field p{margin:0 0 .5rem;font-size:.9rem;color:#5B5654}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__field ul{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .85rem;padding:0}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__field li{margin:0;padding:.2rem .55rem;border:1px solid #C9C4BA;border-radius:999px;font-size:.78rem;line-height:1.3;color:#5B5654;background:#FFFFFF}'
 		. '.aiad-guide .entry-content .aiad-guide-soon__group{margin:1.25rem 0 .75rem;font-size:1.2rem}'
 		. '.aiad-guide .entry-content .aiad-guide-soon__note{margin:-.25rem 0 1.25rem;padding:.75rem 1rem;border:2px dashed var(--a27-ink,#231F20);font-size:.95rem}'
 		. '.aiad-guide .aiad-guide-soon__promise{margin:0 0 1rem;padding:.25rem 0 .25rem 1rem;border-left:6px solid var(--a27-smart,#FF7038)}'
@@ -327,6 +331,24 @@ function aiad_seo_guide_close( string $content ): string {
 		array( '2027', 'The AI Pedagogy', __( 'the tool and the learner, together', 'aiad-core' ) ),
 	);
 	?>
+	<?php
+	// The wider field, for flavour: frameworks teachers have used to think about technology in learning, in date order.
+	// The four boxes below are the line this work followed, ending at The AI Pedagogy.
+	$field = array(
+		'ACOT 1985', 'LoTi 1995', 'Community of Inquiry 2000', 'Merrill 2002', 'TPACK 2006', 'RAT 2006', 'SAMR',
+		'Bloom’s Digital Taxonomy 2008', 'Triple E', 'ICAP 2014', 'DigCompEdu 2017', 'PICRAT 2020',
+		'AI Assessment Scale 2023', 'UNESCO AI competencies 2024',
+	);
+	?>
+	<div class="aiad-guide-soon__field">
+		<p><?php esc_html_e( 'Teachers have had many ways to think about technology in learning:', 'aiad-core' ); ?></p>
+		<ul>
+			<?php foreach ( $field as $f ) : ?>
+			<li><?php echo esc_html( $f ); ?></li>
+			<?php endforeach; ?>
+		</ul>
+		<p><?php esc_html_e( 'This is the line our work followed, and where it arrives:', 'aiad-core' ); ?></p>
+	</div>
 	<ol class="aiad-guide-soon__line" aria-label="<?php esc_attr_e( 'How the question changed', 'aiad-core' ); ?>">
 		<?php foreach ( $lineage as $i => $step ) : ?>
 		<li<?php echo 3 === $i ? ' class="is-next"' : ''; ?>><span><?php echo esc_html( $step[0] ); ?></span><b><?php echo esc_html( $step[1] ); ?></b><i><?php echo esc_html( $step[2] ); ?></i></li>
