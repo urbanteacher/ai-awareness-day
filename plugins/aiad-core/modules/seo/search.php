@@ -226,7 +226,18 @@ function aiad_seo_guide_styles(): void {
 		. '.aiad-guide .entry-content p,.aiad-guide .entry-content ul{margin:0 0 1rem}'
 		. '.aiad-guide .entry-content li{margin-bottom:.4rem}'
 		. '.aiad-guide .entry-content a{color:var(--a27-deep,#006A7D);text-decoration:underline;text-underline-offset:.15em;font-weight:600}'
-		. '.aiad-guide .entry-content a:hover,.aiad-guide .entry-content a:focus-visible{color:var(--a27-ink,#231F20)}';
+		. '.aiad-guide .entry-content a:hover,.aiad-guide .entry-content a:focus-visible{color:var(--a27-ink,#231F20)}'
+		// The closing band, as on the Periodic Table page (its stylesheet is not loaded here), full width.
+		. '.aiad-guide .page-default{padding-bottom:0;overflow-x:clip}'
+		. '.aiad-guide .entry-content .alpt-close{margin:3.5rem calc(50% - 50vw) 0;padding:3.5rem 16px 4.5rem;background:var(--a27-ink,#231F20);color:var(--a27-cream,#F6F4ED)}'
+		. '.aiad-guide .aiad-guide-close__inner{max-width:46rem;margin-inline:auto;display:flex;flex-direction:column}'
+		. '.aiad-guide .alpt-sticker{align-self:flex-start;margin:0 0 1rem;padding:.3rem .65rem;background:var(--a27-responsible,#4ADE80);color:var(--a27-ink,#231F20);font-size:.75rem;font-weight:700;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;transform:rotate(-2deg)}'
+		. '.aiad-guide .entry-content .alpt-close__title{margin:0;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--a27-cream,#F6F4ED)}'
+		. '.aiad-guide .alpt-close__text{max-width:44rem;margin:1rem 0 0;font-size:1.1rem;color:#D9D6CE}'
+		. '.aiad-guide .entry-content .alpt-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0 0}'
+		. '.aiad-guide .entry-content .alpt-btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:.55rem 1.1rem;border:2px solid var(--a27-cream,#F6F4ED);background:transparent;color:var(--a27-cream,#F6F4ED);font-size:.95rem;font-weight:700;line-height:1.2;text-decoration:none}'
+		. '.aiad-guide .entry-content .alpt-btn--ink{border-color:var(--a27-responsible,#4ADE80);background:var(--a27-responsible,#4ADE80);color:var(--a27-ink,#231F20)}'
+		. '.aiad-guide .entry-content .alpt-btn:hover,.aiad-guide .entry-content .alpt-btn:focus-visible{border-color:var(--a27-cream,#F6F4ED);background:var(--a27-cream,#F6F4ED);color:var(--a27-ink,#231F20)}';
 	wp_register_style( 'aiad-guide', false, array(), '1' );
 	wp_enqueue_style( 'aiad-guide' );
 	wp_add_inline_style( 'aiad-guide', $css );
@@ -246,3 +257,33 @@ function aiad_seo_guide_body_class( array $classes ): array {
 	return $classes;
 }
 add_filter( 'body_class', 'aiad_seo_guide_body_class' );
+
+/**
+ * The guide ends on the Periodic Table page's closing band, "Ready for AI Awareness Day?", in the same words and look.
+ * Added here rather than saved in the page, so it stays in step with the code.
+ *
+ * @param string $content The page's content.
+ */
+function aiad_seo_guide_close( string $content ): string {
+	if ( ! is_page( AIAD_SEO_GUIDE_SLUG ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$bench = home_url( '/timeline/student-parent-teacher-or-school-leader-audit-your-ai-usage-with-our-ai-risk-readiness-benchmark/' );
+	ob_start();
+	?>
+<section class="alpt-close aiad-guide-close" aria-labelledby="aiad-guide-close">
+	<div class="aiad-guide-close__inner">
+		<p class="alpt-sticker"><?php esc_html_e( 'Thursday 29 April 2027', 'aiad-core' ); ?></p>
+		<h2 id="aiad-guide-close" class="alpt-close__title"><?php esc_html_e( 'Ready for AI Awareness Day?', 'aiad-core' ); ?></h2>
+		<p class="alpt-close__text"><?php esc_html_e( 'On Thursday 29 April 2027, put the poster up, run the 50-minute lesson, and turn a Talk about it question into a debate for the National AI Conversation. Know the word, question it, and keep humans in the loop.', 'aiad-core' ); ?></p>
+		<p class="alpt-actions">
+			<a class="alpt-btn alpt-btn--ink" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Get involved', 'aiad-core' ); ?></a>
+			<a class="alpt-btn alpt-btn--ghost" href="<?php echo esc_url( home_url( '/national-conversation/' ) ); ?>"><?php esc_html_e( 'Join the National AI Conversation', 'aiad-core' ); ?></a>
+			<a class="alpt-btn alpt-btn--ghost" href="<?php echo esc_url( $bench ); ?>"><?php esc_html_e( 'Take the benchmark', 'aiad-core' ); ?></a>
+		</p>
+	</div>
+</section>
+	<?php
+	return $content . ob_get_clean();
+}
+add_filter( 'the_content', 'aiad_seo_guide_close', 20 );
