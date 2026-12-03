@@ -125,6 +125,18 @@ function aiad_seo_guide_content(): string {
 	};
 
 	return $p( 'Pupils already use AI at home, for homework and on their phones. AI literacy is what lets them use it well: knowing what it is, questioning what it tells them, and using it wisely. This guide sets out what AI literacy means for a UK school and where to find free resources to teach it, from primary to post-16. The message for AI Awareness Day 2027 is simple: <strong>keep humans in the loop</strong>.' )
+		. $h2( 'Start here: the AI Literacy Periodic Table' )
+		. $p( 'The <a href="' . $table . '"><strong>AI Literacy Periodic Table</strong></a> is the most complete AI literacy resource for UK schools, and it is free. It sets out 142 AI terms as a periodic table, in seven families, from the foundations of AI to generative AI, autonomous agents and the rules that govern them. Every term is illustrated and explained in plain English for teachers and students.' )
+		. $ul(
+			array(
+				'<strong>Definitions that go further:</strong> every term has a plain-English definition, the issues it raises, the terms it connects to and a question to ask the class.',
+				'<strong>Images and animation:</strong> illustrated cards for every term, and a timeline you can play to watch the words of AI arrive year by year.',
+				'<strong>Interactive games:</strong> daily puzzles that use the table as the board (Compoundle, Match it and Mystery word), with the same puzzles for everyone each day so a class can compare results.',
+				'<strong>The compound challenge:</strong> combine elements to discover 56 compounds, the AI systems people use every day, at levels from primary upwards, each with a question to debate.',
+				'<strong>Ready for the classroom:</strong> a word of the week to show the class, activities from 5 to 50 minutes, ready-made lessons, and cards and a poster to print for a display board.',
+			)
+		)
+		. $p( '<a href="' . $table . '">Open the AI Literacy Periodic Table</a>' )
 		. $h2( 'What is AI literacy?' )
 		. $p( 'AI literacy is more than knowing the words. It means understanding how AI tools work, what they get wrong, the questions they raise about fairness, privacy and truth, and when a human needs to stay in the loop. It comes down to three things:' )
 		. $ul(
@@ -136,10 +148,9 @@ function aiad_seo_guide_content(): string {
 		)
 		. $h2( 'Why AI literacy matters in UK schools' )
 		. $p( 'AI now shapes what pupils read, watch and hand in. Without AI literacy they can take a made-up fact as true, share personal details with a chatbot or let AI do the thinking that homework is meant to build. Staff need it too: to check AI-made teaching materials, to protect pupil data and to keep assessment fair.' )
-		. $h2( 'Free AI literacy resources for teachers' )
+		. $h2( 'More free AI literacy resources for teachers' )
 		. $ul(
 			array(
-				'<a href="' . $table . '">The AI Literacy Periodic Table</a>: 142 AI terms in plain English, with the issues each one raises, a question for class on every term, a printable poster and ready-made lessons.',
 				'<a href="' . $res . '">Lessons and assemblies</a>: lesson starters, activities and assembly materials for every key stage.',
 				'<a href="' . $conv . '">The National AI Conversation</a>: students question and debate AI, from five minutes in class to judged debates between schools, for primary, secondary and post-16.',
 				'<a href="' . $tools . '">AI tools for teachers</a>: tools for audio and video, content, images and design, and interactive demos.',
@@ -190,7 +201,7 @@ function aiad_seo_maybe_create_guide_page(): void {
 			'post_status'  => 'publish',
 			'post_title'   => __( 'AI Literacy for UK Schools', 'aiad-core' ),
 			'post_name'    => AIAD_SEO_GUIDE_SLUG,
-			'post_excerpt' => __( 'What AI literacy means for UK schools, and free lessons, guides and activities to teach it, from primary to post-16. Part of AI Awareness Day 2027.', 'aiad-core' ),
+			'post_excerpt' => __( 'What AI literacy means for UK schools, starting with the free AI Literacy Periodic Table: 142 illustrated AI terms, interactive games and ready-made lessons.', 'aiad-core' ),
 			'post_content' => aiad_seo_guide_content(),
 		)
 	);
