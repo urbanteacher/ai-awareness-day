@@ -19,23 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
             __( 'Asset Pack', 'ai-awareness-day' )           => function_exists( 'aiad_get_assets_pack_public_url' ) ? aiad_get_assets_pack_public_url() : aiad_site_value( 'asset_pack_url', '' ),
             __( 'Implementation Guide', 'ai-awareness-day' ) => aiad_site_value( 'implementation_guide_url', '' ),
         );
-        // The AI literacy guide (plugins/aiad-core/modules/seo/search.php creates it), shown once the page exists.
-        // It leads with the Periodic Table, which the main menu already links.
-        $guide_page = get_page_by_path( 'ai-literacy-for-uk-schools' );
-        if ( $guide_page && 'publish' === $guide_page->post_status ) {
-            $resource_links[ __( 'AI Literacy Guidelines & Framework', 'ai-awareness-day' ) ] = get_permalink( $guide_page );
-        }
-        // The topic guides (plugins/aiad-core/modules/seo/guides.php), each once its page exists.
-        foreach ( array(
-            'ai-curriculum-for-schools'      => __( 'AI Curriculum', 'ai-awareness-day' ),
-            'ai-training-for-teachers'       => __( 'AI Training for Teachers', 'ai-awareness-day' ),
-            'ai-training-for-school-leaders' => __( 'AI Training for SLT', 'ai-awareness-day' ),
-            'ai-for-parents'                 => __( 'AI for Parents', 'ai-awareness-day' ),
-        ) as $guide_slug => $guide_label ) {
-            $topic_page = get_page_by_path( $guide_slug );
-            if ( $topic_page && 'publish' === $topic_page->post_status ) {
-                $resource_links[ $guide_label ] = get_permalink( $topic_page );
-            }
+        // One link into the guides: the toolkit page (plugins/aiad-core/modules/seo/guides.php) leads to the AI literacy
+        // guide and the topic guides (curriculum, teachers, SLT, parents), so the footer stays short.
+        $toolkit_page = get_page_by_path( 'ai-toolkit-for-schools' );
+        if ( $toolkit_page && 'publish' === $toolkit_page->post_status ) {
+            $resource_links[ __( 'AI Awareness Day Toolkit for Schools', 'ai-awareness-day' ) ] = get_permalink( $toolkit_page );
         } ?>
         <nav class="footer-links" aria-label="<?php esc_attr_e( 'Downloads and resources', 'ai-awareness-day' ); ?>">
             <?php

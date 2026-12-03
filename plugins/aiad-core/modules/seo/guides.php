@@ -44,6 +44,21 @@ function aiad_seo_guide_blocks(): array {
  */
 function aiad_seo_topic_guides(): array {
 	return array(
+		'ai-toolkit-for-schools'         => array(
+			'title'    => __( 'AI Awareness Day Toolkit for Schools', 'aiad-core' ),
+			'search'   => __( 'Free AI Toolkit for Schools: Guides for Staff and Parents', 'aiad-core' ),
+			'desc'     => __( 'Free AI guides for schools in one place: AI literacy, the AI curriculum, training for teachers and SLT, and support for parents.', 'aiad-core' ),
+			'content'  => 'aiad_seo_guide_toolkit',
+			'audience' => 'Teachers',
+			'more'     => false, // The page is itself the list of guides.
+			'close'    => array(
+				'text'  => __( 'On Thursday 29 April 2027, every school is invited to commit to one AI literacy activity: a lesson, an assembly or a debate. Everything here is free.', 'aiad-core' ),
+				'links' => array(
+					array( '/ai-literacy-periodic-table/', __( 'The Periodic Table', 'aiad-core' ) ),
+					array( '/resources/', __( 'Lessons and assemblies', 'aiad-core' ) ),
+				),
+			),
+		),
 		'ai-curriculum-for-schools'      => array(
 			'title'    => __( 'AI Curriculum for Schools: A Guide for Teachers', 'aiad-core' ),
 			'search'   => __( 'AI Curriculum for Schools: Free Lessons and Resources', 'aiad-core' ),
@@ -283,6 +298,9 @@ add_action( 'wp_head', 'aiad_seo_topic_guide_schema', 30 );
  */
 function aiad_seo_more_guides(): string {
 	$topic = aiad_seo_current_topic_guide();
+	if ( $topic && array_key_exists( 'more', $topic ) && false === $topic['more'] ) {
+		return '';
+	}
 	if ( ! empty( $topic['more'] ) ) {
 		$items = '';
 		foreach ( $topic['more']['links'] as $link ) {
@@ -310,6 +328,33 @@ function aiad_seo_more_guides(): string {
 		return '';
 	}
 	return '<nav class="aiad-guide-more" aria-labelledby="aiad-guide-more"><h2 id="aiad-guide-more">' . esc_html__( 'More free guides', 'aiad-core' ) . '</h2><ul>' . $items . '</ul></nav>';
+}
+
+/**
+ * The toolkit: one page that leads to every guide, then the classroom resources.
+ */
+function aiad_seo_guide_toolkit(): string {
+	extract( aiad_seo_guide_blocks() ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract
+	$card  = static fn( string $path, string $who, string $title, string $text ): string => '<li class="aiad-toolkit-card"><a href="' . esc_url( home_url( $path ) ) . '"><span class="aiad-toolkit-card__who">' . esc_html( $who ) . '</span><span class="aiad-toolkit-card__title">' . esc_html( $title ) . '</span><span class="aiad-toolkit-card__text">' . esc_html( $text ) . '</span></a></li>';
+	$guides = '<ul class="aiad-toolkit-grid">'
+		. $card( '/' . AIAD_SEO_GUIDE_SLUG . '/', 'Start here', 'AI Literacy for Schools', 'What AI literacy is, why it matters, and how to start with the AI Literacy Periodic Table.' )
+		. $card( '/ai-curriculum-for-schools/', 'Teachers and curriculum leads', 'AI Curriculum for Schools', 'What fits each key stage, free lessons and assemblies, and the 2028 curriculum changes.' )
+		. $card( '/ai-training-for-teachers/', 'Teachers', 'Free AI Training and CPD', 'Free courses from BCS and the DfE, short CPD you can do today, and using AI safely.' )
+		. $card( '/ai-training-for-school-leaders/', 'Headteachers, SLT and governors', 'AI Training for School Leaders', 'Where to start, your responsibilities, AI policy and governance, and buying AI tools.' )
+		. $card( '/ai-for-parents/', 'Parents and carers', 'AI for Parents', 'How to support your child with AI at home, keep them safe, and what to do if something goes wrong.' )
+		. '</ul>';
+	return $p( 'Everything a school needs to get ready for AI Awareness Day on <strong>Thursday 29 April 2027</strong>, and to keep going afterwards. Pick the guide for you. Every resource is free.' )
+		. $h2( 'Guides' )
+		. "<!-- wp:html -->\n{$guides}\n<!-- /wp:html -->\n\n"
+		. $h2( 'For the classroom' )
+		. $ul(
+			array(
+				$a( '/ai-literacy-periodic-table/', 'The AI Literacy Periodic Table' ) . ': 142 AI terms in plain English, with games, a poster and lessons.',
+				$a( '/resources/', 'Lessons and assemblies' ) . ': starters, tutor-time activities and assemblies for every phase.',
+				$a( '/national-conversation/', 'The National AI Conversation' ) . ': debate AI, from five minutes in class to judged debates between schools.',
+				$a( '/timeline/student-parent-teacher-or-school-leader-audit-your-ai-usage-with-our-ai-risk-readiness-benchmark/', 'The AI Risk & Readiness Benchmark' ) . ': a free self-assessment for students, parents, teachers and leaders.',
+			)
+		);
 }
 
 /**
