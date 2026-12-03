@@ -227,6 +227,11 @@ function aiad_seo_guide_styles(): void {
 		. '.aiad-guide .entry-content li{margin-bottom:.4rem}'
 		. '.aiad-guide .entry-content a{color:var(--a27-deep,#006A7D);text-decoration:underline;text-underline-offset:.15em;font-weight:600}'
 		. '.aiad-guide .entry-content a:hover,.aiad-guide .entry-content a:focus-visible{color:var(--a27-ink,#231F20)}'
+		// Coming soon: The AI Pedagogy.
+		. '.aiad-guide .aiad-guide-soon{display:flex;flex-direction:column;margin:2.5rem 8px 2.5rem 0;padding:clamp(1.25rem,3vw,1.75rem);border:2px solid var(--a27-ink,#231F20);background:#FFFFFF;box-shadow:8px 8px 0 var(--a27-smart,#FF7038)}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__sticker{margin:0 0 .85rem;background:var(--a27-smart,#FF7038);color:var(--a27-ink,#231F20)}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__title{margin:0 0 .5rem}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__text:last-child{margin-bottom:0}'
 		// The closing band, as on the Periodic Table page (its stylesheet is not loaded here), full width.
 		. '.aiad-guide .page-default{padding-bottom:0;overflow-x:clip}'
 		. '.aiad-guide .entry-content .alpt-close{margin:3.5rem calc(50% - 50vw) 0;padding:3.5rem 16px 4.5rem;background:var(--a27-ink,#231F20);color:var(--a27-cream,#F6F4ED)}'
@@ -284,6 +289,24 @@ function aiad_seo_guide_close( string $content ): string {
 	</div>
 </section>
 	<?php
-	return $content . ob_get_clean();
+	$close = ob_get_clean();
+
+	// Coming soon: The AI Pedagogy, before "Take part in AI Awareness Day 2027" (else just before the band).
+	ob_start();
+	?>
+<aside class="aiad-guide-soon" aria-labelledby="aiad-guide-soon">
+	<p class="alpt-sticker aiad-guide-soon__sticker"><?php esc_html_e( 'Coming soon · 2027', 'aiad-core' ); ?></p>
+	<h2 id="aiad-guide-soon" class="aiad-guide-soon__title"><?php esc_html_e( 'The AI Pedagogy', 'aiad-core' ); ?></h2>
+	<p class="aiad-guide-soon__text"><?php esc_html_e( 'Our framework and guide to AI pedagogy for schools: how to teach about AI, and how to teach well when AI is in the room. It builds on the AI literacy in this guide and arrives in 2027.', 'aiad-core' ); ?></p>
+	<p class="aiad-guide-soon__text"><a href="<?php echo esc_url( 'https://aiawarenessday.beehiiv.com/' ); ?>"><?php esc_html_e( 'Get the newsletter to hear when it launches', 'aiad-core' ); ?></a></p>
+</aside>
+	<?php
+	$soon = ob_get_clean();
+	if ( preg_match( '#<h2\b[^>]*>\s*Take part in AI Awareness Day#u', $content, $m, PREG_OFFSET_CAPTURE ) ) {
+		$content = substr_replace( $content, $soon, $m[0][1], 0 );
+	} else {
+		$content .= $soon;
+	}
+	return $content . $close;
 }
 add_filter( 'the_content', 'aiad_seo_guide_close', 20 );
