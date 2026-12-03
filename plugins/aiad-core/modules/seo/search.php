@@ -405,6 +405,7 @@ function aiad_seo_guide_styles(): void {
 		. '.aiad-guide .entry-content{font-size:1.0625rem;line-height:1.65}'
 		. '.aiad-guide .entry-content h2{margin:2.25rem 0 .75rem}'
 		. '.aiad-guide .entry-content p,.aiad-guide .entry-content ul{margin:0 0 1rem}'
+		. '.aiad-guide .entry-content ul{padding-left:1.25rem}'
 		. '.aiad-guide .entry-content li{margin-bottom:.4rem}'
 		. '.aiad-guide .entry-content a{color:var(--a27-deep,#006A7D);text-decoration:underline;text-underline-offset:.15em;font-weight:600}'
 		. '.aiad-guide .entry-content a:hover,.aiad-guide .entry-content a:focus-visible{color:var(--a27-ink,#231F20)}'
@@ -443,18 +444,19 @@ function aiad_seo_guide_styles(): void {
 		// More free guides: links to the other guides, above the band.
 		. '.aiad-guide .aiad-guide-more{margin:3rem 0 0;padding:1.25rem 1.5rem;border:2px solid var(--a27-ink,#231F20);background:var(--a27-cream,#F6F4ED)}'
 		. '.aiad-guide .entry-content .aiad-guide-more h2{margin:0 0 .75rem;font-size:1.25rem}'
-		. '.aiad-guide .entry-content .aiad-guide-more ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.4rem 1.5rem;margin:0;padding-left:1.1rem}'
+		. '.aiad-guide .entry-content .aiad-guide-more ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.4rem 1.5rem;margin:0;padding-left:1.1rem}'
 		// The closing band, as on the Periodic Table page (its stylesheet is not loaded here), full width.
 		. '.aiad-guide .page-default{padding-bottom:0;overflow-x:clip}'
 		. '.aiad-guide .entry-content .alpt-close{margin:3.5rem calc(50% - 50vw) 0;padding:3.5rem 16px 4.5rem;background:var(--a27-ink,#231F20);color:var(--a27-cream,#F6F4ED)}'
 		. '.aiad-guide .aiad-guide-close__inner{max-width:46rem;margin-inline:auto;display:flex;flex-direction:column}'
-		. '.aiad-guide .alpt-sticker{align-self:flex-start;margin:0 0 1rem;padding:.3rem .65rem;background:var(--a27-responsible,#4ADE80);color:var(--a27-ink,#231F20);font-size:.75rem;font-weight:700;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;transform:rotate(-2deg)}'
+		. '.aiad-guide .alpt-sticker{align-self:flex-start;margin:0 0 1rem;padding:.3rem .65rem;background:var(--a27-responsible,#63DF93);color:var(--a27-ink,#231F20);font-size:.75rem;font-weight:700;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;transform:rotate(-2deg)}'
 		. '.aiad-guide .entry-content .alpt-close__title{margin:0;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--a27-cream,#F6F4ED)}'
 		. '.aiad-guide .alpt-close__text{max-width:44rem;margin:1rem 0 0;font-size:1.1rem;color:#D9D6CE}'
 		. '.aiad-guide .entry-content .alpt-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0 0}'
 		. '.aiad-guide .entry-content .alpt-btn{display:inline-flex;align-items:center;min-height:2.75rem;padding:.55rem 1.1rem;border:2px solid var(--a27-cream,#F6F4ED);background:transparent;color:var(--a27-cream,#F6F4ED);font-size:.95rem;font-weight:700;line-height:1.2;text-decoration:none}'
-		. '.aiad-guide .entry-content .alpt-btn--ink{border-color:var(--a27-responsible,#4ADE80);background:var(--a27-responsible,#4ADE80);color:var(--a27-ink,#231F20)}'
-		. '.aiad-guide .entry-content .alpt-btn:hover,.aiad-guide .entry-content .alpt-btn:focus-visible{border-color:var(--a27-cream,#F6F4ED);background:var(--a27-cream,#F6F4ED);color:var(--a27-ink,#231F20)}';
+		. '.aiad-guide .entry-content .alpt-btn--ink{border-color:var(--a27-responsible,#63DF93);background:var(--a27-responsible,#63DF93);color:var(--a27-ink,#231F20)}'
+		. '.aiad-guide .entry-content .alpt-btn:hover,.aiad-guide .entry-content .alpt-btn:focus-visible{border-color:var(--a27-cream,#F6F4ED);background:var(--a27-cream,#F6F4ED);color:var(--a27-ink,#231F20)}'
+		. '.aiad-guide .entry-content .alpt-btn:focus-visible{outline:3px solid var(--a27-responsible,#63DF93);outline-offset:3px}';
 	wp_register_style( 'aiad-guide', false, array(), '1' );
 	wp_enqueue_style( 'aiad-guide' );
 	wp_add_inline_style( 'aiad-guide', $css );
@@ -491,7 +493,7 @@ function aiad_seo_guide_close( string $content ): string {
 	?>
 <section class="alpt-close aiad-guide-close" aria-labelledby="aiad-guide-close">
 	<div class="aiad-guide-close__inner">
-		<p class="alpt-sticker"><?php esc_html_e( 'Thursday 29 April 2027', 'aiad-core' ); ?></p>
+		<p class="alpt-sticker" aria-hidden="true"><?php esc_html_e( 'Thursday 29 April 2027', 'aiad-core' ); ?></p>
 		<h2 id="aiad-guide-close" class="alpt-close__title"><?php esc_html_e( 'Ready for AI Awareness Day?', 'aiad-core' ); ?></h2>
 		<?php if ( ! empty( $topic['close'] ) ) : // A guide with its own message, such as the one for parents. ?>
 		<p class="alpt-close__text"><?php echo esc_html( $topic['close']['text'] ); ?></p>

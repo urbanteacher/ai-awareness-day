@@ -38,7 +38,13 @@ if ( ! defined( 'ABSPATH' ) ) {
             }
         } ?>
         <nav class="footer-links" aria-label="<?php esc_attr_e( 'Downloads and resources', 'ai-awareness-day' ); ?>">
-            <?php foreach ( array_filter( $resource_links ) as $label => $url ) : ?>
-                    <a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $label ); ?></a>
+            <?php
+            // Pages on this site open in the same tab; downloads and other sites (the newsletter) in a new one.
+            $site_host   = wp_parse_url( home_url(), PHP_URL_HOST );
+            $current_url = untrailingslashit( home_url( add_query_arg( array() ) ) );
+            foreach ( array_filter( $resource_links ) as $label => $url ) :
+                $is_page = wp_parse_url( $url, PHP_URL_HOST ) === $site_host && ! preg_match( '/\.(pdf|zip|docx?|pptx?)$/i', (string) wp_parse_url( $url, PHP_URL_PATH ) );
+                ?>
+                    <a href="<?php echo esc_url( $url ); ?>"<?php echo $is_page ? '' : ' target="_blank" rel="noopener noreferrer"'; ?><?php echo $is_page && untrailingslashit( $url ) === $current_url ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a>
             <?php endforeach; ?>
         </nav>
