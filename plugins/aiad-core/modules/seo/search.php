@@ -240,6 +240,9 @@ function aiad_seo_guide_styles(): void {
 		. '.aiad-guide .aiad-guide-soon__line span{display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em}'
 		. '.aiad-guide .aiad-guide-soon__line b{display:block;margin:.15rem 0}'
 		. '.aiad-guide .aiad-guide-soon__line i{display:block;font-style:normal}'
+		. '.aiad-guide .aiad-guide-soon__line em{display:block;margin-top:.4rem;font-size:.72rem;font-style:normal;font-weight:700;letter-spacing:.02em}'
+		. '.aiad-guide .aiad-guide-soon__line li.is-own{border-style:dashed}'
+		. '.aiad-guide .aiad-guide-soon__line li.is-published{background:#FFFFFF}'
 		. '.aiad-guide .entry-content .aiad-guide-soon__pillars{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 1.25rem;padding:0}'
 		. '.aiad-guide .aiad-guide-soon__pillars li{margin:0;padding:1rem;border-top:6px solid var(--a27-smart,#FF7038);background:var(--a27-cream,#F6F4ED)}'
 		. '.aiad-guide .entry-content .aiad-guide-soon__pillars h4{margin:0 0 .35rem;font-size:1.15rem}'
@@ -325,10 +328,10 @@ function aiad_seo_guide_close( string $content ): string {
 	<?php
 	// Twenty years of asking how technology belongs in a lesson, from tools to purpose: where The AI Pedagogy comes from.
 	$lineage = array(
-		array( '2006–10', 'TPACK & SAMR', __( 'the teacher and the task', 'aiad-core' ) ),
-		array( '2008–18', 'The Tech Balance', __( 'the lesson', 'aiad-core' ) ),
-		array( '2018–26', 'Solve, Skill, Show', __( 'the learner and community', 'aiad-core' ) ),
-		array( '2027', 'The AI Pedagogy', __( 'the tool and the learner, together', 'aiad-core' ) ),
+		array( '2006–10', 'TPACK & SAMR', __( 'the teacher and the task', 'aiad-core' ), __( 'Published: Mishra & Koehler; Puentedura', 'aiad-core' ), false ),
+		array( '2008–18', 'The Tech Balance', __( 'the lesson', 'aiad-core' ), __( 'Mark Martin’s own model', 'aiad-core' ), true ),
+		array( '2018–26', 'Solve, Skill, Show', __( 'the learner and community', 'aiad-core' ), __( 'Mark Martin’s own model', 'aiad-core' ), true ),
+		array( '2027', 'The AI Pedagogy', __( 'the tool and the learner, together', 'aiad-core' ), __( 'Mark Martin’s own model', 'aiad-core' ), true ),
 	);
 	?>
 	<?php
@@ -341,17 +344,17 @@ function aiad_seo_guide_close( string $content ): string {
 	);
 	?>
 	<div class="aiad-guide-soon__field">
-		<p><?php esc_html_e( 'Teachers have had many ways to think about technology in learning:', 'aiad-core' ); ?></p>
+		<p><?php esc_html_e( 'Published frameworks teachers have used to think about technology in learning:', 'aiad-core' ); ?></p>
 		<ul>
 			<?php foreach ( $field as $f ) : ?>
 			<li><?php echo esc_html( $f ); ?></li>
 			<?php endforeach; ?>
 		</ul>
-		<p><?php esc_html_e( 'This is the line our work followed, and where it arrives:', 'aiad-core' ); ?></p>
+		<p><?php esc_html_e( 'The line below starts from two of them. The Tech Balance, Solve, Skill, Show and The AI Pedagogy are Mark Martin’s own models, developed over twenty years of teaching computing. They are not national or official frameworks.', 'aiad-core' ); ?></p>
 	</div>
 	<ol class="aiad-guide-soon__line" aria-label="<?php esc_attr_e( 'How the question changed', 'aiad-core' ); ?>">
 		<?php foreach ( $lineage as $i => $step ) : ?>
-		<li<?php echo 3 === $i ? ' class="is-next"' : ''; ?>><span><?php echo esc_html( $step[0] ); ?></span><b><?php echo esc_html( $step[1] ); ?></b><i><?php echo esc_html( $step[2] ); ?></i></li>
+		<li class="<?php echo esc_attr( trim( ( $step[4] ? 'is-own' : 'is-published' ) . ( 3 === $i ? ' is-next' : '' ) ) ); ?>"><span><?php echo esc_html( $step[0] ); ?></span><b><?php echo esc_html( $step[1] ); ?></b><i><?php echo esc_html( $step[2] ); ?></i><em><?php echo esc_html( $step[3] ); ?></em></li>
 		<?php endforeach; ?>
 	</ol>
 	<?php
