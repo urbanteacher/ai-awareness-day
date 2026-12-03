@@ -329,9 +329,9 @@ function aiad_seo_guide_close( string $content ): string {
 	// Twenty years of asking how technology belongs in a lesson, from tools to purpose: where The AI Pedagogy comes from.
 	$lineage = array(
 		array( '2006–10', 'TPACK & SAMR', __( 'the teacher and the task', 'aiad-core' ), __( 'Published: Mishra & Koehler; Puentedura', 'aiad-core' ), false ),
-		array( '2008–18', 'The Tech Balance', __( 'the lesson', 'aiad-core' ), __( 'Mark Martin’s own model', 'aiad-core' ), true ),
-		array( '2018–26', 'Solve, Skill, Show', __( 'the learner and community', 'aiad-core' ), __( 'Mark Martin’s own model', 'aiad-core' ), true ),
-		array( '2027', 'The AI Pedagogy', __( 'the tool and the learner, together', 'aiad-core' ), __( 'Mark Martin’s own model', 'aiad-core' ), true ),
+		array( '2008–18', 'The Tech Balance', __( 'the lesson', 'aiad-core' ), '', true ),
+		array( '2018–26', 'Solve, Skill, Show', __( 'the learner and community', 'aiad-core' ), '', true ),
+		array( '2027', 'The AI Pedagogy', __( 'the tool and the learner, together', 'aiad-core' ), '', true ),
 	);
 	?>
 	<?php
@@ -350,11 +350,11 @@ function aiad_seo_guide_close( string $content ): string {
 			<li><?php echo esc_html( $f ); ?></li>
 			<?php endforeach; ?>
 		</ul>
-		<p><?php esc_html_e( 'The line below starts from two of them. The Tech Balance, Solve, Skill, Show and The AI Pedagogy are Mark Martin’s own models, developed over twenty years of teaching computing. They are not national or official frameworks.', 'aiad-core' ); ?></p>
+		<p><?php esc_html_e( 'The line below starts from two of them. The Tech Balance, Solve, Skill, Show and The AI Pedagogy are classroom models developed over twenty years of teaching computing. They are not national or official frameworks.', 'aiad-core' ); ?></p>
 	</div>
 	<ol class="aiad-guide-soon__line" aria-label="<?php esc_attr_e( 'How the question changed', 'aiad-core' ); ?>">
 		<?php foreach ( $lineage as $i => $step ) : ?>
-		<li class="<?php echo esc_attr( trim( ( $step[4] ? 'is-own' : 'is-published' ) . ( 3 === $i ? ' is-next' : '' ) ) ); ?>"><span><?php echo esc_html( $step[0] ); ?></span><b><?php echo esc_html( $step[1] ); ?></b><i><?php echo esc_html( $step[2] ); ?></i><em><?php echo esc_html( $step[3] ); ?></em></li>
+		<li class="<?php echo esc_attr( trim( ( $step[4] ? 'is-own' : 'is-published' ) . ( 3 === $i ? ' is-next' : '' ) ) ); ?>"><span><?php echo esc_html( $step[0] ); ?></span><b><?php echo esc_html( $step[1] ); ?></b><i><?php echo esc_html( $step[2] ); ?></i><?php if ( '' !== $step[3] ) : ?><em><?php echo esc_html( $step[3] ); ?></em><?php endif; ?></li>
 		<?php endforeach; ?>
 	</ol>
 	<?php
