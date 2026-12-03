@@ -40,7 +40,7 @@ add_action(
 add_filter(
 	'pre_get_document_title',
 	static function ( string $title ): string {
-		return ( function_exists( 'aiad_is_literacy_table_page' ) && aiad_is_literacy_table_page() ) ? __( 'The AI Literacy Periodic Table for teachers and students | AI Awareness Day', 'ai-awareness-day' ) : $title;
+		return ( function_exists( 'aiad_is_literacy_table_page' ) && aiad_is_literacy_table_page() ) ? __( '142 AI Buzzwords Explained: The AI Literacy Periodic Table', 'ai-awareness-day' ) : $title;
 	},
 	20
 );

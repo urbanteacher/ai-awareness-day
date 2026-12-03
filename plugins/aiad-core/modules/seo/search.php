@@ -120,6 +120,12 @@ add_filter( 'pre_get_document_title', 'aiad_seo_document_title', 15 );
  */
 function aiad_seo_search_copy(): array {
 	return array(
+		// 8 impressions in three months: nobody searches "AI literacy periodic table", but "ai buzzwords" brings
+		// 1,600 impressions to the 15-buzzword post. The table is 142 buzzwords, so its search copy says so.
+		'/ai-literacy-periodic-table/' => array(
+			__( '142 AI Buzzwords Explained: The AI Literacy Periodic Table', 'aiad-core' ),
+			__( 'Every AI buzzword in plain English: 142 illustrated terms from chatbots to agentic AI, with class questions, games and lessons. Free for schools.', 'aiad-core' ),
+		),
 		// 11,000 impressions at position 4.4, 0.4% clicked: searches for "who's behind the screen".
 		'/resources/whos-really-behind-the-screen/' => array(
 			__( 'Who’s Behind the Screen? A 5-Minute Deepfake Lesson | AI Awareness Day', 'aiad-core' ),
@@ -188,6 +194,69 @@ function aiad_seo_search_copy_og( array $data ): array {
 	return $data;
 }
 add_filter( 'aiad_og_data', 'aiad_seo_search_copy_og' );
+
+/**
+ * Tell search engines the Periodic Table is a glossary: one DefinedTermSet of all 142 terms, each pointing at its
+ * definition in the page's glossary (#alpt-…).
+ */
+function aiad_seo_literacy_table_schema(): void {
+	if ( ! function_exists( 'aiad_is_literacy_table_page' ) || ! aiad_is_literacy_table_page() || ! function_exists( 'aiad_literacy_elements' ) ) {
+		return;
+	}
+	$url   = function_exists( 'aiad_literacy_table_url' ) ? aiad_literacy_table_url() : home_url( '/ai-literacy-periodic-table/' );
+	$set   = $url . '#glossary';
+	$terms = array();
+	foreach ( aiad_literacy_elements() as $el ) {
+		$terms[] = array(
+			'@type'            => 'DefinedTerm',
+			'@id'              => $url . '#' . $el['id'],
+			'name'             => $el['name'],
+			'termCode'         => $el['sym'],
+			'description'      => wp_strip_all_tags( (string) $el['def'] ),
+			'url'              => $url . '#' . $el['id'],
+			'inDefinedTermSet' => array( '@id' => $set ),
+		);
+	}
+	$schema = array(
+		'@context'       => 'https://schema.org',
+		'@type'          => 'DefinedTermSet',
+		'@id'            => $set,
+		'name'           => __( 'The AI Literacy Periodic Table: 142 AI buzzwords explained', 'aiad-core' ),
+		'description'    => __( 'Every AI buzzword in plain English, from chatbots to agentic AI, for teachers and students.', 'aiad-core' ),
+		'url'            => $url,
+		'inLanguage'     => 'en-GB',
+		'isAccessibleForFree' => true,
+		'educationalUse' => __( 'AI literacy', 'aiad-core' ),
+		'audience'       => array( '@type' => 'EducationalAudience', 'educationalRole' => 'teacher' ),
+		'publisher'      => array( '@type' => 'Organization', 'name' => 'AI Awareness Day', 'url' => home_url( '/' ) ),
+		'hasDefinedTerm' => $terms,
+	);
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+}
+add_action( 'wp_head', 'aiad_seo_literacy_table_schema', 30 );
+
+/**
+ * The 15 AI Buzzwords post is the site's second-best page on Google for "ai buzzwords". Point its readers, and the
+ * search weight it carries, at the full table of 142, before the 15-card glossary.
+ *
+ * @param string $content Post content.
+ */
+function aiad_seo_buzzwords_table_card( string $content ): string {
+	if ( ! is_singular( 'timeline' ) || ! in_the_loop() || ! is_main_query() || '15-ai-buzzwords-teachers-2026' !== get_post_field( 'post_name', get_the_ID() ) ) {
+		return $content;
+	}
+	if ( ! function_exists( 'aiad_literacy_table_url' ) || str_contains( $content, 'aiad-bz-table-card' ) ) {
+		return $content;
+	}
+	$card = '<aside class="aiad-bz-table-card" style="margin:1.5rem 0;padding:1.1rem 1.25rem;border:2px solid #231F20;background:#F6F4ED;box-shadow:6px 6px 0 #FF7038">'
+		. '<p style="margin:0 0 .35rem;font-weight:700;font-size:1.1rem">' . esc_html__( 'Want all of them? Here are 142 AI buzzwords, explained.', 'aiad-core' ) . '</p>'
+		. '<p style="margin:0 0 .75rem">' . esc_html__( 'The AI Literacy Periodic Table sets out every AI buzzword teachers hear, from chatbots to agentic AI: 142 illustrated terms in plain English, with a question for class on each, games and ready-made lessons. Free.', 'aiad-core' ) . '</p>'
+		. '<p style="margin:0"><a href="' . esc_url( aiad_literacy_table_url() ) . '" style="display:inline-block;padding:.55rem 1rem;background:#231F20;color:#fff;font-weight:700;text-decoration:none">' . esc_html__( 'See all 142 AI buzzwords →', 'aiad-core' ) . '</a></p>'
+		. '</aside>';
+	$at = strpos( $content, '<div class="wp-block-aiad-buzzwords' );
+	return false === $at ? $card . $content : substr_replace( $content, $card, $at, 0 );
+}
+add_filter( 'the_content', 'aiad_seo_buzzwords_table_card', 20 );
 
 /**
  * A page whose own title already ends with the site name ("National Survey 2026 — AI Awareness Day") would
