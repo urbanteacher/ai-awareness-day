@@ -1,0 +1,237 @@
+<?php
+/**
+ * Search rankings: page titles and descriptions that say what the site is about, and the
+ * "AI literacy for UK schools" guide page.
+ *
+ * The homepage's <title> was "AI Awareness Day – Keep Humans in the Loop": nothing a teacher would search for. Its
+ * share title read "AI Awareness Day 2027 — AI Awareness Day 2027", because the SEO settings were copied from the
+ * Customizer's hero, whose "date" field holds the title. Pages fell back to the tagline as their description.
+ *
+ * @package AIAD_Core
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * The day itself, as the share title and share message show it.
+ */
+const AIAD_SEO_EVENT_DATE = 'Thursday 29 April 2027';
+
+/**
+ * The guide page's slug.
+ */
+const AIAD_SEO_GUIDE_SLUG = 'ai-literacy-for-uk-schools';
+
+/**
+ * The homepage's <title> and share title: the name, then the search phrase.
+ */
+function aiad_seo_home_title(): string {
+	return __( 'AI Awareness Day 2027 | AI Literacy for UK Schools', 'aiad-core' );
+}
+
+/**
+ * The homepage description, used when the setting still holds the text copied from the Customizer.
+ */
+function aiad_seo_home_description(): string {
+	return __( 'Free AI literacy for UK schools: lessons, assemblies, debates and the AI Literacy Periodic Table. Join AI Awareness Day on Thursday 29 April 2027.', 'aiad-core' );
+}
+
+/**
+ * Repair the two SEO settings the Customizer copy got wrong, once. A value someone has typed in since is kept.
+ */
+function aiad_seo_repair_settings(): void {
+	if ( get_option( 'aiad_seo_search_repair' ) ) {
+		return;
+	}
+	$saved = get_option( 'aiad_seo', null );
+	if ( is_array( $saved ) ) {
+		$date = trim( (string) ( $saved['event_date'] ?? '' ) );
+		if ( '' === $date || false !== stripos( $date, 'AI Awareness Day' ) ) {
+			$saved['event_date'] = AIAD_SEO_EVENT_DATE;
+		}
+		$desc = trim( (string) ( $saved['home_description'] ?? '' ) );
+		if ( '' === $desc || str_starts_with( $desc, 'National AI Awareness Day is a nationwide campaign' ) ) {
+			$saved['home_description'] = aiad_seo_home_description();
+		}
+		update_option( 'aiad_seo', $saved );
+	}
+	update_option( 'aiad_seo_search_repair', 1 );
+}
+add_action( 'init', 'aiad_seo_repair_settings', 5 );
+
+/**
+ * The browser tab and search result title for the homepage and the guide.
+ *
+ * @param string $title Title so far (empty unless another filter set one).
+ */
+function aiad_seo_document_title( string $title ): string {
+	if ( is_front_page() ) {
+		return aiad_seo_home_title();
+	}
+	if ( is_page( AIAD_SEO_GUIDE_SLUG ) ) {
+		return __( 'AI Literacy for UK Schools: A Free Guide | AI Awareness Day', 'aiad-core' );
+	}
+	return $title;
+}
+add_filter( 'pre_get_document_title', 'aiad_seo_document_title', 15 );
+
+/**
+ * A page whose own title already ends with the site name ("National Survey 2026 — AI Awareness Day") would
+ * otherwise get it twice.
+ *
+ * @param array<string, string> $parts Title parts.
+ * @return array<string, string>
+ */
+function aiad_seo_title_without_repeated_name( array $parts ): array {
+	if ( isset( $parts['title'], $parts['site'] ) && '' !== $parts['site'] ) {
+		$parts['title'] = (string) preg_replace( '/\s*[—–|-]\s*' . preg_quote( $parts['site'], '/' ) . '\s*$/u', '', $parts['title'] );
+	}
+	return $parts;
+}
+add_filter( 'document_title_parts', 'aiad_seo_title_without_repeated_name' );
+
+/**
+ * The guide's text, in blocks. Every claim is about what this site offers; the AI Awareness Day 2027 message is "Keep Humans in the Loop".
+ */
+function aiad_seo_guide_content(): string {
+	$home  = esc_url( home_url( '/' ) );
+	$table = esc_url( home_url( '/ai-literacy-periodic-table/' ) );
+	$conv  = esc_url( home_url( '/national-conversation/' ) );
+	$res   = esc_url( home_url( '/resources/' ) );
+	$tools = esc_url( home_url( '/ai-tools/' ) );
+	$check = esc_url( home_url( '/how-to-check-ai-answers/' ) );
+	$think = esc_url( home_url( '/think-first-prompt-second/' ) );
+	$spriv = esc_url( home_url( '/student-ai-privacy-guide/' ) );
+	$tpriv = esc_url( home_url( '/teacher-ai-privacy-guide/' ) );
+	$verif = esc_url( home_url( '/teacher-ai-verification-framework/' ) );
+	$assess = esc_url( home_url( '/teacher-ai-assessment-guide/' ) );
+	$policy = esc_url( home_url( '/ai-policy-generator/' ) );
+	$gov   = esc_url( home_url( '/school-ai-governance/' ) );
+	$dfe   = esc_url( home_url( '/dfe-ai-compliance-checklist/' ) );
+	$talk  = esc_url( home_url( '/talking-to-children-about-ai/' ) );
+	$psafe = esc_url( home_url( '/parent-ai-safety/' ) );
+	$deep  = esc_url( home_url( '/parent-deepfake-awareness/' ) );
+
+	$p  = static fn( string $html ): string => "<!-- wp:paragraph -->\n<p>{$html}</p>\n<!-- /wp:paragraph -->\n\n";
+	$h2 = static fn( string $text ): string => "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">{$text}</h2>\n<!-- /wp:heading -->\n\n";
+	$ul = static function ( array $items ): string {
+		$li = '';
+		foreach ( $items as $item ) {
+			$li .= "<!-- wp:list-item -->\n<li>{$item}</li>\n<!-- /wp:list-item -->\n";
+		}
+		return "<!-- wp:list -->\n<ul class=\"wp-block-list\">{$li}</ul>\n<!-- /wp:list -->\n\n";
+	};
+
+	return $p( 'Pupils already use AI at home, for homework and on their phones. AI literacy is what lets them use it well: knowing what it is, questioning what it tells them, and using it wisely. This guide sets out what AI literacy means for a UK school and where to find free resources to teach it, from primary to post-16. The message for AI Awareness Day 2027 is simple: <strong>keep humans in the loop</strong>.' )
+		. $h2( 'What is AI literacy?' )
+		. $p( 'AI literacy is more than knowing the words. It means understanding how AI tools work, what they get wrong, the questions they raise about fairness, privacy and truth, and when a human needs to stay in the loop. It comes down to three things:' )
+		. $ul(
+			array(
+				'<strong>Know it:</strong> what AI is, how it learns from data and why it can sound sure and still be wrong.',
+				'<strong>Question it:</strong> checking answers, spotting deepfakes and noticing bias.',
+				'<strong>Use it wisely:</strong> thinking first, keeping personal data out of AI tools and being honest about AI help in schoolwork.',
+			)
+		)
+		. $h2( 'Why AI literacy matters in UK schools' )
+		. $p( 'AI now shapes what pupils read, watch and hand in. Without AI literacy they can take a made-up fact as true, share personal details with a chatbot or let AI do the thinking that homework is meant to build. Staff need it too: to check AI-made teaching materials, to protect pupil data and to keep assessment fair.' )
+		. $h2( 'Free AI literacy resources for teachers' )
+		. $ul(
+			array(
+				'<a href="' . $table . '">The AI Literacy Periodic Table</a>: 142 AI terms in plain English, with the issues each one raises, a question for class on every term, a printable poster and ready-made lessons.',
+				'<a href="' . $res . '">Lessons and assemblies</a>: lesson starters, activities and assembly materials for every key stage.',
+				'<a href="' . $conv . '">The National AI Conversation</a>: students question and debate AI, from five minutes in class to judged debates between schools, for primary, secondary and post-16.',
+				'<a href="' . $tools . '">AI tools for teachers</a>: tools for audio and video, content, images and design, and interactive demos.',
+			)
+		)
+		. $h2( 'Guides for students' )
+		. $ul(
+			array(
+				'<a href="' . $check . '">How to check AI answers</a>: spot when AI is wrong.',
+				'<a href="' . $think . '">Think First, Prompt Second</a>: use AI without losing independent learning.',
+				'<a href="' . $spriv . '">Student AI privacy guide</a>: what never to share with an AI tool.',
+			)
+		)
+		. $h2( 'Guides for teachers and school leaders' )
+		. $ul(
+			array(
+				'<a href="' . $verif . '">Teacher AI verification framework</a> and <a href="' . $tpriv . '">teacher AI privacy guide</a>.',
+				'<a href="' . $assess . '">AI and assessment</a>: assessment integrity and JCQ expectations.',
+				'<a href="' . $policy . '">School AI policy</a>, <a href="' . $gov . '">AI governance</a> and the <a href="' . $dfe . '">DfE AI compliance checklist</a>.',
+			)
+		)
+		. $h2( 'Guides for parents' )
+		. $ul(
+			array(
+				'<a href="' . $talk . '">Talking to children about AI</a>.',
+				'<a href="' . $psafe . '">Keeping children safe with AI</a> and <a href="' . $deep . '">deepfake awareness</a>.',
+			)
+		)
+		. $h2( 'Take part in AI Awareness Day 2027' )
+		. $p( 'AI Awareness Day is a national day for schools on <strong>Thursday 29 April 2027</strong>. The model is simple: your school commits to one AI literacy activity, such as a lesson, an assembly or a debate, and every resource here is free. <a href="' . $home . '">Find out how to take part</a>.' );
+}
+
+/**
+ * Create the guide page once.
+ */
+function aiad_seo_maybe_create_guide_page(): void {
+	if ( get_option( 'aiad_seo_guide_page_created' ) ) {
+		return;
+	}
+	$existing = get_page_by_path( AIAD_SEO_GUIDE_SLUG );
+	if ( $existing ) {
+		update_option( 'aiad_seo_guide_page_created', $existing->ID );
+		return;
+	}
+	$page_id = wp_insert_post(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_title'   => __( 'AI Literacy for UK Schools', 'aiad-core' ),
+			'post_name'    => AIAD_SEO_GUIDE_SLUG,
+			'post_excerpt' => __( 'What AI literacy means for UK schools, and free lessons, guides and activities to teach it, from primary to post-16. Part of AI Awareness Day 2027.', 'aiad-core' ),
+			'post_content' => aiad_seo_guide_content(),
+		)
+	);
+	if ( $page_id && ! is_wp_error( $page_id ) ) {
+		update_option( 'aiad_seo_guide_page_created', $page_id );
+	}
+}
+add_action( 'init', 'aiad_seo_maybe_create_guide_page', 50 );
+
+/**
+ * The guide is on the plain page template, whose links carry no colour and whose title sits under the fixed header.
+ * Give it a readable measure, visible links in the deep brand colour, and room under the header.
+ */
+function aiad_seo_guide_styles(): void {
+	if ( ! is_page( AIAD_SEO_GUIDE_SLUG ) ) {
+		return;
+	}
+	$css = '.aiad-guide .page-default{padding-top:calc(79px + clamp(1.5rem,4vw,3rem))}'
+		. '.aiad-guide .page-default__inner article{max-width:46rem;margin-inline:auto}'
+		. '.aiad-guide .entry-content{font-size:1.0625rem;line-height:1.65}'
+		. '.aiad-guide .entry-content h2{margin:2.25rem 0 .75rem}'
+		. '.aiad-guide .entry-content p,.aiad-guide .entry-content ul{margin:0 0 1rem}'
+		. '.aiad-guide .entry-content li{margin-bottom:.4rem}'
+		. '.aiad-guide .entry-content a{color:var(--a27-deep,#006A7D);text-decoration:underline;text-underline-offset:.15em;font-weight:600}'
+		. '.aiad-guide .entry-content a:hover,.aiad-guide .entry-content a:focus-visible{color:var(--a27-ink,#231F20)}';
+	wp_register_style( 'aiad-guide', false, array(), '1' );
+	wp_enqueue_style( 'aiad-guide' );
+	wp_add_inline_style( 'aiad-guide', $css );
+}
+add_action( 'wp_enqueue_scripts', 'aiad_seo_guide_styles', 30 );
+
+/**
+ * Body class for the guide's styles.
+ *
+ * @param string[] $classes Body classes.
+ * @return string[]
+ */
+function aiad_seo_guide_body_class( array $classes ): array {
+	if ( is_page( AIAD_SEO_GUIDE_SLUG ) ) {
+		$classes[] = 'aiad-guide';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'aiad_seo_guide_body_class' );

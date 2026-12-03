@@ -25,12 +25,23 @@ $campaign_embed_title    = $campaign_embed_is_video
             <?php if ($campaign_has_embed): ?>
                 <div class="campaign-embed fade-up">
                     <div class="campaign-embed__wrapper<?php echo $campaign_embed_is_video ? ' campaign-embed__wrapper--video' : ''; ?>">
-                        <iframe src="<?php echo esc_url($campaign_embed_src); ?>"
+                        <?php
+                        /*
+                         * A video starts loading only once the page has finished loading: the YouTube player is about
+                         * 1.6 MB, and loading it with the page held back the hero's first paint on phones (Lighthouse
+                         * mobile LCP 6 s). Without JavaScript the noscript copy loads it as before.
+                         */
+                        ?>
+                        <iframe <?php echo $campaign_embed_is_video ? 'data-aiad-src' : 'src'; ?>="<?php echo esc_url($campaign_embed_src); ?>"
                             <?php if (!$campaign_embed_is_video) : ?>height="399" width="504"<?php endif; ?>
                             <?php if ($campaign_embed_is_video) : ?>allow="autoplay; encrypted-media; picture-in-picture; fullscreen"<?php endif; ?>
                             frameborder="0" allowfullscreen
                             title="<?php echo esc_attr($campaign_embed_title); ?>"
                             loading="lazy"></iframe>
+                        <?php if ($campaign_embed_is_video) : ?>
+                        <noscript><style>.campaign-embed iframe[data-aiad-src]{display:none}</style><iframe src="<?php echo esc_url($campaign_embed_src); ?>" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" frameborder="0" allowfullscreen title="<?php echo esc_attr($campaign_embed_title); ?>" loading="lazy"></iframe></noscript>
+                        <script>window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('iframe[data-aiad-src]').forEach(function(f){f.src=f.getAttribute('data-aiad-src');f.removeAttribute('data-aiad-src');});},300);});</script>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php endif; ?>

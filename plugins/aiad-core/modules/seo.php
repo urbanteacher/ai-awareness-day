@@ -20,3 +20,4 @@ require_once __DIR__ . '/seo/settings.php';
 // Same order the theme loaded them in.
 require_once __DIR__ . '/seo/sharing.php';
 require_once __DIR__ . '/seo/seo.php';
+require_once __DIR__ . '/seo/search.php';

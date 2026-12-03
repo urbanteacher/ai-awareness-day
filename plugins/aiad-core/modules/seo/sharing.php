@@ -73,10 +73,7 @@ function aiad_get_og_data(): array {
 
 	// Front page
 	if ( is_front_page() ) {
-		$event_date    = aiad_seo_setting( 'event_date' );
-		$data['title'] = $event_date
-			? sprintf( '%s — %s', $site_name, $event_date )
-			: $site_name;
+		$data['title'] = function_exists( 'aiad_seo_home_title' ) ? aiad_seo_home_title() : $site_name;
 
 		$data['description'] = aiad_seo_setting( 'home_description' ) ?: get_bloginfo( 'description' );
 		// Trim to ~160 chars for optimal preview display
@@ -303,10 +300,26 @@ function aiad_get_og_data(): array {
 		}
 
 	} else {
-		// Default fallback
+		// Default fallback. A page describes itself (its excerpt, else its opening text) rather than every page
+		// sharing the tagline as its description.
 		$data['title']       = $site_name;
 		$data['description'] = get_bloginfo( 'description' );
 		$data['url']         = is_singular() ? get_permalink() : home_url( '/' );
+		if ( is_singular() ) {
+			$page = get_queried_object();
+			if ( $page instanceof WP_Post ) {
+				$data['title'] = wp_strip_all_tags( wp_get_document_title() );
+				if ( has_excerpt( $page ) ) {
+					$data['description'] = get_the_excerpt( $page );
+				} else {
+					$raw  = preg_replace( '#</?(?:p|div|br|li|h[1-6])[^>]*>#i', ' ', strip_shortcodes( excerpt_remove_blocks( $page->post_content ) ) );
+					$text = trim( wp_strip_all_tags( (string) $raw ) );
+					if ( mb_strlen( $text ) > 40 ) {
+						$data['description'] = wp_trim_words( $text, 28, '…' );
+					}
+				}
+			}
+		}
 
 		$share_image = function_exists( 'aiad_get_social_share_image_data' )
 			? aiad_get_social_share_image_data()

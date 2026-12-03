@@ -534,7 +534,7 @@ function aiad_render_timeline_swipe_slide(WP_Post $entry): string
             <div class="timeline-swipe__panel-footer">
                 <?php echo aiad_timeline_entry_actions_html($entry); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                 <a href="<?php echo esc_url($cta_url); ?>"
-                    class="timeline-swipe__cta btn-action"><?php echo esc_html($link_label); ?></a>
+                    class="timeline-swipe__cta btn-action"><?php echo esc_html($link_label); ?><span class="screen-reader-text">: <?php echo esc_html(get_the_title($entry)); ?></span></a>
             </div>
         </div>
     </article>
