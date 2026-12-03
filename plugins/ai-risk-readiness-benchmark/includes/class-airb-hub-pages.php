@@ -26,6 +26,8 @@ class AIRB_Hub_Pages {
 
 	private const PATCH_POLICY_TEMPLATE_CLAIM = 'airb_hub_policy_template_claim_v1';
 
+	private const PATCH_LADDER_LAYOUT = 'airb_hub_ladder_layout_v1';
+
 	/**
 	 * Register front-end hooks (interactive checklist assets).
 	 */
@@ -62,6 +64,14 @@ class AIRB_Hub_Pages {
 			array( 'airb-front' ),
 			AIRB_VERSION
 		);
+		if ( AIRB_Hub_Content::uses_ladder( $post->post_name ) ) {
+			wp_enqueue_style(
+				'airb-ladder',
+				AIRB_PLUGIN_URL . 'public/css/airb-ladder.css',
+				array(),
+				AIRB_VERSION . '-' . (string) @filemtime( AIRB_PLUGIN_DIR . 'public/css/airb-ladder.css' )
+			);
+		}
 		wp_enqueue_style(
 			'airb-checklist',
 			AIRB_PLUGIN_URL . 'public/css/airb-checklist.css',
@@ -144,6 +154,7 @@ class AIRB_Hub_Pages {
 			self::maybe_fix_hub_contact_cta_links();
 			self::maybe_fix_hub_interest_hash_links();
 			self::maybe_fix_policy_template_claim();
+			self::maybe_apply_ladder_layout();
 			return;
 		}
 
@@ -162,6 +173,33 @@ class AIRB_Hub_Pages {
 		self::maybe_fix_hub_contact_cta_links();
 		self::maybe_fix_hub_interest_hash_links();
 		self::maybe_fix_policy_template_claim();
+		self::maybe_apply_ladder_layout();
+	}
+
+	/**
+	 * Once: rebuild the pages that now use the ladder layout (the AI Champion Programme), which used to be a long run of
+	 * headings with a list printed after its closing line.
+	 */
+	public static function maybe_apply_ladder_layout(): void {
+		if ( get_option( self::PATCH_LADDER_LAYOUT ) === 'yes' || ! function_exists( 'get_page_by_path' ) ) {
+			return;
+		}
+		foreach ( AIRB_Hub_Content::intervention_slugs() as $slug ) {
+			if ( ! AIRB_Hub_Content::uses_ladder( $slug ) ) {
+				continue;
+			}
+			$page = get_page_by_path( $slug, OBJECT, 'page' );
+			if ( ! $page instanceof WP_Post ) {
+				continue;
+			}
+			wp_update_post(
+				array(
+					'ID'           => (int) $page->ID,
+					'post_content' => wp_slash( AIRB_Hub_Content::for_slug( $slug, (string) $page->post_excerpt, __( 'Take the free AI Risk & Readiness Benchmark™', 'ai-risk-benchmark' ) ) ),
+				)
+			);
+		}
+		update_option( self::PATCH_LADDER_LAYOUT, 'yes', true );
 	}
 
 	/**

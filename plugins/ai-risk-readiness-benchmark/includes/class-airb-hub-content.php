@@ -1299,6 +1299,8 @@ class AIRB_Hub_Content {
 				),
 			),
 			'ai-champion-programme'           => array(
+				'layout'              => 'ladder', // Rendered by render_ladder(): a five-step ladder, not a heading per field.
+				'lede'                => __( 'Most schools do not need AI experts. They need trusted colleagues who model good practice, support staff, share learning and promote responsible AI use. The AI Champion Programme builds that capability from within, in five levels.', 'ai-risk-benchmark' ),
 				'headline'            => __( 'AI Champion Programme', 'ai-risk-benchmark' ),
 				'subtitle'            => __( 'Building Internal AI Leadership', 'ai-risk-benchmark' ),
 				'why_heading'         => __( 'Why This Matters', 'ai-risk-benchmark' ),
@@ -1424,7 +1426,7 @@ class AIRB_Hub_Content {
 				),
 				'post_sections'       => array(
 					array(
-						'heading' => __( 'Champion Responsibilities', 'ai-risk-benchmark' ),
+						'heading' => __( 'What champions do', 'ai-risk-benchmark' ),
 						'intro'   => __( 'Champions should:', 'ai-risk-benchmark' ),
 						'items'   => array(
 							__( 'Promote responsible AI use', 'ai-risk-benchmark' ),
@@ -2423,6 +2425,10 @@ class AIRB_Hub_Content {
 	 * @param array<string, mixed> $def Framework definition.
 	 */
 	private static function render( array $def, string $benchmark_cta, string $page_slug = '' ): string {
+		if ( 'ladder' === ( $def['layout'] ?? '' ) ) {
+			return self::render_ladder( $def, $benchmark_cta );
+		}
+
 		$blocks = array();
 
 		$blocks[] = '<!-- ' . esc_html( self::CONTENT_VERSION_MARKER ) . ' -->';
@@ -2539,11 +2545,11 @@ class AIRB_Hub_Content {
 			if ( ! empty( $section['quote'] ) ) {
 				$blocks[] = '<!-- wp:quote --><blockquote class="wp-block-quote"><p>' . esc_html( (string) $section['quote'] ) . '</p></blockquote><!-- /wp:quote -->';
 			}
-			if ( ! empty( $section['after'] ) ) {
-				$blocks[] = '<!-- wp:paragraph --><p>' . esc_html( (string) $section['after'] ) . '</p><!-- /wp:paragraph -->';
-			}
 			if ( ! empty( $section['items'] ) ) {
 				$blocks[] = self::list_block( (array) $section['items'] );
+			}
+			if ( ! empty( $section['after'] ) ) { // After the list: "Champions should: … They should not be expected to …".
+				$blocks[] = '<!-- wp:paragraph --><p>' . esc_html( (string) $section['after'] ) . '</p><!-- /wp:paragraph -->';
 			}
 			foreach ( (array) ( $section['blocks'] ?? array() ) as $block ) {
 				$blocks = array_merge( $blocks, self::step_blocks( (array) $block ) );
@@ -2675,6 +2681,133 @@ class AIRB_Hub_Content {
 		$blocks[] = '<!-- wp:paragraph --><p><a href="' . esc_url( AIRB_Defaults::benchmark_page_url() ) . '">' . esc_html( $benchmark_cta ) . '</a></p><!-- /wp:paragraph -->';
 
 		return implode( "\n\n", $blocks );
+	}
+
+	/**
+	 * A programme page laid out as a ladder (the AI Champion Programme): a short lede, the levels as numbered steps,
+	 * then what the role involves, its benefits and how progress shows in the benchmark. Real h2/h3 headings stay for
+	 * search; the rest is plain classed markup (KSES-safe) styled by public/css/airb-ladder.css.
+	 *
+	 * @param array<string, mixed> $def           Framework definition.
+	 * @param string               $benchmark_cta Benchmark CTA label.
+	 */
+	private static function render_ladder( array $def, string $benchmark_cta ): string {
+		$html   = static fn( string $markup ): string => '<!-- wp:html -->' . $markup . '<!-- /wp:html -->';
+		$h2     = static fn( string $text ): string => '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html( $text ) . '</h2><!-- /wp:heading -->';
+		$li     = static function ( array $items ): string {
+			$out = '';
+			foreach ( array_filter( array_map( 'strval', $items ) ) as $item ) {
+				$out .= '<li>' . esc_html( $item ) . '</li>';
+			}
+			return $out;
+		};
+		$levels = array_values( array_filter( (array) ( $def['risk_categories'] ?? array() ), 'is_array' ) );
+
+		$blocks   = array( '<!-- ' . esc_html( self::CONTENT_VERSION_MARKER ) . ' -->' );
+		$first    = $levels ? explode( ': ', (string) ( $levels[0]['heading'] ?? '' ), 2 ) : array();
+		$last     = $levels ? explode( ': ', (string) ( end( $levels )['heading'] ?? '' ), 2 ) : array();
+		$blocks[] = $html(
+			'<div class="airb-ladder-intro"><p class="airb-ladder-intro__lede">' . esc_html( (string) ( $def['lede'] ?? '' ) ) . '</p>'
+			. '<ul class="airb-ladder-facts">'
+			. '<li><strong>' . count( $levels ) . '</strong> ' . esc_html__( 'levels', 'ai-risk-benchmark' ) . '</li>'
+			. ( isset( $first[1], $last[1] ) ? '<li>' . esc_html__( 'From', 'ai-risk-benchmark' ) . ' <strong>' . esc_html( $first[1] ) . '</strong> ' . esc_html__( 'to', 'ai-risk-benchmark' ) . ' <strong>' . esc_html( $last[1] ) . '</strong></li>' : '' )
+			. '<li>' . esc_html__( 'No technical expertise needed', 'ai-risk-benchmark' ) . '</li>'
+			. '</ul></div>'
+		);
+
+		// The levels, as a numbered ladder.
+		$blocks[] = $h2( __( 'The five levels', 'ai-risk-benchmark' ) );
+		$steps    = '';
+		foreach ( $levels as $i => $level ) {
+			$parts  = explode( ': ', (string) ( $level['heading'] ?? '' ), 2 );
+			$name   = $parts[1] ?? $parts[0];
+			$focus  = '';
+			$rows   = '';
+			foreach ( (array) ( $level['fields'] ?? array() ) as $field ) {
+				$field = (array) $field;
+				$label = (string) ( $field['label'] ?? '' );
+				$body  = rtrim( (string) ( $field['body'] ?? '' ), '.' );
+				if ( 'Focus' === $label ) {
+					$focus = $body;
+					continue;
+				}
+				$items = (array) ( $field['items'] ?? array() );
+				$rows .= '<div class="airb-ladder-step__row"><dt>' . esc_html( $label ) . '</dt><dd>'
+					. ( '' !== $body ? '<span>' . esc_html( $body . ( $items ? '' : '.' ) ) . '</span>' : '' )
+					. ( $items ? '<ul>' . $li( $items ) . '</ul>' : '' )
+					. '</dd></div>';
+			}
+			$steps .= '<li class="airb-ladder-step airb-ladder-step--' . ( $i + 1 ) . '">'
+				. '<span class="airb-ladder-step__num" aria-hidden="true">' . ( $i + 1 ) . '</span>'
+				. '<div class="airb-ladder-step__body">'
+				. '<h3 class="airb-ladder-step__title"><span class="airb-ladder-step__eyebrow">' . esc_html( sprintf( /* translators: %d: level number */ __( 'Level %d', 'ai-risk-benchmark' ), $i + 1 ) ) . '</span> ' . esc_html( $name ) . '</h3>'
+				. ( '' !== $focus ? '<p class="airb-ladder-step__focus">' . esc_html( $focus ) . '</p>' : '' )
+				. ( '' !== $rows ? '<dl>' . $rows . '</dl>' : '' )
+				. '</div></li>';
+		}
+		$blocks[] = $html( '<ol class="airb-ladder">' . $steps . '</ol>' );
+
+		// The role, and its benefits.
+		foreach ( (array) ( $def['post_sections'] ?? array() ) as $section ) {
+			$section = (array) $section;
+			if ( ! empty( $section['heading'] ) ) {
+				$blocks[] = $h2( (string) $section['heading'] );
+			}
+			if ( ! empty( $section['items'] ) ) {
+				$blocks[] = $html(
+					'<div class="airb-ladder-role">'
+					. ( ! empty( $section['intro'] ) ? '<p class="airb-ladder-role__intro">' . esc_html( (string) $section['intro'] ) . '</p>' : '' )
+					. '<ul class="airb-ladder-checks">' . $li( (array) $section['items'] ) . '</ul>'
+					. ( ! empty( $section['after'] ) ? '<p class="airb-ladder-note">' . esc_html( (string) $section['after'] ) . '</p>' : '' )
+					. '</div>'
+				);
+			}
+			$cards = '';
+			foreach ( (array) ( $section['blocks'] ?? array() ) as $card ) {
+				$card   = (array) $card;
+				$cards .= '<div class="airb-ladder-card"><h3>' . esc_html( (string) ( $card['title'] ?? '' ) ) . '</h3><ul class="airb-ladder-checks">' . $li( (array) ( $card['items'] ?? array() ) ) . '</ul></div>';
+			}
+			if ( '' !== $cards ) {
+				$blocks[] = $html( '<div class="airb-ladder-cards">' . $cards . '</div>' );
+			}
+		}
+
+		// Progress in the benchmark.
+		$benchmark = (array) ( $def['benchmark'] ?? array() );
+		$url       = AIRB_Defaults::benchmark_page_url();
+		if ( ! empty( $benchmark['ref'] ) ) {
+			$url = add_query_arg( array( 'airb_ref' => sanitize_key( (string) $benchmark['ref'] ) ), $url );
+		}
+		$blocks[] = $h2( __( 'Track your progress', 'ai-risk-benchmark' ) );
+		$blocks[] = $html(
+			'<div class="airb-ladder-progress"><p>' . esc_html__( 'Each level shows in the AI Risk & Readiness Benchmark. Retake it to see progress in:', 'ai-risk-benchmark' ) . '</p>'
+			. '<ul class="airb-ladder-chips">' . $li( (array) ( $def['benchmark_improves'] ?? array() ) ) . '</ul>'
+			. ( ! empty( $benchmark['label'] ) ? '<p><a class="airb-ladder-button" href="' . esc_url( $url ) . '">' . esc_html( (string) $benchmark['label'] ) . '</a></p>' : '' )
+			. '</div>'
+		);
+		$closing = array_values( array_filter( array_map( 'strval', (array) ( $def['closing'] ?? array() ) ) ) );
+		if ( $closing ) {
+			$blocks[] = $html( '<p class="airb-ladder-quote">' . esc_html( implode( ' ', $closing ) ) . '</p>' );
+		}
+
+		$blocks = array_merge( $blocks, self::support_blocks( $def ) );
+
+		if ( ! isset( $def['guidance_alignment'] ) || $def['guidance_alignment'] ) {
+			$blocks[] = '<!-- wp:paragraph {"className":"airb-ladder-smallprint"} --><p class="airb-ladder-smallprint">' . esc_html( self::uk_guidance_note() ) . '</p><!-- /wp:paragraph -->';
+		}
+		$blocks[] = '<!-- wp:separator --><hr class="wp-block-separator has-alpha-channel-opacity"/><!-- /wp:separator -->';
+		$blocks[] = '<!-- wp:paragraph --><p><a href="' . esc_url( AIRB_Defaults::benchmark_page_url() ) . '">' . esc_html( $benchmark_cta ) . '</a></p><!-- /wp:paragraph -->';
+
+		return implode( "\n\n", $blocks );
+	}
+
+	/**
+	 * Whether a hub page uses the ladder layout (and so needs its stylesheet).
+	 *
+	 * @param string $slug Page slug.
+	 */
+	public static function uses_ladder( string $slug ): bool {
+		return 'ladder' === ( self::frameworks()[ $slug ]['layout'] ?? '' );
 	}
 
 	/**

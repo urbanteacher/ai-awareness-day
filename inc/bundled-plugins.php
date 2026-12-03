@@ -146,6 +146,9 @@ function aiad_bundled_plugin_sentinel_files(): array {
 			'includes/data/copy-tiers-leader.json',
 			'admin/views/submissions.php',
 			'includes/class-airb-admin.php',
+			'includes/class-airb-hub-content.php',
+			'includes/class-airb-hub-pages.php',
+			'public/css/airb-ladder.css',
 		),
 		'aiad-debate-network'         => array(
 			'includes/class-aiadn-activator.php',
