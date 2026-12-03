@@ -232,6 +232,24 @@ function aiad_seo_guide_styles(): void {
 		. '.aiad-guide .entry-content .aiad-guide-soon__sticker{margin:0 0 .85rem;background:var(--a27-smart,#FF7038);color:var(--a27-ink,#231F20)}'
 		. '.aiad-guide .entry-content .aiad-guide-soon__title{margin:0 0 .5rem}'
 		. '.aiad-guide .entry-content .aiad-guide-soon__text:last-child{margin-bottom:0}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__lede{font-size:1.15rem;font-weight:600;line-height:1.45}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__line{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.5rem 0 1.5rem;padding:0;counter-reset:none}'
+		. '.aiad-guide .aiad-guide-soon__line li{position:relative;margin:0;padding:.6rem .7rem;border:2px solid var(--a27-ink,#231F20);background:var(--a27-cream,#F6F4ED);font-size:.85rem;line-height:1.3}'
+		. '.aiad-guide .aiad-guide-soon__line li:not(:last-child)::after{content:"→";position:absolute;right:-.55rem;top:50%;transform:translateY(-50%);font-weight:700;z-index:1}'
+		. '.aiad-guide .aiad-guide-soon__line li.is-next{background:var(--a27-smart,#FF7038)}'
+		. '.aiad-guide .aiad-guide-soon__line span{display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em}'
+		. '.aiad-guide .aiad-guide-soon__line b{display:block;margin:.15rem 0}'
+		. '.aiad-guide .aiad-guide-soon__line i{display:block;font-style:normal}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__pillars{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 1.25rem;padding:0}'
+		. '.aiad-guide .aiad-guide-soon__pillars li{margin:0;padding:1rem;border-top:6px solid var(--a27-smart,#FF7038);background:var(--a27-cream,#F6F4ED)}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__pillars h3{margin:0 0 .35rem;font-size:1.15rem}'
+		. '.aiad-guide .aiad-guide-soon__pillars h3 span{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;margin-right:.25rem;border-radius:50%;background:var(--a27-ink,#231F20);color:#FFFFFF;font-size:.85rem}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__pillars p{margin:0 0 .5rem;font-size:.95rem;line-height:1.5}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__pillars p:last-child{margin-bottom:0}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__q{font-weight:700}'
+		. '.aiad-guide .aiad-guide-soon__promise{margin:0 0 1rem;padding:.25rem 0 .25rem 1rem;border-left:6px solid var(--a27-smart,#FF7038)}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__promise p{margin:0;font-size:1.2rem;font-weight:700;line-height:1.4}'
+		. '@media (max-width:640px){.aiad-guide .entry-content .aiad-guide-soon__line{grid-template-columns:1fr 1fr;gap:.75rem}.aiad-guide .aiad-guide-soon__line li::after{display:none}.aiad-guide .entry-content .aiad-guide-soon__pillars{grid-template-columns:1fr}}'
 		// The closing band, as on the Periodic Table page (its stylesheet is not loaded here), full width.
 		. '.aiad-guide .page-default{padding-bottom:0;overflow-x:clip}'
 		. '.aiad-guide .entry-content .alpt-close{margin:3.5rem calc(50% - 50vw) 0;padding:3.5rem 16px 4.5rem;background:var(--a27-ink,#231F20);color:var(--a27-cream,#F6F4ED)}'
@@ -297,8 +315,57 @@ function aiad_seo_guide_close( string $content ): string {
 <aside class="aiad-guide-soon" aria-labelledby="aiad-guide-soon">
 	<p class="alpt-sticker aiad-guide-soon__sticker"><?php esc_html_e( 'Coming soon · 2027', 'aiad-core' ); ?></p>
 	<h2 id="aiad-guide-soon" class="aiad-guide-soon__title"><?php esc_html_e( 'The AI Pedagogy', 'aiad-core' ); ?></h2>
-	<p class="aiad-guide-soon__text"><?php esc_html_e( 'Our framework and guide to AI pedagogy for schools: how to teach about AI, and how to teach well when AI is in the room. It builds on the AI literacy in this guide and arrives in 2027.', 'aiad-core' ); ?></p>
-	<p class="aiad-guide-soon__text"><a href="<?php echo esc_url( 'https://aiawarenessday.beehiiv.com/' ); ?>"><?php esc_html_e( 'Get the newsletter to hear when it launches', 'aiad-core' ); ?></a></p>
+	<p class="aiad-guide-soon__lede"><?php esc_html_e( 'Verification, Validation, Purpose, Application. Is the AI tool verified and validated, and do students know why and how to apply it to real problems?', 'aiad-core' ); ?></p>
+	<?php
+	// Twenty years of asking how technology belongs in a lesson, from tools to purpose: where The AI Pedagogy comes from.
+	$lineage = array(
+		array( '2006–10', 'TPACK & SAMR', __( 'the teacher and the task', 'aiad-core' ) ),
+		array( '2008–18', 'The Tech Balance', __( 'the lesson', 'aiad-core' ) ),
+		array( '2018–26', 'Solve, Skill, Show', __( 'the learner and community', 'aiad-core' ) ),
+		array( '2027', 'The AI Pedagogy', __( 'the AI tool, and how learners use it', 'aiad-core' ) ),
+	);
+	?>
+	<ol class="aiad-guide-soon__line" aria-label="<?php esc_attr_e( 'How the question changed', 'aiad-core' ); ?>">
+		<?php foreach ( $lineage as $i => $step ) : ?>
+		<li<?php echo 3 === $i ? ' class="is-next"' : ''; ?>><span><?php echo esc_html( $step[0] ); ?></span><b><?php echo esc_html( $step[1] ); ?></b><i><?php echo esc_html( $step[2] ); ?></i></li>
+		<?php endforeach; ?>
+	</ol>
+	<?php
+	$pillars = array(
+		array(
+			__( 'Verification', 'aiad-core' ),
+			__( 'Has the tool been checked by an outside organisation?', 'aiad-core' ),
+			__( 'Before an AI tool enters the classroom, it should meet external standards for safety, data protection and reliability, such as the DfE’s product safety expectations for generative AI in education, UK GDPR, or ISO/IEC 42001 for AI management.', 'aiad-core' ),
+		),
+		array(
+			__( 'Validation', 'aiad-core' ),
+			__( 'Has the tool proved itself in teaching and learning?', 'aiad-core' ),
+			__( 'Verification says a tool is safe; validation says it works in real classrooms. Its impact is checked through student outcomes, teacher observation and learner feedback.', 'aiad-core' ),
+		),
+		array(
+			__( 'Purpose', 'aiad-core' ),
+			__( 'Why use this tool, and what is it for?', 'aiad-core' ),
+			__( 'Every AI tool needs a clear learning aim. The test: does it support students’ thinking or replace it? If the aim isn’t clear, the tool isn’t used.', 'aiad-core' ),
+		),
+		array(
+			__( 'Application', 'aiad-core' ),
+			__( 'How do I apply this tool to my learning and to real problems?', 'aiad-core' ),
+			__( 'Building on Solve, Skill, Show, students apply AI to real problems such as air pollution or youth violence, and can explain how they used the tool, what it contributed and what they decided themselves.', 'aiad-core' ),
+		),
+	);
+	?>
+	<ol class="aiad-guide-soon__pillars">
+		<?php foreach ( $pillars as $i => $pillar ) : ?>
+		<li>
+			<h3><span aria-hidden="true"><?php echo esc_html( (string) ( $i + 1 ) ); ?></span> <?php echo esc_html( $pillar[0] ); ?></h3>
+			<p class="aiad-guide-soon__q"><?php echo esc_html( $pillar[1] ); ?></p>
+			<p><?php echo esc_html( $pillar[2] ); ?></p>
+		</li>
+		<?php endforeach; ?>
+	</ol>
+	<p class="aiad-guide-soon__text"><?php esc_html_e( 'The four work as a sequence, from the outside in: verification shows a tool can be trusted, validation that it works, purpose why it is used, and application how students turn it into real learning.', 'aiad-core' ); ?></p>
+	<blockquote class="aiad-guide-soon__promise"><p><?php esc_html_e( '“Every AI tool we use is trusted, proven, purposeful and applied to real problems.”', 'aiad-core' ); ?></p></blockquote>
+	<p class="aiad-guide-soon__text"><a href="<?php echo esc_url( 'https://aiawarenessday.beehiiv.com/' ); ?>"><?php esc_html_e( 'Get the newsletter to hear when The AI Pedagogy launches', 'aiad-core' ); ?></a></p>
 </aside>
 	<?php
 	$soon = ob_get_clean();
