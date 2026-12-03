@@ -233,7 +233,7 @@ function aiad_seo_guide_styles(): void {
 		. '.aiad-guide .entry-content .aiad-guide-soon__title{margin:0 0 .5rem}'
 		. '.aiad-guide .entry-content .aiad-guide-soon__text:last-child{margin-bottom:0}'
 		. '.aiad-guide .entry-content .aiad-guide-soon__lede{font-size:1.15rem;font-weight:600;line-height:1.45}'
-		. '.aiad-guide .entry-content .aiad-guide-soon__line{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.5rem 0 1.5rem;padding:0;counter-reset:none}'
+		. '.aiad-guide .entry-content .aiad-guide-soon__line{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:.5rem 0 1.5rem;padding:0;counter-reset:none}'
 		. '.aiad-guide .aiad-guide-soon__line li{position:relative;margin:0;padding:.6rem .7rem;border:2px solid var(--a27-ink,#231F20);background:var(--a27-cream,#F6F4ED);font-size:.85rem;line-height:1.3}'
 		. '.aiad-guide .aiad-guide-soon__line li:not(:last-child)::after{content:"→";position:absolute;right:-.55rem;top:50%;transform:translateY(-50%);font-weight:700;z-index:1}'
 		. '.aiad-guide .aiad-guide-soon__line li.is-next{background:var(--a27-smart,#FF7038)}'
@@ -326,11 +326,12 @@ function aiad_seo_guide_close( string $content ): string {
 	<h2 id="aiad-guide-soon" class="aiad-guide-soon__title"><?php esc_html_e( 'The AI Pedagogy', 'aiad-core' ); ?></h2>
 	<p class="aiad-guide-soon__lede"><?php esc_html_e( 'Verification, Validation, Purpose, Application: a gate that decides which AI tools come into the classroom, and a way of learning with them that leaves proof of the student’s own thinking.', 'aiad-core' ); ?></p>
 	<?php
-	// Twenty years of asking how technology belongs in a lesson, from tools to purpose: where The AI Pedagogy comes from.
+	// Published research on how technology belongs in learning, in date order, arriving at The AI Pedagogy.
 	$lineage = array(
-		array( '2006–10', 'TPACK & SAMR', __( 'the teacher and the task', 'aiad-core' ), __( 'Published: Mishra & Koehler; Puentedura', 'aiad-core' ), false ),
-		array( '2008–18', 'The Tech Balance', __( 'the lesson', 'aiad-core' ), '', true ),
-		array( '2018–26', 'Solve, Skill, Show', __( 'the learner and community', 'aiad-core' ), '', true ),
+		array( '2006–10', 'TPACK & SAMR', __( 'the teacher and the task', 'aiad-core' ), __( 'Mishra & Koehler; Puentedura', 'aiad-core' ), false ),
+		array( '2014', 'ICAP', __( 'how the learner engages', 'aiad-core' ), __( 'Chi & Wylie', 'aiad-core' ), false ),
+		array( '2020', 'PICRAT', __( 'what students do, and what the technology does', 'aiad-core' ), __( 'Kimmons, Graham & West', 'aiad-core' ), false ),
+		array( '2023', 'AI Assessment Scale', __( 'how much AI is allowed in assessment', 'aiad-core' ), __( 'Perkins, Furze, Roe & MacVaugh', 'aiad-core' ), false ),
 		array( '2027', 'The AI Pedagogy', __( 'the tool and the learner, together', 'aiad-core' ), '', true ),
 	);
 	?>
@@ -338,9 +339,8 @@ function aiad_seo_guide_close( string $content ): string {
 	// The wider field, for flavour: frameworks teachers have used to think about technology in learning, in date order.
 	// The four boxes below are the line this work followed, ending at The AI Pedagogy.
 	$field = array(
-		'ACOT 1985', 'LoTi 1995', 'Community of Inquiry 2000', 'Merrill 2002', 'TPACK 2006', 'RAT 2006', 'SAMR',
-		'Bloom’s Digital Taxonomy 2008', 'Triple E', 'ICAP 2014', 'DigCompEdu 2017', 'PICRAT 2020',
-		'AI Assessment Scale 2023', 'UNESCO AI competencies 2024',
+		'ACOT 1985', 'LoTi 1995', 'Community of Inquiry 2000', 'Merrill 2002', 'RAT 2006',
+		'Bloom’s Digital Taxonomy 2008', 'Triple E', 'DigCompEdu 2017', 'UNESCO AI competencies 2024',
 	);
 	?>
 	<div class="aiad-guide-soon__field">
@@ -350,16 +350,16 @@ function aiad_seo_guide_close( string $content ): string {
 			<li><?php echo esc_html( $f ); ?></li>
 			<?php endforeach; ?>
 		</ul>
-		<p><?php esc_html_e( 'The line below starts from two of them. The Tech Balance, Solve, Skill, Show and The AI Pedagogy are classroom models developed over twenty years of teaching computing. They are not national or official frameworks.', 'aiad-core' ); ?></p>
+		<p><?php esc_html_e( 'Four steps in that research show how the question has moved, from the teacher and the task, to the learner, to AI. The AI Pedagogy is our model, built on them; it is not a national or official framework.', 'aiad-core' ); ?></p>
 	</div>
 	<ol class="aiad-guide-soon__line" aria-label="<?php esc_attr_e( 'How the question changed', 'aiad-core' ); ?>">
 		<?php foreach ( $lineage as $i => $step ) : ?>
-		<li class="<?php echo esc_attr( trim( ( $step[4] ? 'is-own' : 'is-published' ) . ( 3 === $i ? ' is-next' : '' ) ) ); ?>"><span><?php echo esc_html( $step[0] ); ?></span><b><?php echo esc_html( $step[1] ); ?></b><i><?php echo esc_html( $step[2] ); ?></i><?php if ( '' !== $step[3] ) : ?><em><?php echo esc_html( $step[3] ); ?></em><?php endif; ?></li>
+		<li class="<?php echo esc_attr( trim( ( $step[4] ? 'is-own' : 'is-published' ) . ( count( $lineage ) - 1 === $i ? ' is-next' : '' ) ) ); ?>"><span><?php echo esc_html( $step[0] ); ?></span><b><?php echo esc_html( $step[1] ); ?></b><i><?php echo esc_html( $step[2] ); ?></i><?php if ( '' !== $step[3] ) : ?><em><?php echo esc_html( $step[3] ); ?></em><?php endif; ?></li>
 		<?php endforeach; ?>
 	</ol>
 	<?php
 	// Verification and Validation are the gate (is the tool trusted, does it work?); Purpose and Application are the
-	// learning, delivered through Solve, Skill, Show. Each pillar has its one-line definition first, because
+	// learning. Each pillar has its one-line definition first, because
 	// "verification" and "validation" mean other things in software and research.
 	$groups = array(
 		array(
@@ -388,8 +388,8 @@ function aiad_seo_guide_close( string $content ): string {
 				),
 				array(
 					__( 'Application', 'aiad-core' ),
-					__( 'Students apply AI to real problems through Solve, Skill, Show.', 'aiad-core' ),
-					__( '<strong>Solve</strong> a real problem, such as air pollution or youth violence. <strong>Skill:</strong> build the skills by making the solution, checking every AI output as they go: is it right, is it biased, did it invent anything? <strong>Show</strong> proof of their own thinking: how they used the tool, what it contributed and what they decided themselves.', 'aiad-core' ),
+					__( 'Students apply AI to real problems, and can show the thinking is their own.', 'aiad-core' ),
+					__( 'Students work on a real problem, such as air pollution or youth violence. They build the skills by making the solution, checking every AI output as they go: is it right, is it biased, did it invent anything? Then they show proof of their own thinking: how they used the tool, what it contributed and what they decided themselves.', 'aiad-core' ),
 				),
 			),
 			'note'    => '',
@@ -412,7 +412,7 @@ function aiad_seo_guide_close( string $content ): string {
 	<p class="aiad-guide-soon__note"><?php echo esc_html( $group['note'] ); ?></p>
 		<?php endif; ?>
 	<?php endforeach; ?>
-	<p class="aiad-guide-soon__text"><?php esc_html_e( 'Together they cover the tool, the learner and the evidence. The AI Pedagogy builds on everything before it rather than replacing it: the gate keeps the tools trustworthy, and Solve, Skill, Show keeps the learning the student’s own.', 'aiad-core' ); ?></p>
+	<p class="aiad-guide-soon__text"><?php esc_html_e( 'Together they cover the tool, the learner and the evidence. The AI Pedagogy builds on everything before it rather than replacing it: the gate keeps the tools trustworthy, and applying AI to real problems keeps the learning the student’s own.', 'aiad-core' ); ?></p>
 	<blockquote class="aiad-guide-soon__promise"><p><?php esc_html_e( '“Every AI tool we use is trusted and proven, every use has a purpose, and every student can show the thinking is their own.”', 'aiad-core' ); ?></p></blockquote>
 	<p class="aiad-guide-soon__text"><a href="<?php echo esc_url( 'https://aiawarenessday.beehiiv.com/' ); ?>"><?php esc_html_e( 'Get the newsletter to hear when The AI Pedagogy launches', 'aiad-core' ); ?></a></p>
 </aside>
